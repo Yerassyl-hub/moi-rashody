@@ -715,4 +715,19 @@ S
     sleep 4; yes s4-$k-2; yes s4-$k-3; sleep 2; came "$a" | cut -c1-700
   done
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2 hello3 trace2 words2 kinds kinds2 hello4 watch4 share4
+fresh() {   # a new simulator: the stand-in, «Файлы» (its folder is used for the import) and the first page of «Команды»
+  bank open; T=900 steps <<S
+app $BANK
+patience 60
+see Оплатить
+S
+  limit 30 xcrun simctl launch "$ID" com.apple.DocumentsApp; sleep 12; shot f0; limit 30 xcrun simctl launch "$ID" com.apple.shortcuts; T=900 steps <<S
+app com.apple.shortcuts
+patience 40
+tap Продолжить | Continue
+wait 3
+snap f1
+home
+S
+}
+todo fresh hello4 watch4 share4
