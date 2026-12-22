@@ -1,0 +1,23 @@
+{
+ "app": {
+  "code": 20,
+  "name": "2.0",
+  "file": "rashody-20.apk",
+  "size": 561477,
+  "sha256": "fa86511fb6dbedc00cc5b969d3e8382ec00468d8763e27fe144aa67c88156a52"
+ },
+ "web": {
+  "code": 20,
+  "name": "2.0",
+  "min": 20,
+  "file": "web-20.zip",
+  "size": 119866,
+  "sha256": "217bbcb852bfc0baf0e527519dd5a894dacb0108e0b48bc4a1cd7db613b8f6b5",
+  "sig": "CENzZKrC6/pLbO1HIjxtVxwhPu0oHAnSbqEzcFiZDnDG+2u30L3unXcVr+7uqcXn866LJ8tk/hRHU/tJY1yns982PhEh5dYcy1QR1IS8CsV8Asi1Ry2aSHN+bkfmInFdj/6sKaIPOullUtEK52klWfHfF3ind1YV2jvevjP47iFIvbJLJPnzC+8KTv+JV01zk0LTTbUkQ/mubJl/me+v63tdB+HSSrQm5xZxHnvJeJz+W3NESxQvuHpX+hv2nMeFzCRbts5dXrtVod/Ut3HX3rXs9Yp2Tvm3lmnc2YzSXppvMP4WlzCPho+hPzjQdlEsQz1UIUoaOpCzKB9oJw6Cww=="
+ },
+ "what": [
+  "Сам видит оплату по QR, перевод и платёж",
+  "Сразу спрашивает, на что",
+  "Свои категории с иконками"
+ ]
+}
