@@ -1,0 +1,23 @@
+STEPS DID NOT END
+2026-12-22 20:21:27.168 xcodebuild[22200:66776] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 20:22:12.977 xcodebuild[84600:210552] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[84767]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a3c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a82c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+NOT FOUND Уведомление
+tap Приложение | Выбрать | Приложения  ->  9 «Выбрать» (287.3333333333333, 66.0, 94.66666666666669, 36.0)
+snap rr-0
+NOT FOUND Поиск
+no focus to type in
+snap rr-1
+signed words 200 23628
+./live.sh: line 107: 17076 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+NOT FOUND Bank
+snap rr-2
+no отменить
+try отменить  ->  9 «Отменить» (20.0, 82.0, 105.0, 36.0)
+NOT FOUND Добавить
+kz.yera.bank: 18623
+./run.sh: line 24: 18611 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+no Always Allow | Разрешить всегда | Разрешать всегда
+no Always Allow | Разрешить всегда | Разрешать всегда
+no Always Allow | Разрешить всегда | Разрешать всегда
+snap words-0
