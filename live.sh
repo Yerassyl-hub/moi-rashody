@@ -339,6 +339,7 @@ S
   sleep 4; shot m6; came "$a" | cut -c1-700
 }
 
+count2() { count; }
 count() { echo "long: $(grep -c '"/long"' $P/requests.txt)"; grep '"/long"' $P/requests.txt | sed -n '1p;$p' | cut -c1-260; echo "pay: $(grep -c '"/pay"' $P/requests.txt)"; grep '"/pay"' $P/requests.txt | tail -5 | cut -c1-600; cut -c1-60 $P/requests.txt | sed -E 's/"t": "[^"]*", //' | sort | uniq -c; }
 hang() {   # hang <file> <name> <trigger>: the command is taken and gets its trigger, as a person does it
   T=200 steps <<S
@@ -406,4 +407,80 @@ S
   push 'Kaspi.kz' '' 'Покупка 1 250 ₸ Magnum'; sleep 4; shot ring-3; yes27 ring-4; sleep 2; yes27 ring-5; came "$a" | cut -c1-700; a=$(lines)
   push 'Kaspi.kz' 'Оплата' 'Покупка 3 400 ₸ Аптека'; sleep 6; shot ring-6; came "$a" | cut -c1-700
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring
+
+what() {   # what Apple says about the action and the triggers: which phones have them?
+  local r; r=$(xcrun simctl getenv "$ID" SIMULATOR_ROOT); echo "$r"; ls "$r/System/Library/PrivateFrameworks/WorkflowKit.framework" | head -60; python3 - "$r" <<'P'
+import glob, os, plistlib, sys
+for f in glob.glob(sys.argv[1] + '/System/Library/PrivateFrameworks/WorkflowKit.framework/*.plist') + glob.glob(sys.argv[1] + '/System/Library/PrivateFrameworks/*orkflow*/*.plist') + glob.glob(sys.argv[1] + '/System/Library/PrivateFrameworks/*oice*hortcut*/*.plist'):
+    try: d = plistlib.load(open(f, 'rb'))
+    except Exception as e: continue
+    s = str(d)
+    if 'getonscreencontext' in s or 'InFocusTrigger' in s:
+        print(f, len(s))
+        for k in (d if isinstance(d, dict) else {}):
+            if 'getonscreencontext' in str(k) or 'InFocusTrigger' in str(k): print(k, str(d[k])[:3000])
+P
+  for f in "$r"/System/Library/PrivateFrameworks/WorkflowKit.framework/WorkflowKit "$r"/System/Library/PrivateFrameworks/VoiceShortcuts.framework/VoiceShortcuts; do [ -e "$f" ] && strings -a "$f" | grep -iE 'OnScreenCont(ext|ent)|simulator' | sort -u | head -40; done
+}
+gaze() {   # the watching itself, started by hand
+  local a; T=100 steps <<S
+app com.apple.shortcuts
+patience 4
+try отменить
+S
+  sign commands/watch.plist Watch watch; sheet $P/file/watch.shortcut Watch; T=100 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+home
+S
+  a=$(lines); go 'shortcuts://run-shortcut?name=Watch' 1; bank open; T=300 steps <<S
+app $BANK
+patience 8
+wait 2
+tap Оплатить
+wait 3
+app com.apple.springboard
+snap gaze-0
+try Always Allow | Разрешить всегда | Разрешать всегда
+wait 1.5
+try Always Allow | Разрешить всегда | Разрешать всегда
+wait 1
+snap gaze-1
+app $BANK
+tap Назад
+wait 3
+tap Оплатить
+wait 4
+app com.apple.springboard
+try Always Allow | Разрешить всегда | Разрешать всегда
+app $BANK
+snap gaze-2
+tap Назад
+wait 3
+tap Оплатить
+wait 5
+tap Назад
+wait 3
+tap Оплатить
+wait 4
+snap gaze-3
+S
+  came "$a" | cut -c1-420
+}
+stay() {   # how long may a command go on?
+  local a; a=$(lines); go 'shortcuts://run-shortcut?name=Long' 4; T=200 steps <<S
+app com.apple.springboard
+patience 6
+try Always Allow | Разрешить всегда | Разрешать всегда
+wait 2
+try Always Allow | Разрешить всегда | Разрешать всегда
+wait 2
+try Always Allow | Разрешить всегда | Разрешать всегда
+wait 1
+snap stay-0
+S
+  bank open; for i in 1 2 3 4 5 6 7 8 9 10; do sleep 15; echo "$(date +%T) $(tail -n +$((a + 1)) $P/requests.txt | grep -c '"/long"')"; done; shot stay-1; came "$a" | sed -n '1p;$p' | cut -c1-300
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what gaze stay count2
