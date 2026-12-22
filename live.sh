@@ -655,4 +655,64 @@ S
   by_hand Kinds k
 }
 kinds2() { hang kinds Kinds2 Приложение; by_hand Kinds2 kk; }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2 hello3 trace2 words2 kinds kinds2
+install() {   # install <file> <name>
+  T=700 steps <<S
+app com.apple.shortcuts
+patience 2
+try OK
+try отменить
+try Готово
+S
+  sign commands/$1.plist $2 $1; sheet $P/file/$1.shortcut $2; T=700 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+home
+S
+}
+hello4() {
+  install real4 Real4; by_hand Real4 r4; local a; a=$(lines)
+  go 'shortcuts://run-shortcut?name=Real4&input=text&text=%D0%9F%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%20%D1%83%D1%81%D0%BF%D0%B5%D1%88%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%0A1%20250%20%E2%82%B8%0AMagnum' 5; yes r4-4; yes r4-5; sleep 2; came "$a" | cut -c1-600
+}
+watch4() {   # the bank is in front when the command begins to look, as with a trigger
+  local a; install late Late; a=$(lines); go 'shortcuts://run-shortcut?name=Late' 3; bank open; sleep 20; shot w4-0; T=300 steps <<S
+app $BANK
+patience 8
+tap Оплатить
+S
+  sleep 12; shot w4-1; yes w4-2; sleep 3; yes w4-3; came "$a" | cut -c1-600; echo "-- once more"
+  T=300 steps <<S
+app $BANK
+patience 8
+tap Назад
+S
+  sleep 8; T=300 steps <<S
+app $BANK
+patience 8
+tap Оплатить
+S
+  sleep 9; shot w4-4; yes w4-5; sleep 6; came "$a" | cut -c1-600; shot w4-6
+}
+share4() {   # a receipt out of the bank's own share sheet: a text, a picture, a file
+  local a k; for k in текстом картинкой файлом; do a=$(lines); bank open; sleep 3; T=700 steps <<S
+app $BANK
+patience 8
+tap Чек $k
+wait 4
+snap s4-$k-0
+try Real4
+wait 1
+S
+    if ! grep -q 'Real4.*->' $P/log.txt 2>/dev/null; then T=500 steps <<S
+app $BANK
+swipe up
+wait 1.5
+snap s4-$k-1
+try Real4
+S
+    fi
+    sleep 4; yes s4-$k-2; yes s4-$k-3; sleep 2; came "$a" | cut -c1-700
+  done
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2 hello3 trace2 words2 kinds kinds2 hello4 watch4 share4
