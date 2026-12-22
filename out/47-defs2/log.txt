@@ -1,0 +1,13 @@
+…/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot
+== Tools-prod.v80-A5DAC9DC-283B-4771-9CD8-BA4A9FE9BF9D.sqlite
+is.workflow.actions.getonscreencontext|7|0|none|X'0A040A0208070A040A0208010A040A0208020A040A0208030A040A0208050A040A020806'
+com.apple.musicrecognition.ToggleIntent|3|0|none|X''
+is.workflow.actions.getrichtextfromhtml|7|128|none|X''
+com.apple.mobileslideshow.PhotosUpdateRecognizedPersonAssistantIntent|2|0|requiresAuthenticationOnOriginAndRemote|X'0A022001'
+com.apple.musicrecognition.RecognizeAudioIntent|2|64|none|X''
+is.workflow.actions.getonscreencontent|0|2|none|X'0A040A0208070A040A0208010A040A0208020A040A0208030A040A0208050A040A020804'
+is.workflow.actions.getrichtextfrommarkdown|7|128|none|X''
+is.workflow.actions.gettextfrompdf|15|0|none|X''
+com.apple.musicrecognition.RecognizeMusicIntent|15|0|none|X''
+is.workflow.actions.rss.extract|7|128|none|X''
+com.apple.musicrecognition.ShazamSongEntityOpenIntent|2|0|requiresAuthenticationOnOriginAndRemote|X'0A022001'
