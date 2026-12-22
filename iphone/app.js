@@ -51,9 +51,9 @@ function drawFeed() {
     return `<section class="day" id="d${d}"><h2 class="dh" style="margin:0;font-weight:300;letter-spacing:0"><span>${dayName(d)}</span><span class="n">${num(sumOf(l.filter(t => !t.x)))}</span></h2>${l.map(t => rowHTML(t)).join('')}</section>`;
   }).join('');
 
-  const f = $('#feed'), top = f.scrollTop, [nag, act] = I ? I.nag() : D.set.had ? ['Автоучёт выключился', 'Включить'] : ['Включить автоучёт Kaspi', ''];
+  const f = $('#feed'), top = f.scrollTop, [nag, act] = I ? I.nag() : D.perm.dead ? ['Автоучёт остановился', 'Починить'] : D.set.had ? ['Автоучёт выключился', 'Включить'] : ['Включить автоучёт Kaspi', ''];
   f.innerHTML = `
-    ${!D.perm.screen && !D.set.manual ? `<button class="todo" data-setup style="margin:0 0 14px">${nag}<i class="sp"></i>${act}${icon('caret-right')}</button>` : ''}
+    ${!reads() && !D.set.manual ? `<button class="todo" data-setup style="margin:0 0 14px">${nag}<i class="sp"></i>${act}${icon('caret-right')}</button>` : ''}
     <button class="per" data-months>${monthName(m)}${icon('caret-down')}</button>
     ${heroHTML(total)}
     ${D.tx.size ? `<p class="sub">${sub}</p>
@@ -182,10 +182,12 @@ function catsSheet() {
   draw();
   s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('new' in b.dataset) catSheet(null, draw); if (b.dataset.c) catSheet(cat(b.dataset.c), draw); });
 }
+/** Включено и работает: бывает, что телефон закрыл чтение экрана, а переключатель оставил. */
+const reads = () => D.perm.screen && !D.perm.dead;
 function permLines() {
   if (I) return I.lines();
   const p = D.perm, st = (ok, a) => ok ? '<span class="state">Включено</span>' : `<span class="state no">${a || 'Включить'}</span>`;
-  return `<button class="line two" data-open="screen">${icon('eye')}<span class="t">Сумма с экрана Kaspi<small>${p.screen && p.blind ? 'Kaspi скрывает экран, сумму спрошу после возврата' : 'QR, переводы и платежи'}</small></span>${st(p.screen)}</button>
+  return `<button class="line two" data-open="screen">${icon('eye')}<span class="t">Сумма с экрана Kaspi<small>${p.dead ? 'Телефон остановил чтение' : p.screen && p.blind ? 'Kaspi скрывает экран, сумму спрошу после возврата' : 'QR, переводы и платежи'}</small></span>${st(reads(), p.dead && 'Починить')}</button>
     <button class="line two" data-open="push">${icon('bell-ringing')}<span class="t">Уведомления Kaspi<small>Покупки картой</small></span>${st(p.push)}</button>
     ${p.notify === false ? `<button class="line two" data-open="notify">${icon('warning-circle')}<span class="t">Показывать вопросы<small>Уведомления этого приложения</small></span>${st(false)}</button>` : ''}
     ${p.back === false && p.screen ? `<button class="line two" data-open="back">${icon('arrow-u-up-left')}<span class="t">Возврат из Kaspi<small>Включите пункт про окна в фоновом режиме</small></span>${st(false)}</button>` : ''}
@@ -211,7 +213,7 @@ function settings() {
   s.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const o = b.dataset.open, a = b.dataset.a;
-    if (o === 'screen' && !D.perm.screen) { s.finish(); setup(); } else if (o) A.open(o);
+    if (o === 'screen' && !reads()) { s.finish(); setup(); } else if (o) A.open(o);
     if (a === 'cats') { s.finish(); catsSheet(); }
     if (a === 'limit') { s.finish(); limitSheet(); }
     if (a === 'csv') csv();
@@ -227,7 +229,11 @@ function settings() {
 let sent = false;
 function setup(again) {
   if (I) { I.setup(); return; }
-  const s = sheet(again ? `<div class="sh"><h1 class="st">Автоучёт ещё выключен</h1><i class="sp"></i>${X}</div>
+  const s = sheet(D.perm.dead ? `<div class="sh"><h1 class="st">Автоучёт остановился</h1><i class="sp"></i>${X}</div>
+    <p class="note">Телефон закрыл чтение экрана Kaspi, хотя переключатель остался включённым. Его нужно выключить и включить снова.</p>
+    <ol class="steps"><li>Откройте «Скачанные приложения», там «Мои расходы»</li><li>Выключите и снова включите</li>${D.perm.auto ? '<li>Чтобы это не повторялось, разрешите автозапуск</li>' : ''}</ol>
+    <div class="acts col"><button class="btn" data-ok>Открыть настройки</button>${D.perm.auto ? '<button class="lnk" data-auto>Разрешить автозапуск</button>' : ''}</div>`
+    : again ? `<div class="sh"><h1 class="st">Автоучёт ещё выключен</h1><i class="sp"></i>${X}</div>
     <p class="note">Если переключатель серый или телефон пишет, что доступ ограничен:</p>
     <ol class="steps"><li>Откройте страницу приложения кнопкой ниже</li><li>Нажмите ⋮ вверху справа и выберите «Разрешить доступ к ограниченным настройкам»</li><li>Вернитесь сюда и включите автоучёт ещё раз</li></ol>
     <div class="acts col"><button class="btn" data-ok>Включить автоучёт</button><button class="lnk" data-app>Страница приложения</button></div>`
@@ -240,6 +246,7 @@ function setup(again) {
     const b = e.target.closest('button'); if (!b) return;
     if ('ok' in b.dataset) { sent = true; s.finish(); setting('manual', 0); A.allowNotify(); A.open('screen'); }
     if ('app' in b.dataset) { sent = true; s.finish(); A.open('app'); }
+    if ('auto' in b.dataset) { s.finish(); A.open('auto'); }
     if ('no' in b.dataset) { setting('manual', 1); s.finish(); drawFeed(); }
   });
 }
@@ -322,7 +329,7 @@ function reload() {
   else if (D.ask) { const t = D.tx.get(D.ask); A.askDone(); if (t) askSheet(t, open(t) ? 'ask' : 'edit', { done: drawAll }); }
   else if (!D.perm.screen && sent) { sent = false; setup(true); }
   else if (!D.perm.screen && !D.set.manual && !D.set.hello) { setting('hello', 1); setup(); }
-  if (D.perm.screen && (sent || !D.set.had)) { sent = false; setting('had', 1); toast('Автоучёт включён'); }
+  if (reads() && (sent || !D.set.had)) { sent = false; setting('had', 1); toast('Автоучёт включён'); }
 }
 /** Оплата началась отсюда, но подтверждения на экране Kaspi не нашлось: спросить самим. */
 function paySheet(p) {

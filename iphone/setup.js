@@ -35,7 +35,7 @@ window.IPHONE = (() => {
       <div class="acts col">${Phone.kv.added ? `<a class="btn" href="${RUN}">Запустить команду</a>${Phone.kv.moved ? `<a class="lnk" href="${OPEN}" data-add>Открыть команду ещё раз</a>` : `<a class="lnk" href="${ADD}" data-add>Открыть шаги ещё раз</a>`}`
       : Phone.kv.moved ? `<a class="btn" href="${OPEN}" data-add>Открыть команду</a><button class="lnk" data-lost>Команды больше нет</button>`
       : `<a class="btn" href="${ADD}" data-add>Добавить команду</a><button class="lnk" data-added>Уже добавил</button>`}</div>
-      ${Phone.kv.added ? '<p class="note waits" role="status">Жду ответ от команды</p><p class="note end">Айфон не нашёл команду? Нажмите на неё сами в приложении «Команды».</p>' : Phone.kv.moved ? '' : `<p class="note end">${is27() ? 'Это шаги для iOS 27. <button class="lk" data-ios="17">У меня старее</button>' : 'Это шаги для iOS 17–26: сама запишется только оплата через Apple Pay. <button class="lk" data-ios="27">У меня iOS 27</button>'}</p>`}`,
+      ${Phone.kv.added ? '<p class="note waits" role="status">Жду ответ от команды</p><p class="note end">Айфон не нашёл команду? Нажмите на неё сами в приложении «Команды».</p>' : Phone.kv.moved ? '' : `<p class="note end">${is27() ? 'Это шаги для iOS 27. <button class="lk" data-ios="17">У меня старее</button>' : 'Это шаги для iOS 17–26: сама запишется оплата через Apple Pay, остальное по квитанции Kaspi. <button class="lk" data-ios="27">У меня iOS 27</button>'}</p>`}`,
     () => is27() ? `
       <p class="note">Команда должна начинаться с такого блока:</p>
       <p class="trig">${icon('bell-ringing')}<span>Когда я получаю уведомление от приложения <b>Kaspi.kz</b> <b>Wallet</b></span></p>
@@ -47,7 +47,8 @@ window.IPHONE = (() => {
       <div class="acts col">${went ? '<button class="btn" data-armed>Готово, включил</button><a class="lnk" href="shortcuts://" data-went>Открыть ещё раз</a>' : '<a class="btn" href="shortcuts://" data-went>Открыть «Команды»</a><button class="lnk" data-armed>Уже включил</button>'}</div>`,
     () => `
       <p class="note">${Phone.kv.real ? `Последнее уведомление пришло ${when(Phone.kv.real)}.` : 'Жду первую оплату. Она запишется сама, а приложение спросит, на что ушли деньги.'}</p>
-      <p class="note">Kaspi QR, переводы и платежи Kaspi проводит без уведомления. Платите кнопками снизу, и после возврата приложение спросит сумму.</p>
+      <p class="note">О Kaspi QR, переводах и платежах Kaspi не присылает уведомлений. Откройте в Kaspi квитанцию, нажмите «Поделиться» и выберите «${NAME}»: сумма и получатель запишутся сами.</p>
+      <p class="note">Можно и без неё: платите кнопками снизу, и после возврата приложение спросит сумму.</p>
       <details class="note"><summary>Оплата не записалась?</summary>Проверьте, что айфон показал уведомление от Kaspi.kz или Wallet, а в «Командах» на вкладке «Автоматизация» переключатель «${NAME}» включён. Иногда iOS сама пропускает уведомление, тогда добавьте трату через плюс.</details>
       <div class="acts"><button class="lnk" data-again>Шаги ещё раз</button><i class="sp"></i><button class="btn" data-x>Понятно</button></div>`,
   ];
@@ -120,8 +121,8 @@ window.IPHONE = (() => {
   return {
     links, setup, tick, pad,
     nag: () => D.set.had && Phone.stage() < 3 ? ['Автоучёт выключился', 'Включить'] : [['Включить автоучёт оплат', ''], ['Осталось добавить команду', 'Дальше'], ['Осталась автоматизация', 'Дальше'], ['', '']][Phone.stage()],
-    empty: 'Платите кнопками снизу: Kaspi откроется сам, а после возврата приложение спросит сумму и на что. Apple Pay и Kaspi Алақан записываются сами, когда включён автоучёт. Наличные добавляйте через плюс.',
-    lines: () => `<button class="line two" data-open="screen">${icon('bell-ringing')}<span class="t">Автоучёт<small>${is27() ? 'Apple Pay и Kaspi Алақан' : 'Apple Pay'}</small></span><span class="state${Phone.stage() === 3 ? '">Включён' : ' no">Включить'}</span></button>`,
+    empty: 'Платите кнопками снизу: Kaspi откроется сам. Потом поделитесь квитанцией с «Мои расходы» или введите сумму, когда вернётесь. Apple Pay и Kaspi Алақан записываются сами, когда включён автоучёт. Наличные добавляйте через плюс.',
+    lines: () => `<button class="line two" data-open="screen">${icon('bell-ringing')}<span class="t">Автоучёт<small>${is27() ? 'Apple Pay, Алақан и квитанции Kaspi' : 'Apple Pay и квитанции Kaspi'}</small></span><span class="state${Phone.stage() === 3 ? '">Включён' : ' no">Включить'}</span></button>`,
     note: 'Траты хранятся только на этом айфоне. Если удалить приложение с экрана «Домой», они удалятся вместе с ним.',
   };
 })();

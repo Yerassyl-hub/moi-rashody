@@ -4,7 +4,7 @@
  * Строки те же, что в Db.java: суммы в тиынах.
  */
 self.Store = (() => {
-  const NAME = 'rashody', ALL = ['tx', 'cats', 'rules', 'kv', 'log'], LOG = 60, SAME = 4 * 60e3;
+  const NAME = 'rashody', ALL = ['tx', 'cats', 'rules', 'kv', 'log'], LOG = 60, SAME = 4 * 60e3, TYPED = 20 * 60e3;
   const BLANK = { s: -1, k: '', w: '', c: '', n: '', src: '', x: 0, f: 0, u: 0 };
   let base = null;
 
@@ -59,6 +59,18 @@ self.Store = (() => {
   const day = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
 
   /**
+   * Та же оплата, пришедшая другой дорогой. Одинаковых оплат подряд бывает много, и каждая из них новая, поэтому чек узнаём по номеру,
+   * а один чек подходит только к одной записи: r — номер чека, который к ней уже пришёл.
+   */
+  async function double(s, p, t, paper) {
+    const near = async (from, to) => (await s.near(t - from, t + to)).filter(x => x.s < 0 && x.a === p.a && x.src !== 'pdf').sort((a, b) => Math.abs(a.t - t) - Math.abs(b.t - t));
+    if (!paper) return (await near(SAME, SAME)).find(x => x.src !== p.src);
+    if (p.id) { const x = await s.get('tx', 'r' + p.id) || (await near(TYPED, TYPED)).find(x => x.r === p.id); if (x) return x; }
+    // Из уведомления время приходит сразу, а руками сумму записывают после оплаты, когда вернулись из Kaspi.
+    return (await near(SAME, TYPED)).find(x => x.src === 'check' ? !p.id && x.t === t && x.w === p.w : !x.r && (['app', 'hand'].includes(x.src) ? x.t > t - 90e3 : Math.abs(x.t - t) <= SAME));
+  }
+
+  /**
    * Сообщение от команды: записывает трату один раз, сколько бы раз и какими путями оно ни пришло.
    * what: new — записана; same — та же оплата уже пришла от другого приложения; sum — нужна сумма; again — это сообщение уже было;
    * test — команду запустили руками; probe — проверка из приложения; skip — не трата.
@@ -73,24 +85,25 @@ self.Store = (() => {
     if (msg.probe) { await remember(''); await s.put('kv', { k: 'pushed', v: at }); return { what: 'probe' }; }
     await s.put('kv', { k: 'linked', v: at }); await s.del('kv', 'moved');
     if (!Catch.clean(raw.title + raw.sub + raw.body)) { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test', armed: await kv(s, 'armed') || await kv(s, 'real') }; }
-    await s.put('kv', { k: 'real', v: at });
+    if (!raw.paper) await s.put('kv', { k: 'real', v: at });                  // чек приходит из «Поделиться» и об автоматизации ничего не говорит
 
-    const p = Catch.parse(raw);
-    if (p.no) { await remember(''); await log(s, at, p.no, p.hide ? '…' : Catch.mask(text, p.a)); return { what: 'skip', no: p.no }; }
+    const p = raw.paper ? Catch.receipt(raw.body, at) : Catch.parse(raw), t = p.t || at;
+    if (p.no) { await remember(''); await log(s, at, p.no, p.hide ? '…' : Catch.mask(text, p.a)); return { what: 'skip', no: p.no, paper: raw.paper }; }
     if (!p.a) {
       const need = { id: 'n' + msg.id, t: at, k: p.k, w: p.w, f: p.f };
       await remember(''); await s.put('kv', { k: 'need', v: [...await kv(s, 'need', []), need].slice(-9) }); await log(s, at, 'спросил сумму', Catch.mask(text));
       return { what: 'sum', need };
     }
-    const twin = (await s.near(at - SAME, at + SAME)).filter(t => t.s < 0 && t.a === p.a && t.src !== p.src && t.src !== 'pdf').sort((a, b) => Math.abs(a.t - at) - Math.abs(b.t - at))[0];
+    const twin = await double(s, p, t, raw.paper);
     if (twin) {
-      if (!twin.w && p.w) { twin.w = p.w; await s.put('tx', twin); }
-      await remember(twin.id); await log(s, at, 'уже записано', Catch.mask(text, p.a));
+      if (!twin.w && p.w) twin.w = p.w;
+      if (raw.paper && twin.src !== 'check') twin.r = p.id || 'чек';
+      await s.put('tx', twin); await remember(twin.id); await log(s, at, 'уже записано', Catch.mask(text, p.a));
       return { what: 'same', tx: twin, cat: named(twin.c) };
     }
     // Где уже платили, там категория та же, что в прошлый раз. Переводы всегда спрашиваем.
     const rule = p.w && p.k !== 'transfer' && await s.get('rules', Catch.who(p.w)), cat = rule && named(rule.c);
-    const tx = { ...BLANK, id: 'n' + at.toString(36) + msg.id, t: at, d: day(at), a: p.a, k: p.k, w: p.w, c: cat ? cat.id : '', src: p.src, u: at };
+    const tx = { ...BLANK, id: raw.paper && p.id ? 'r' + p.id : 'n' + at.toString(36) + msg.id, t, d: day(t), a: p.a, k: p.k, w: p.w, c: cat ? cat.id : '', src: p.src, u: at };
     await s.put('tx', tx); await remember(tx.id); await log(s, at, 'записано', Catch.mask(text, p.a));
     return { what: 'new', tx, cat };
   });

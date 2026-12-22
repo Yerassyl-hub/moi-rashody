@@ -32,12 +32,13 @@
   });
 
   /* ---------- что спросить ---------- */
-  const auto = t => ['wallet', 'kaspi', 'note'].includes(t.src), asked = () => M.kv.asked || [];
+  const auto = t => ['wallet', 'kaspi', 'note', 'check'].includes(t.src), asked = () => M.kv.asked || [];
+  const came = t => t.src === 'check' ? Math.max(t.t, t.u || 0) : t.t;       // чек бывает и вчерашний, а спросить о нём надо сейчас
   /** Трата, о которой спросить сейчас: та, чьё уведомление нажали, или только что пришедшая. */
   function question() {
     const t = M.tx.get(M.kv.ask);
     if (t) return t.id;
-    const now = Date.now(), l = [...M.tx.values()].filter(t => auto(t) && !t.c && !t.x && now - t.t < FRESH && !asked().includes(t.id)).sort((a, b) => b.t - a.t);
+    const now = Date.now(), l = [...M.tx.values()].filter(t => auto(t) && !t.c && !t.x && now - came(t) < FRESH && !asked().includes(t.id)).sort((a, b) => came(b) - came(a));
     return l.length ? l[0].id : '';
   }
   /** Поездка в Kaspi кнопкой снизу: о QR, переводах и платежах он уведомлений не шлёт, поэтому сумму спрашиваем после возврата. */
@@ -45,7 +46,7 @@
     const need = (M.kv.need || [])[0];
     if (need) return { a: 0, w: need.w, k: need.k, t: need.t, f: need.f };
     const g = box(GO); if (!g) return null;
-    const gone = Date.now() - g.t, caught = [...M.tx.values()].some(t => auto(t) && t.t >= g.t - 5000);
+    const gone = Date.now() - g.t, caught = [...M.tx.values()].some(t => auto(t) && came(t) >= g.t - 5000);
     if (gone > FRESH || caught) { box(GO, null); return null; }
     return g.left && gone > 5000 ? { a: 0, w: '', k: g.k } : null;
   }

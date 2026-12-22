@@ -111,14 +111,79 @@ self.Catch = (() => {
     return out + rest(s.slice(from));
   }
 
+  /* ---------- чек, которым поделились из Kaspi ---------- */
+  /**
+   * Чек — это файл или картинка, команда достаёт из него слова. Как он выглядит, Kaspi нигде не описывает, а порядок слов в PDF бывает любым:
+   * «Продавец Magnum» в одной строке, значение строкой ниже или сначала все названия полей и только потом все значения.
+   */
+  const FIELD = [
+    ['skip', 'фио (?:покупателя|плательщика|отправителя)|покупатель|плательщик|отправитель|откуда|от кого|иин.*|бин.*|жсн.*|бсн.*|адрес|город|касса|кассир|карта.*|номер карты|(?:номер )?телефона?|(?:лицевой |номер )?счета?|способ оплаты|оплачено с|статус|сообщение|комментарий|начислено.*|бонус\\p{L}*|тип операции|мекенжай|қала|төлеуші|жіберуші|сатып алушы'],
+    ['who', 'продавец|магазин|торговая точка|поставщик(?: услуг)?|(?:фио )?получател[ья]|кому|куда|наименование(?: продавца| услуги| поставщика)?|услуга|название(?: \\p{L}+)?|сатушы|алушы|кімге|қызмет'],
+    ['no', '(?:№|номер) ?(?:чека|квитанции|операции|документа|транзакции)|чек ?№|квитанция ?№|(?:чек|түбіртек) нөмірі'],
+    ['time', 'дата(?: и время)?(?: \\p{L}+)?|время(?: \\p{L}+)?|күні(?: мен уақыты)?|уақыты'],
+    ['total', 'итого(?: \\p{L}+)*|всего(?: \\p{L}+)*|списано|сумма списания|барлығы'],
+    ['sum', 'сумма(?: (?:платежа|перевода|покупки|оплаты|чека|операции))?|к оплате|(?:төлем |аударым )?сомасы|сома'],
+    ['fee', 'комиссия(?: \\p{L}+)?|комиссиясы'],
+  ].map(([k, s]) => [k, re('^(?:' + s + ')(?=[\\s:№]|$)[\\s:]*')]);
+  const PAID = re('(?:плат[её]ж|перевод|покупка|оплата|операция|төлем|аударым|сатып алу)\\p{L}*(?: \\p{L}+)?? (?:успешно |сәтті )?(?:соверш|принят|выполн|исполн|проведен|прош|отправлен|зачислен|қабылдан|орындал|жасал|жіберіл|өтт)|спасибо за (?:покупку|оплату)|сч[её]т оплачен');
+  const LISTING = re('^(?:выписка|statement|үзінді)|(?:^| )выписка(?: |$)'), LISTED = /^\d{2}\.\d{2}\.\d{2,4}\s*[+−–-]\s*\d/;
+  const NOISE = re('^(?:(?:ао |ақ )?[«"]?kaspi(?:\\.kz| gold| bank| pay| qr|»|")*|чек.*|квитанция.*|түбіртек.*|.*фискальн.*|спасибо.*|рахмет.*|поделиться|готово|назад|закрыть|[\\d\\s.,:/№#*•()+-]*)$');
+  const WHEN = /(\d{2})\.(\d{2})\.(\d{4}|\d{2})(?!\d)(?:[^\d\n]{0,12}(\d{1,2}):(\d{2})(?::(\d{2}))?)?/;
+
+  /** Строки чека → [поле, значение]. Поле без значения берёт его из строк ниже, несколько таких полей подряд — по порядку. */
+  function fields(lines) {
+    const label = s => { for (const [k, r] of FIELD) { const m = s.match(r); if (m) return [k, s.slice(m[0].length).trim()]; } return null; };
+    const l = lines.map(label), out = [];
+    for (let i = 0; i < l.length; i++) {
+      if (!l[i]) continue;
+      if (l[i][1]) { out.push([...l[i], i]); continue; }
+      let n = i; while (l[n] && !l[n][1]) n++;
+      for (let j = i; j < n; j++) { const at = n + j - i; if (at < lines.length && !l[at]) out.push([l[j][0], lines[at], at]); }
+      i = n - 1;
+    }
+    return out;
+  }
+  /** Время чека на часах телефона: и Kaspi, и телефон живут по времени Казахстана. Из будущего и слишком старое не берём. */
+  function moment(all, now) {
+    const m = all.match(WHEN); if (!m) return now;
+    const y = +m[3] < 100 ? 2000 + +m[3] : +m[3], t = new Date(y, m[2] - 1, +m[1], ...m[4] ? [+m[4], +m[5], +(m[6] || 0)] : [12, 0, 0]).getTime(), d = new Date(now);
+    if (!m[4] && d.getFullYear() === y && d.getMonth() === m[2] - 1 && d.getDate() === +m[1]) return now;
+    return t > now ? now : now - t > 800 * 864e5 ? now : t;
+  }
+  /** Ответ тот же, что у parse, и ещё время чека t и его номер id: по номеру один чек дважды не запишется. */
+  function receipt(text, now = Date.now()) {
+    const lines = String(text ?? '').split(/[\r\n]+/).map(clean).filter(Boolean), all = lines.join('\n').replace(/ё/g, 'е').replace(/Ё/g, 'Е');
+    if (!lines.length) return { no: 'в чеке нет текста' };
+    if (lines.slice(0, 4).some(s => LISTING.test(s)) || lines.filter(s => LISTED.test(s)).length > 1) return { no: 'это выписка, а не чек. Её загружают в настройках приложения' };
+    if (FAILED.test(all)) return { no: 'оплата не прошла' };
+    if (re('вам перев|поступлен|пополнение (?:kaspi|каспи|карты|сч[её]та)|входящ').test(all)) return { no: 'деньги пришли' };
+    const f = fields(lines), of = k => f.filter(x => x[0] === k), sum = s => { const m = amount(s); return m ? m.a : BARE.test(s) ? value(s.match(BARE)[1]) : 0; };
+    const busy = new Set(f.filter(x => x[0] === 'fee' || x[0] === 'skip').map(x => x[2])), money = i => i >= 0 && i < lines.length && !busy.has(i) && amount(lines[i]) ? amount(lines[i]).a : 0;
+    const paid = lines.findIndex(s => PAID.test(s)), first = l => l.map(x => sum(x[1])).find(Boolean) || 0;
+    let a = 0, at = -9;                                                     // at: строка с большой суммой, рядом с ней Kaspi пишет, кому заплатили
+    const big = l => { for (const i of l) if (!a && (a = money(i))) at = i; };
+    if (paid >= 0) big([paid, paid + 1, paid + 2, paid + 3, paid - 1, paid - 2]);
+    a = a || first(of('sum')); big(lines.keys());
+    const total = first(of('total')), fee = first(of('fee'));
+    a = total > a ? total : a + (total ? 0 : fee);
+    if (!a) return { no: 'в чеке не нашлось суммы' };
+    const name = s => { const n = tidy(s.replace(/[*•xх]{1,4} ?\d{4}|\+?\d[\d ()-]{8,}\d/gi, ' ')); return n && !amount(s) && !NOISE.test(n) && !generic(n) && !PAID.test(n) ? n : ''; };
+    const taken = new Set(f.map(x => x[2])), fielded = new Set([...lines.keys()].filter(i => FIELD.some(([, r]) => r.test(lines[i]))));
+    const w = of('who').map(x => name(x[1])).find(Boolean) || [...lines.slice(0, paid >= 0 ? paid : 3).keys(), at + 1, at - 1].filter(i => lines[i] && !taken.has(i) && !fielded.has(i)).map(i => name(lines[i])).find(Boolean) || '';
+    const id = (all.match(/QR ?\d{6,}/i) || [])[0] || (of('no').map(x => x[1].match(/[A-ZА-Я]{0,4}[\d-]{5,}/i)).find(Boolean) || [])[0] || '';
+    const says = paid >= 0 ? lines[paid] : all, k = /^QR/i.test(id) ? 'qr' : re('перевод|аударым').test(says) ? 'transfer' : re('покупк|сатып|продавец|сатушы').test(says + ' ' + all) ? 'qr' : 'payment';
+    return { a, w, k, src: 'check', f: '', t: moment(all, now), id: id.replace(/[^\p{L}\d]/gu, '').toUpperCase() };
+  }
+
   /** Тот же ключ места, что в core.js: по нему запоминается, на что это обычно. */
   const who = w => (w || '').toLowerCase().replace(/[^\p{L}\s]+/gu, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' ');
 
-  /** Что прислала команда: текст уведомления, а с Apple Pay до iOS 27 — ещё место и сумма. */
+  /** Что прислала команда: текст уведомления, а с Apple Pay до iOS 27 — ещё место и сумма. Чек из «Поделиться» начинается со слова «#чек». */
   function unpack(m) {
-    const s = x => String(x ?? ''), pay = s(m.merchant) || s(m.amount);
+    const s = x => String(x ?? ''), pay = s(m.merchant) || s(m.amount), paper = s(m.text).match(/^#чек\s*/);
+    if (paper) return { app: 'чек', title: '', sub: '', body: s(m.text).slice(paper[0].length), paper: true };
     return { app: pay ? 'Wallet' : '', title: s(m.merchant), sub: '', body: [s(m.text), s(m.amount)].filter(Boolean).join('\n') };
   }
 
-  return { parse, mask, who, unpack, clean, amount };
+  return { parse, receipt, mask, who, unpack, clean, amount };
 })();
