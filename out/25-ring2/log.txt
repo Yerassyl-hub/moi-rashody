@@ -1,0 +1,63 @@
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+snap gaze-3
+signed ring2 200 23056
+./live.sh: line 107: 11038 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+no отменить
+try отменить  ->  9 «Отменить» (20.0, 82.0, 105.0, 36.0)
+Notification sent to 'kz.yera.bank'
+./live.sh: line 487: 11335 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./run.sh: line 24: 11570 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+STEPS DID NOT END
+2026-12-22 20:21:27.168 xcodebuild[22200:66776] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 20:22:12.977 xcodebuild[84600:210552] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[84767]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a3c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a82c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+NOT FOUND Добавить
+STEPS DID NOT END
+2026-12-22 20:21:27.168 xcodebuild[22200:66776] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 20:22:12.977 xcodebuild[84600:210552] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[84767]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a3c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a82c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+NOT FOUND Поиск
+NOT FOUND Автоматизация
+Notification sent to 'kz.yera.bank'
+./live.sh: line 487: 13844 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 487: 14409 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+2026-12-22 21:03:49.909 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:03:49.971 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:49.972 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:49.972 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:49.976 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
+2026-12-22 21:03:49.997 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeTraits, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel
+2026-12-22 21:03:50.104 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:50.107 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:50.108 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:50.121 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
+2026-12-22 21:03:50.466 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:03:50.537 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:50.539 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:50.540 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:50.546 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
+2026-12-22 21:03:50.564 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeTraits, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel
+2026-12-22 21:03:50.632 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:50.634 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:50.635 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:50.644 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
+2026-12-22 21:03:50.982 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:03:51.049 Df Shortcuts[6061:77597] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:51.052 Df Shortcuts[6061:77597] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.053 Df Shortcuts[6061:77597] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.059 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
+2026-12-22 21:03:51.076 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeTraits, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel
+2026-12-22 21:03:51.133 Df Shortcuts[6061:77597] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:51.135 Df Shortcuts[6061:77597] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.135 Df Shortcuts[6061:77597] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.139 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
+2026-12-22 21:03:51.471 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeElementType, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel, XC_kAXXCAttributeTraits, XC_kAXXCAttributeTruncatedValue, XC_kAXXCAttributeParent, XC_kAXXCAttributePlaceholderValue
+2026-12-22 21:03:51.538 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:51.539 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.539 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.543 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
+2026-12-22 21:03:51.561 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] Capturing hierarchy with attributes XC_kAXXCAttributeElementType, XC_kAXXCAttributeElementBaseType, XC_kAXXCAttributeParent, XC_kAXXCAttributeTraits, XC_kAXXCAttributeIdentifier, XC_kAXXCAttributeAutomationType, XC_kAXXCAttributeLabel
+2026-12-22 21:03:51.612 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 48 instead of legacy element type OTHER derived from class/trait: UILabel:UILabel 8590000128
+2026-12-22 21:03:51.613 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.613 Df Shortcuts[6061:7758a] [com.apple.dt.xctest:Default] Preferring automation type 24 instead of legacy element type OTHER derived from class/trait: _UIFloatingBarContainerView:_UIFloatingBarContainerView 8589934592
+2026-12-22 21:03:51.617 Df Shortcuts[6061:5e97] [com.apple.dt.xctest:Default] XCTElementQuery: set data source for rootElementSnapshot to <XCTAutomationSession: 0x10d1b1570>
