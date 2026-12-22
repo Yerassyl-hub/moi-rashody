@@ -1,0 +1,10 @@
+…/xrOS 27.2.simruntime/Contents/Resources/RuntimeRoot
+== Tools-prod.v80-A5DAC9DC-283B-4771-9CD8-BA4A9FE9BF9D.sqlite
+is.workflow.actions.getonscreencontext|7|0|none
+is.workflow.actions.getonscreencontent|0|2|none
+is.workflow.actions.gettextfrompdf|15|0|none
+CREATE TABLE "Tools" ("rowId" INTEGER PRIMARY KEY AUTOINCREMENT, "id" TEXT NOT NULL, "toolType" TEXT NOT NULL, "flags" INTEGER NOT NULL, "visibilityFlags" INTEGER NOT NULL, "requirements" BLOB NOT NULL, "authenticationPolicy" TEXT NOT NULL, "customIcon" BLOB, "deprecationReplacementId" TEXT, "sourceActionProvider" TEXT, "resourceURL" TEXT, "pythonName" TEXT, "outputTypeInstance" BLOB, "sourceContainerId" INTEGER NOT NULL, "attributionContainerId" INTEGER, UNIQUE ("id", "sourceContainerId"), FOREIGN KEY ("sourceContainerId") REFERENCES "ContainerMetadata"("rowId") ON DELETE CASCADE, FOREIGN KEY ("attributionContainerId") REFERENCES "ContainerMetadata"("rowId") ON DELETE SET NULL);
+CREATE INDEX "Tools_on_sourceActionProvider" ON "Tools"("sourceActionProvider");
+CREATE INDEX "Tools_on_pythonName" ON "Tools"("pythonName");
+CREATE INDEX "Tools_on_sourceContainerId" ON "Tools"("sourceContainerId");
+CREATE INDEX "Tools_on_attributionContainerId" ON "Tools"("attributionContainerId");
