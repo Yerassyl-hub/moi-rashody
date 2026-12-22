@@ -201,4 +201,22 @@ snap i1
 ls
 S
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig
+trig2() {
+  T=700 steps <<S
+app com.apple.shortcuts
+patience 8
+tap Приложение
+wait 1.5
+snap j0
+tap Приложение | Выбрать | Приложения
+wait 1.5
+snap j1
+tap Bank
+wait 1
+snap j2
+try Готово | Done
+wait 1
+snap j3
+S
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2
