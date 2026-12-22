@@ -628,4 +628,31 @@ wait 6
 S
   yes w2-2; sleep 6; came "$a" | cut -c1-520
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2 hello3 trace2 words2
+by_hand() {   # by_hand <name> <picture>: twice, with nothing and with a text
+  local a; a=$(lines); go "shortcuts://run-shortcut?name=$1" 5; yes $2-0; yes $2-1; sleep 2; came "$a" | cut -c1-420; echo "-- with a text"
+  T=300 steps <<S
+app com.apple.shortcuts
+patience 2
+try OK
+S
+  a=$(lines); go "shortcuts://run-shortcut?name=$1&input=text&text=hello%20there" 5; yes $2-2; yes $2-3; sleep 2; came "$a" | cut -c1-420
+}
+kinds() {
+  T=700 steps <<S
+app com.apple.shortcuts
+patience 3
+try OK
+try отменить
+try Готово
+S
+  sign commands/kinds.plist Kinds kinds; sheet $P/file/kinds.shortcut Kinds; T=700 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+home
+S
+  by_hand Kinds k
+}
+kinds2() { hang kinds Kinds2 Приложение; by_hand Kinds2 kk; }
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2 hello3 trace2 words2 kinds kinds2
