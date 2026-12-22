@@ -121,4 +121,31 @@ S
 look1() { look open; }
 look2() { look inside; }
 look3() { look window; }
-todo begin take add bring put look1 look2 look3
+real() {   # the command as a person gets it: its sheet, the question about the address, its editor
+  sign commands/long.plist Long long; sign commands/real.plist Real real
+  sheet $P/file/long.shortcut Long; T=500 steps <<S
+app com.apple.shortcuts
+patience 20
+tap Добавить | Add Shortcut | Add
+wait 2
+snap f0
+S
+  sheet $P/file/real.shortcut Real; T=900 steps <<S
+app com.apple.shortcuts
+patience 20
+snap f1
+tap Настроить быструю команду | Добавить | Add Shortcut | Add
+wait 2
+snap f2
+ls
+field
+type http://localhost:8899/pay
+snap f3
+tap Продолжить | Готово | Добавить | Next | Done | Add Shortcut
+wait 2
+snap f4
+ls
+S
+}
+long() { local a; a=$(lines); bank open; go 'shortcuts://run-shortcut?name=Long' 3; limit 40 xcrun simctl launch "$ID" $BANK; sleep 15; shot g0; came "$a" | cut -c1-260 | tail -5; }
+todo begin take add bring put look1 look2 look3 real long
