@@ -671,9 +671,10 @@ wait 2
 home
 S
 }
-hello4() {
+hello4() {   # by hand in «Команды», with the word of the app, with a receipt as a text
   install real4 Real4; by_hand Real4 r4; local a; a=$(lines)
-  go 'shortcuts://run-shortcut?name=Real4&input=text&text=%D0%9F%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%20%D1%83%D1%81%D0%BF%D0%B5%D1%88%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%0A1%20250%20%E2%82%B8%0AMagnum' 5; yes r4-4; yes r4-5; sleep 2; came "$a" | cut -c1-600
+  go 'shortcuts://run-shortcut?name=Real4&input=text&text=%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0' 5; yes r4-4; yes r4-5; sleep 2; came "$a" | cut -c1-600; a=$(lines)
+  go 'shortcuts://run-shortcut?name=Real4&input=text&text=%D0%9F%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%20%D1%83%D1%81%D0%BF%D0%B5%D1%88%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%0A1%20250%20%E2%82%B8%0AMagnum' 5; yes r4-6; yes r4-7; sleep 2; came "$a" | cut -c1-600
 }
 watch4() {   # the bank is in front when the command begins to look, as with a trigger
   local a; install late Late; a=$(lines); go 'shortcuts://run-shortcut?name=Late' 3; bank open; sleep 20; shot w4-0; T=300 steps <<S
