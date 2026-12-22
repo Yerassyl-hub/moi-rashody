@@ -1,0 +1,156 @@
+no OK
+no отменить
+no Готово
+signed sa 200 22615
+./live.sh: line 107: 61180 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+no OK
+try отменить  ->  9 «отменить» (39.0, 792.6666666666666, 50.0, 50.0)
+no Готово
+signed sb 200 23005
+./live.sh: line 107: 64791 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+no OK
+try отменить  ->  9 «отменить» (39.0, 792.6666666666666, 50.0, 50.0)
+no Готово
+signed sc 200 22947
+./live.sh: line 107: 70258 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+no OK
+try отменить  ->  9 «отменить» (39.0, 792.6666666666666, 50.0, 50.0)
+no Готово
+signed sd 200 22962
+./live.sh: line 107: 74854 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+no OK
+try отменить  ->  9 «отменить» (39.0, 792.6666666666666, 50.0, 50.0)
+no Готово
+signed se 200 24099
+./live.sh: line 107: 79493 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+== текстом sa
+kz.yera.bank: 80633
+./live.sh: line 740: 80588 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек текстом  ->  9 «Чек текстом» (24.0, 551.6666666666667, 354.0, 34.33333333333337)
+snap su-текстом-sa-0
+try S-sa  ->  75 «S-sa» (16.0, 591.6666666666666, 370.0, 50.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-текстом-sa-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Allow» (207.0, 225.66666666666666, 172.0, 53.99999999999997)
+snap su-текстом-sa-2
+{"t": "22:41:14", "m": "POST", "p": "/sa", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"start\"}"}
+== текстом sb
+kz.yera.bank: 84098
+./live.sh: line 740: 83862 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек текстом  ->  9 «Чек текстом» (24.0, 551.6666666666667, 354.0, 34.33333333333337)
+snap su-текстом-sb-0
+try S-sb  ->  75 «S-sb» (16.0, 541.3333333333334, 370.0, 50.33333333333326)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-текстом-sb-1
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Allow» (207.0, 225.66666666666666, 172.0, 53.99999999999997)
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 357.6666666666667, 356.0, 54.0)
+snap su-текстом-sb-2
+{"t": "22:42:07", "m": "POST", "p": "/sb", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"start\"}"}
+{"t": "22:42:19", "m": "POST", "p": "/sb", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"kind\":\"Text\",\"text\":\"Платеж успешно совершен\\n1 250 ₸\\nMagnum\\n№ чека QR11256705881\\nДата и время 22.12.2026 22:41\\nИИН\\/БИН продавца 000000000000\\nФИО покупателя Иван И.\\nОплачено с карты *0000\"}"}
+{"t": "22:42:20", "m": "POST", "p": "/sb", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"end\"}"}
+== текстом sc
+kz.yera.bank: 86750
+./live.sh: line 740: 86734 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек текстом  ->  9 «Чек текстом» (24.0, 551.6666666666667, 354.0, 34.33333333333337)
+snap su-текстом-sc-0
+try S-sc  ->  75 «S-sc» (16.0, 491.0, 370.0, 50.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-текстом-sc-1
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Allow» (207.0, 225.66666666666666, 172.0, 53.99999999999997)
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 357.6666666666667, 356.0, 54.0)
+snap su-текстом-sc-2
+{"t": "22:43:09", "m": "POST", "p": "/sc", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"start\"}"}
+{"t": "22:43:20", "m": "POST", "p": "/sc", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"kind\":\"Text\",\"text\":\"Платеж успешно совершен\\n1 250 ₸\\nMagnum\\n№ чека QR11256705881\\nДата и время 22.12.2026 22:42\\nИИН\\/БИН продавца 000000000000\\nФИО покупателя Иван И.\\nОплачено с карты *0000\"}"}
+{"t": "22:43:21", "m": "POST", "p": "/sc", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"end\"}"}
+== текстом sd
+kz.yera.bank: 90254
+./live.sh: line 740: 90032 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек текстом  ->  9 «Чек текстом» (24.0, 551.6666666666667, 354.0, 34.33333333333337)
+snap su-текстом-sd-0
+try S-sd  ->  75 «S-sd» (16.0, 440.6666666666667, 370.0, 50.33333333333326)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-текстом-sd-1
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Allow» (207.0, 225.66666666666666, 172.0, 53.99999999999997)
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 357.6666666666667, 356.0, 54.0)
+snap su-текстом-sd-2
+{"t": "22:44:12", "m": "POST", "p": "/sd", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"start\"}"}
+{"t": "22:44:24", "m": "POST", "p": "/sd", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"kind\":\"Text\",\"text\":\"Платеж успешно совершен\\n1 250 ₸\\nMagnum\\n№ чека QR11256705881\\nДата и время 22.12.2026 22:43\\nИИН\\/БИН продавца 000000000000\\nФИО покупателя Иван И.\\nОплачено с карты *0000\"}"}
+{"t": "22:44:25", "m": "POST", "p": "/sd", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"end\"}"}
+== текстом se
+kz.yera.bank: 92870
+./live.sh: line 740: 92810 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек текстом  ->  9 «Чек текстом» (24.0, 551.6666666666667, 354.0, 34.33333333333337)
+snap su-текстом-se-0
+try S-se  ->  75 «S-se» (206.0, 296.3333333333333, 82.0, 134.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-текстом-se-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 357.6666666666667, 356.0, 54.0)
+snap su-текстом-se-2
+{"t": "22:45:18", "m": "POST", "p": "/se", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#чек\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\n№ чека QR11256705881\\nДата и время 22.12.2026 22:44\\n\\n\\nОплачено с карты \"}"}
+== файлом sa
+kz.yera.bank: 95190
+./live.sh: line 740: 95152 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек файлом  ->  9 «Чек файлом» (24.0, 455.00000000000006, 354.0, 34.33333333333326)
+snap su-файлом-sa-0
+try S-sa  ->  75 «S-sa» (16.0, 692.3333333333334, 370.0, 50.33333333333326)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-файлом-sa-1
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 357.6666666666667, 356.0, 54.0)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-файлом-sa-2
+{"t": "22:45:59", "m": "POST", "p": "/sa", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"start\"}"}
+{"t": "22:46:10", "m": "POST", "p": "/sa", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"kind\":\"PDF\",\"text\":\"Платеж успешно совершен\\n1 250 ₸\\nMagnum\\n№ чека QR11256705881\\nДата и время 22.12.2026 22:45\\nИИН\\/БИН продавца 000000000000\\nФИО покупателя Иван И.\\nОплачено с карты *0000\"}"}
+{"t": "22:46:10", "m": "POST", "p": "/sa", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"end\"}"}
+== файлом se
+kz.yera.bank: 98628
+./live.sh: line 740: 98606 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек файлом  ->  9 «Чек файлом» (24.0, 455.00000000000006, 354.0, 34.33333333333326)
+snap su-файлом-se-0
+try S-se  ->  75 «S-se» (16.0, 491.0, 370.0, 50.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-файлом-se-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-файлом-se-2
+{"t": "22:47:05", "m": "POST", "p": "/se", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#чек\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\n№ чека QR11256705881\\nДата и время 22.12.2026 22:46\\n\\n\\nОплачено с карты \"}"}
+== картинкой sa
+kz.yera.bank: 1470
+./live.sh: line 740:  1258 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек картинкой  ->  9 «Чек картинкой» (24.0, 503.3333333333333, 354.0, 34.33333333333343)
+snap su-картинкой-sa-0
+try S-sa  ->  75 «S-sa» (16.0, 793.0, 370.0, 50.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-картинкой-sa-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-картинкой-sa-2
+{"t": "22:47:46", "m": "POST", "p": "/sa", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"start\"}"}
+{"t": "22:47:46", "m": "POST", "p": "/sa", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"kind\":\"Image\",\"text\":\"Image\"}"}
+{"t": "22:47:46", "m": "POST", "p": "/sa", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"step\":\"end\"}"}
+== картинкой se
+kz.yera.bank: 4102
+./live.sh: line 740:  3977 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Чек картинкой  ->  9 «Чек картинкой» (24.0, 503.3333333333333, 354.0, 34.33333333333343)
+snap su-картинкой-se-0
+try S-se  ->  75 «S-se» (16.0, 591.6666666666666, 370.0, 50.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-картинкой-se-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap su-картинкой-se-2
