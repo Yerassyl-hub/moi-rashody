@@ -780,4 +780,16 @@ S
     yes t9-$k-1; yes t9-$k-2; yes t9-$k-3; sleep 4; yes t9-$k-4; sleep 3; came "$a" | cut -d'"' -f4,24- | cut -c1-420
   done
 }
-todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8 share9
+defs() {   # what Apple's own list of actions says about the three that the command cannot do without: which phones, which conditions
+  local r f; r=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print([x["bundlePath"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and x["version"].startswith("27")][-1])')/Contents/Resources/RuntimeRoot
+  echo "$r" | sed 's/.*Runtimes/…/'; for f in $(find "$r/System/Library/PrivateFrameworks" -maxdepth 3 -name 'WFActions*.plist' 2>/dev/null); do echo "== ${f##*/PrivateFrameworks/}"; python3 - "$f" <<'Q'
+import plistlib, sys
+d = plistlib.load(open(sys.argv[1], 'rb'))
+for k in ('is.workflow.actions.extracttextfromimage', 'is.workflow.actions.getonscreencontext', 'is.workflow.actions.gettextfrompdf', 'is.workflow.actions.getitemtype'):
+    v = d.get(k); print(k, '—' if v is None else {a: b for a, b in v.items() if a not in ('Parameters', 'Description', 'ActionKeywords', 'IconColor', 'IconSymbol', 'Name', 'ShortName', 'ParameterSummary')})
+print(len(d), [k for k in d if 'text' in k and 'image' in k or 'screen' in k])
+Q
+  done
+  for f in $(find "$DATA" -name 'Tools*.sqlite' 2>/dev/null | head -3); do echo "== ${f##*/}"; sqlite3 "$f" "select id, visibilityFlags, flags, authenticationPolicy from Tools where id like '%extracttextfrom%' or id like '%onscreen%' or id like '%gettextfrompdf%'" 2>&1 | head -8 || true; sqlite3 "$f" ".schema Tools" | head -30 | cut -c1-900; done
+}
+todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8 share9 defs
