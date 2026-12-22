@@ -47,4 +47,51 @@ app com.apple.shortcuts
 snap b3
 S
 }
-todo begin take
+add() {   # the sheet of the opened file
+  T=900 steps <<S
+app com.apple.shortcuts
+patience 30
+snap c0
+tap Добавить быструю команду | Добавить | Add Shortcut | Add
+wait 3
+snap c1
+app com.apple.springboard
+ls
+S
+}
+RUN='shortcuts://run-shortcut?name=%D0%9F%D1%80%D0%BE%D0%B1%D0%B0%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0'
+look() {   # look <mode>: the command runs while the stand-in is in front; whatever iOS asks is answered with yes
+  local a; a=$(lines); bank "$1"; go "$RUN" 3; T=900 steps <<S
+app com.apple.springboard
+snap $1-0
+try Открыть | Open
+S
+  limit 40 xcrun simctl launch "$ID" $BANK; T=900 steps <<S
+app kz.yera.bank
+patience 8
+tap Оплатить
+front
+wait 4
+snap $1-1
+app com.apple.springboard
+try Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+app com.apple.shortcuts
+try Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+wait 4
+snap $1-2
+app com.apple.springboard
+try Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+app com.apple.shortcuts
+try Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+wait 4
+snap $1-3
+app com.apple.springboard
+try Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+wait 5
+snap $1-4
+front
+S
+  came "$a"
+}
+open() { look open; }
+todo begin take add open
