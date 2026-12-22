@@ -1,0 +1,36 @@
+no OK
+no отменить
+no Готово
+signed real4 200 29860
+./live.sh: line 107: 39958 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-0
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 357.6666666666667, 356.0, 54.0)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-1
+{"t": "22:27:37", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"\"}"}
+-- with a text
+no OK
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-2
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Allow» (207.0, 123.66666666666667, 172.0, 53.999999999999986)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-3
+{"t": "22:28:13", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"\"}"}
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-4
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-5
+{"t": "22:28:35", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"проверка\"}"}
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-6
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap r4-7
+{"t": "22:28:54", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#чек\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\"}"}
