@@ -665,9 +665,9 @@ try Готово
 S
   sign commands/$1.plist $2 $1; sheet $P/file/$1.shortcut $2; T=700 steps <<S
 app com.apple.shortcuts
-patience 15
+patience 60
 tap Добавить
-wait 2
+wait 4
 home
 S
 }
@@ -731,4 +731,7 @@ snap f1
 home
 S
 }
-todo fresh hello4 watch4 share4
+hello5() { hello4; }   # the first time the import sheet came later than the driver waited
+share5() { share4; }
+watch5() { watch4; }
+todo fresh hello4 watch4 share4 hello5 share5
