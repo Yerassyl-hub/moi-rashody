@@ -520,4 +520,48 @@ S
   push 'Kaspi.kz' 'Оплата' 'Покупка 3 400 ₸ Аптека'; sleep 6; shot rr-6; came "$a" | cut -c1-700
   xcrun simctl spawn "$ID" log show --last 1m --style compact --predicate 'process CONTAINS[c] "siri" OR process CONTAINS[c] "hortcut" OR process CONTAINS[c] "workflow"' 2>/dev/null | grep -iE 'trigger|automation|notification' | tail -40 | cut -c1-400
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze stay count2
+
+witness() {   # witness <file> <name>: a command that tells what it does while the bank is in front
+  local a; T=100 steps <<S
+app com.apple.shortcuts
+patience 4
+try отменить
+wait 0.4
+try отменить
+S
+  sign commands/$1.plist $2 $1; sheet $P/file/$1.shortcut $2; T=100 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+home
+S
+  a=$(lines); go "shortcuts://run-shortcut?name=$2" 3; T=80 steps <<S
+app com.apple.springboard
+patience 5
+try Always Allow | Разрешить всегда | Разрешать всегда
+wait 1.5
+try Always Allow | Разрешить всегда | Разрешать всегда
+wait 1
+try Always Allow | Разрешить всегда | Разрешать всегда
+snap $1-0
+S
+  bank open; T=150 steps <<S
+app $BANK
+patience 8
+wait 4
+tap Оплатить
+wait 5
+tap Назад
+wait 5
+tap Оплатить
+wait 4
+app com.apple.springboard
+try Always Allow | Разрешить всегда | Разрешать всегда
+snap $1-1
+S
+  sleep 3; came "$a" | cut -c1-520
+}
+words() { witness words Words; }
+trace() { witness trace Trace; }
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2
