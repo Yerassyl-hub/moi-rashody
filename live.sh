@@ -185,4 +185,20 @@ snap h4
 ls
 S
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2
+trig() {   # the trigger «Приложение» for the stand-in, put in by hand as a person does it
+  T=900 steps <<S
+app com.apple.springboard
+try Always Allow
+app com.apple.shortcuts
+try Always Allow
+patience 10
+tap Поиск
+wait 1.5
+snap i0
+tap Автоматизация
+wait 1.5
+snap i1
+ls
+S
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig
