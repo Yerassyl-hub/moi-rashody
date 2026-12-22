@@ -1,0 +1,116 @@
+'use strict';
+/**
+ * Чем страницы на айфоне отличаются от Android: ссылки в Kaspi, свои цифры для суммы, включение автоучёта.
+ * core.js и app.js берут это через window.IPHONE.
+ */
+window.IPHONE = (() => {
+  // Те же адреса, что в assets/web/rules.json: совпадение сверяет iphone/check.cjs.
+  const links = { qr: 'https://kaspi.kz/qr', transfer: 'https://l.kaspi.kz/nra4iI0BrUs', payment: 'https://l.kaspi.kz/U9spQ17eDjm' };
+  const NAME = 'Мои расходы', q = encodeURIComponent;
+  const RUN = `shortcuts://run-shortcut?name=${q(NAME)}`, OPEN = `shortcuts://open-shortcut?name=${q(NAME)}`;
+  /**
+   * Готовых команд две: iOS 27 отдаёт «Командам» уведомления любых приложений, до неё они видели только оплату через Wallet.
+   * Номер версии приложению с экрана «Домой» не виден, узнаём по новинке, а человек может поправить.
+   */
+  const is27 = () => (Phone.kv.ios || ('ariaNotify' in Element.prototype ? 27 : 17)) === 27;
+  const add = () => `shortcuts://import-shortcut?url=${q(new URL(is27() ? '../command.shortcut' : '../command-wallet.shortcut', document.baseURI).href)}&name=${q(NAME)}`;
+  let went = false;
+
+  /* ---------- включение автоучёта ---------- */
+  const PARTS = [['Уведомления', 'Включены'], ['Команда', 'Добавлена'], ['Автоматизация', 'Включена']];
+  const when = t => `${dayName(key(new Date(t)), false).toLowerCase()} в ${clock(t)}`;
+  const steps = l => `<ol class="steps">${l.map(x => `<li><span>${x}</span></li>`).join('')}</ol>`;
+  const STEP = [
+    () => Phone.may() === 'denied' ? `
+      <p class="note">Уведомления для «${NAME}» выключены. Включите их: Настройки → Уведомления → ${NAME}, и вернитесь сюда.</p>
+      <div class="acts col"><button class="btn" data-on>Проверить ещё раз</button><button class="lnk" data-no>Буду записывать сам</button></div>` : `
+      <p class="note">После оплаты через <b>Apple Pay</b> или <b>Kaspi Алақан</b> айфон показывает уведомление. Встроенное приложение «Команды» передаст его сюда, и трата запишется сама, даже когда приложение закрыто.</p>
+      <p class="note">Команда отправляет только текст с суммой, коды подтверждения остаются на айфоне. Текст идёт через открытый сервис ntfy.sh по секретному адресу и хранится там до 12 часов.</p>
+      <div class="acts col"><button class="btn" data-on>Включить уведомления</button><button class="lnk" data-no>Буду записывать сам</button></div>`,
+    () => `
+      ${steps(['Нажмите «Добавить команду». Секретный адрес скопируется сам', 'В «Командах» вставьте его в поле и нажмите «Добавить»', 'Вернитесь сюда, нажмите «Запустить команду» и выберите «Разрешать всегда»'])}
+      <div class="acts col">${Phone.kv.added ? `<a class="btn" href="${RUN}">Запустить команду</a><a class="lnk" href="${add()}" data-add>Добавить ещё раз</a>` : `<a class="btn" href="${add()}" data-add>Добавить команду</a><button class="lnk" data-added>Уже добавил</button>`}</div>
+      ${Phone.kv.added ? '<p class="note waits" role="status">Жду ответ от команды</p>' : `<p class="note end">${is27() ? 'Это шаги для iOS 27. <button class="lk" data-ios="17">У меня старее</button>' : 'Это шаги для iOS 17–26: сама запишется только оплата через Apple Pay. <button class="lk" data-ios="27">У меня iOS 27</button>'}</p>`}`,
+    () => `
+      ${steps(is27() ? ['Откройте команду и нажмите «Автоматизация»', 'Выберите «Уведомление» и отметьте приложения <b>Kaspi.kz</b> и <b>Wallet</b>', 'Нажмите «Готово» и вернитесь сюда']
+      : ['В «Командах» откройте «Автоматизация», нажмите + и выберите «Wallet» или «Транзакция»', 'Отметьте карты, которыми платите', 'Выберите «Немедленный запуск», потом «Далее»', `Выберите команду «${NAME}»`])}
+      ${is27() ? '' : '<p class="note">Kaspi Алақан до iOS 27 сам не запишется. Обновите айфон, и он тоже попадёт в автоучёт.</p>'}
+      <div class="acts col">${went ? `<button class="btn" data-armed>Готово, включил</button><a class="lnk" href="${is27() ? OPEN : 'shortcuts://'}" data-went>Открыть ещё раз</a>` : `<a class="btn" href="${is27() ? OPEN : 'shortcuts://'}" data-went>${is27() ? 'Открыть команду' : 'Открыть «Команды»'}</a><button class="lnk" data-armed>Уже включил</button>`}</div>`,
+    () => `
+      <p class="note">${Phone.kv.real ? `Последнее уведомление пришло ${when(Phone.kv.real)}.` : 'Жду первую оплату. Она запишется сама, а приложение спросит, на что ушли деньги.'}</p>
+      <p class="note">Kaspi QR, переводы и платежи Kaspi проводит без уведомления. Платите кнопками снизу, и после возврата приложение спросит сумму.</p>
+      <div class="acts"><button class="lnk" data-again>Шаги ещё раз</button><i class="sp"></i><button class="btn" data-x>Понятно</button></div>`,
+  ];
+
+  let box = null, shown = -1;
+  function setup() {
+    if (box) return;
+    const s = box = sheet('', { label: 'Автоучёт', onClose: () => { box = null; drawAll(); } });
+    let look = null;                                                        // шаг, который человек открыл сам
+    s.draw = () => {
+      const at = look ?? Phone.stage(), done = Phone.stage(); shown = done;
+      if (done === 3 && !D.set.had) setting('had', 1);
+      s.innerHTML = `<div class="sh"><h1 class="st">${done === 3 && look === null ? 'Автоучёт работает' : 'Автоучёт'}</h1><i class="sp"></i>${X}</div>
+        <div class="parts">${PARTS.map(([n, ok], i) => `<${done > i ? `button data-look="${i}"` : 'div'} class="row${i === at ? ' q' : ''}"><span class="lead"><span class="t">${n}</span><span class="n">${done > i ? ok : i === at ? 'Сейчас' : 'Потом'}</span></span></${done > i ? 'button' : 'div'}>`).join('')}</div>
+        ${STEP[at]()}<p class="err" role="alert"></p>`;
+    };
+    s.draw();
+    s.tick = () => { if (Phone.stage() !== shown) { look = null; s.draw(); } };
+    const fail = text => { $('.err', s).textContent = text; };
+    s.addEventListener('click', async e => {
+      const b = e.target.closest('button,a'); if (!b) return;
+      const d = b.dataset;
+      if ('on' in d) {
+        b.disabled = true; b.textContent = 'Включаю…'; setting('manual', 0);
+        try { const ok = await Phone.allow(); look = null; s.draw(); if (!ok) fail('Айфон не разрешил уведомления.'); }
+        catch (x) { A.oops(x && x.stack || x); s.draw(); fail(navigator.onLine ? 'Сервис ntfy.sh не ответил. Попробуйте ещё раз через минуту.' : 'Нет интернета. Подключитесь и попробуйте ещё раз.'); }
+      }
+      else if ('add' in d) { A.copy(Relay.address(Phone.kv.topic)); toast('Адрес скопирован'); setTimeout(() => { Phone.set('added', Date.now()); if (box) s.draw(); }, 900); }
+      else if ('added' in d) { Phone.set('added', Date.now()); s.draw(); }
+      else if ('went' in d) setTimeout(() => { went = true; if (box) s.draw(); }, 900);
+      else if ('no' in d) { setting('manual', 1); s.finish(); }
+      else if (d.ios) { Phone.set('ios', +d.ios); Phone.set('added', null); s.draw(); }
+      else if ('armed' in d) { await Phone.set('armed', Date.now()); look = null; load(); s.draw(); }
+      else if ('again' in d) { look = 1; s.draw(); }
+      else if (d.look) { look = +d.look === Phone.stage() ? null : +d.look; s.draw(); }
+    });
+  }
+  /** Пришло сообщение или человек вернулся: если шаг пройден, лист сам переходит к следующему. */
+  const tick = () => { if (box) box.tick(); };
+
+  /* ---------- сумма ---------- */
+  /**
+   * Системную клавиатуру iOS открывает только в ответ на касание, а сумму приложение спрашивает само, поэтому цифры свои.
+   * Пока сумма вводится, на листе только она; «Дальше» открывает категории.
+   */
+  function pad(i, box, cents, put) {
+    const s = box.closest('dialog'), acts = $('.acts', s), p = document.createElement('div');
+    i.readOnly = true; i.inputMode = 'none'; i.autofocus = false;
+    p.className = 'pad';
+    p.innerHTML = [...'123456789', cents ? ',' : '', '0', '<'].map(k => k ? `<button type="button" data-k="${k}"${k === '<' ? ' aria-label="Стереть"' : k === ',' ? ' aria-label="Запятая"' : ''}>${k === '<' ? icon('backspace') : k}</button>` : '<i></i>').join('');
+    box.after(p);
+    let down = 0, hold = 0;
+    const press = k => { const v = i.value.replace(/\s/g, ''); put(k === '<' ? v.slice(0, -1) : k === ',' ? (v.includes(',') ? v : (v || '0') + ',') : v + k); };
+    p.addEventListener('pointerdown', e => {
+      const b = e.target.closest('[data-k]'); if (!b) return;
+      down = e.timeStamp; press(b.dataset.k); clearTimeout(hold);
+      if (b.dataset.k === '<') hold = setTimeout(put, 500, '');
+    });
+    for (const n of ['pointerup', 'pointercancel', 'pointerleave']) p.addEventListener(n, () => clearTimeout(hold));
+    p.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-k]'); if (b && e.timeStamp - down > 1500) press(b.dataset.k); });   // VoiceOver и клавиатура
+    if (!$('.tiles', s)) { p.classList.add('on'); return; }
+    const next = document.createElement('button'); next.className = 'btn'; next.dataset.next = ''; next.textContent = 'Дальше'; acts.append(next);
+    const typing = on => { s.classList.toggle('typing', on); s.scrollTop = 0; };
+    next.addEventListener('click', () => { if (tiyn(i.value)) typing(false); else toast('Введите сумму'); });
+    box.addEventListener('click', () => typing(true));
+    typing(!i.value);
+  }
+
+  return {
+    links, setup, tick, pad,
+    nag: () => D.set.had && Phone.stage() < 3 ? ['Автоучёт выключился', 'Включить'] : [['Включить автоучёт оплат', ''], ['Осталось добавить команду', 'Дальше'], ['Осталась автоматизация', 'Дальше'], ['', '']][Phone.stage()],
+    empty: 'Платите кнопками снизу: Kaspi откроется сам, а после возврата приложение спросит сумму и на что. Apple Pay и Kaspi Алақан записываются сами, когда включён автоучёт. Наличные добавляйте через плюс.',
+    lines: () => `<button class="line two" data-open="screen">${icon('bell-ringing')}<span class="t">Автоучёт<small>${is27() ? 'Apple Pay и Kaspi Алақан' : 'Apple Pay'}</small></span><span class="state${Phone.stage() === 3 ? '">Включён' : ' no">Включить'}</span></button>`,
+    note: 'Траты хранятся только на этом айфоне. Если удалить приложение с экрана «Домой», они удалятся вместе с ним.',
+  };
+})();

@@ -1,0 +1,37 @@
+/* Отличия айфона от общего app.css. */
+:root{--top:env(safe-area-inset-top,0px);--bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 8px));--kb:0px;--see:100%}
+html{-webkit-touch-callout:none;overscroll-behavior:none}
+a{color:inherit;text-decoration:none;-webkit-user-drag:none}
+:where(a):focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:58px;font-size:.8125rem;font-weight:400;border-radius:16px}
+.dock a:active{background:#ffffff24}
+/* Лист стоит над системной клавиатурой и не выше того, что она оставила. */
+dialog.sheet{bottom:var(--kb);max-height:calc(var(--see) - 28px - var(--top))}
+
+/* ---------- цифры ---------- */
+.pad{display:none;grid-template-columns:repeat(3,1fr);gap:2px 6px;margin:16px -6px 0;touch-action:none}
+.pad.on,.typing .pad{display:grid}
+.pad button{display:grid;place-items:center;min-height:clamp(46px,7.4vh,60px);border-radius:16px;font-size:1.75rem;font-weight:420;font-variant-numeric:tabular-nums}
+.pad button:active{background:var(--tile)}
+.pad .i{width:1.75rem;height:1.75rem}
+.sumin input[readonly]{caret-color:transparent;cursor:pointer;user-select:none;-webkit-user-select:none}
+.typing .sumin span::after,.sumin:has(+.pad.on) span::after{content:"";position:absolute;left:calc(100% + 2px);top:16%;bottom:16%;width:3px;border-radius:2px;background:var(--mark);animation:blink 1.1s steps(1) infinite}
+.typing .sumin i,.sumin:has(+.pad.on) i{margin-left:.5em}
+@keyframes blink{50%{opacity:0}}
+.typing .chips,.typing .tiles,.typing .in,.typing .sumin~.ask,.typing [data-ok],.typing [data-off],.typing [data-del]{display:none}
+.acts [data-next]{display:none}
+.typing .acts [data-next]{display:block}
+
+/* ---------- включение автоучёта ---------- */
+.parts{margin:14px 0 4px}
+.parts .row{min-height:40px}
+.parts .n{font-weight:300;color:var(--soft)}
+.parts button .n{color:var(--ink)}
+.parts .q .n{font-weight:480;color:var(--on-mark)}
+.sheet .err{color:var(--bad);font-size:.9375rem;margin-top:10px}
+.sheet .err:empty{display:none}
+.lk{padding:12px 0;margin:-12px 0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.note.end{margin-top:14px}
+a.btn{display:grid;place-items:center}
+a.lnk{display:grid;place-items:center}
+.waits::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.6em;border-radius:50%;background:var(--mark);box-shadow:0 0 0 1px var(--ink);animation:blink 1.6s steps(1) infinite}

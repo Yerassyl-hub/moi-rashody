@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://ntfy.sh; manifest-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'">
+<base href="iphone/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0c0d0e" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Мои расходы">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Мои расходы</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="iphone.css">
+</head>
+<body class="wait">
+<div id="app">
+  <header class="head">
+    <div role="tablist" aria-label="Разделы">
+      <button class="tab" role="tab" aria-selected="true" data-tab="0">Траты</button><button class="tab" role="tab" aria-selected="false" data-tab="1">Статистика</button>
+    </div>
+    <i class="sp"></i>
+    <button class="ib" id="plus" aria-label="Записать вручную"></button>
+    <button class="ib" id="gear" aria-label="Настройки"></button>
+  </header>
+  <main class="pages" id="pages">
+    <section class="page" id="feed" aria-label="Траты"></section>
+    <section class="page" id="stats" aria-label="Статистика"></section>
+  </main>
+</div>
+<i class="fade"></i>
+<nav class="dock" aria-label="Оплатить через Kaspi"></nav>
+<script src="icons.js"></script>
+<script src="version.js"></script>
+<script src="catch.js"></script>
+<script src="store.js"></script>
+<script src="relay.js"></script>
+<script src="phone.js"></script>
+<script src="setup.js"></script>
+<script src="boot.js"></script>
+</body>
+</html>

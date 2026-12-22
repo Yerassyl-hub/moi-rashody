@@ -1,0 +1,14 @@
+/* Страница по ссылке: что это и как поставить. */
+body.land{overflow:auto;height:auto;min-height:100%}
+.land main{max-width:430px;margin:auto;padding:calc(28px + var(--top)) var(--side) calc(40px + env(safe-area-inset-bottom,0px))}
+.land img{display:block;border-radius:17px;box-shadow:0 0 0 1px var(--line)}
+.land h1{margin-top:18px;font-size:2.75rem;font-weight:480;line-height:1.05;letter-spacing:-.035em}
+.lede{margin-top:12px;font-size:1.1875rem;line-height:1.4}
+.demo{margin-top:22px}
+.land h2{margin-top:30px}
+.land .steps{margin-top:8px}
+.land .steps .i{display:inline-block;width:1.375rem;height:1.375rem;margin:0 .1em;vertical-align:-.32em}
+.land .btn{margin-top:16px}
+.land .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.code{display:block;width:216px;margin-top:18px;padding:14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);fill:#121314}
+.land:not(.phone) main{display:grid;align-content:center;min-height:100vh}
