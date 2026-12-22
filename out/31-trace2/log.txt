@@ -1,0 +1,49 @@
+./run.sh: line 24: 47079 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Allow» (207.0, 225.66666666666666, 172.0, 53.99999999999997)
+snap t2-1
+{"t": "21:14:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"start\"}"}
+{"t": "21:14:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Показано\",\"value\":\"\"}"}
+{"t": "21:14:59", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Кнопка\",\"value\":\"\"}"}
+{"t": "21:14:59", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"\"}"}
+{"t": "21:15:00", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"x\"}"}
+kz.yera.bank: 47510
+./live.sh: line 589: 47388 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./run.sh: line 24: 47849 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap t2-3
+{"t": "21:14:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"start\"}"}
+{"t": "21:14:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Показано\",\"value\":\"\"}"}
+{"t": "21:14:59", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Кнопка\",\"value\":\"\"}"}
+{"t": "21:14:59", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"\"}"}
+{"t": "21:15:00", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"x\"}"}
+{"t": "21:15:04", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"xx\"}"}
+{"t": "21:15:30", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"\"}"}
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+snap t2-4
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap t2-5
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+snap t2-6
+tap Назад  ->  9 «Назад» (24.0, 406.66666666666674, 354.0, 34.333333333333314)
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+try Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+no Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать
+snap t2-7
+==
+{"t": "21:14:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"start\"}"}
+{"t": "21:14:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Показано\",\"value\":\"\"}"}
+{"t": "21:14:59", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Кнопка\",\"value\":\"\"}"}
+{"t": "21:14:59", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"\"}"}
+{"t": "21:15:00", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"x\"}"}
+{"t": "21:15:04", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"xx\"}"}
+{"t": "21:15:30", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"\"}"}
+{"t": "21:15:59", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"\"}"}
+{"t": "21:16:21", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Кнопка\",\"value\":\"да\"}"}
+{"t": "21:16:45", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Показано\",\"value\":\"\"}"}
+{"t": "21:16:57", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Мимо\",\"value\":\"\"}"}
+{"t": "21:16:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Кнопка\",\"value\":\"да\"}"}
+{"t": "21:16:58", "m": "POST", "p": "/trace", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"set\":\"Показано\",\"value\":\"\"}"}
