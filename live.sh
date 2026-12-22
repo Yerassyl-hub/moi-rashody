@@ -735,4 +735,20 @@ hello5() { hello4; }   # the first time the import sheet came later than the dri
 share5() { share4; }
 watch5() { watch4; }
 watch6() { watch4; }      # «Оплатить» without a sum on it counts now too
-todo fresh hello4 watch4 share4 hello5 share5 watch6
+suspects() {   # what of it does the share sheet not know? Five small commands, a text, a picture and a file
+  local n k a; for n in sa sb sc sd se; do install $n S-$n; done
+  for k in текстом файлом картинкой; do for n in sa sb sc sd se; do [ $k = текстом ] || [ $n = se ] || [ $n = sa ] || continue; a=$(lines); echo "== $k $n"; bank open; sleep 2; T=500 steps <<S
+app $BANK
+patience 8
+tap Чек $k
+wait 3
+swipe up
+wait 1.5
+snap su-$k-$n-0
+try S-$n
+wait 3
+S
+    yes su-$k-$n-1; yes su-$k-$n-2; sleep 2; came "$a" | cut -c1-500
+  done; done
+}
+todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects
