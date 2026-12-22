@@ -8,7 +8,7 @@ jobs:
   look:
     runs-on: xcode-27
     timeout-minutes: 180
-    env: { LIMIT: 10200, IDLE: 1500, GITHUB_TOKEN: "${{ github.token }}" }
+    env: { LIMIT: 10200, IDLE: 1200, GITHUB_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@v4
       - run: ./run.sh
