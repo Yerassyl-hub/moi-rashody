@@ -752,4 +752,17 @@ S
     yes su-$k-$n-1; yes su-$k-$n-2; sleep 2; came "$a" | cut -c1-500
   done; done
 }
-todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7
+watch8() {   # which way does the whole command take, what does every look read, how long does it last?
+  local a n=Trace8; install trace8 $n; a=$(lines); go "shortcuts://run-shortcut?name=$n" 3; yes t8-0; bank open; sleep 25; shot t8-1; yes t8-2; T=300 steps <<S
+app $BANK
+patience 8
+tap Назад
+S
+  sleep 10; shot t8-3; T=300 steps <<S
+app $BANK
+patience 8
+tap Оплатить
+S
+  sleep 15; shot t8-4; yes t8-5; sleep 10; came "$a" | cut -d'"' -f4,24- | cut -c1-300
+}
+todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8
