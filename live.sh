@@ -793,4 +793,20 @@ Q
   for f in $(find "$DATA" -name 'Tools*.sqlite' 2>/dev/null | head -3); do echo "== ${f##*/}"; sqlite3 "$f" "select id, visibilityFlags, flags, authenticationPolicy, quote(requirements) from Tools where id like '%textfrom%' or id like '%onscreen%' or id like '%recogni%' or id like '%ocr%' or id like '%extract%'" 2>&1 | cut -c1-700 | head -14 || true; done
 }
 defs2() { defs; }
-todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8 share9 defs defs2
+old9() {   # the command for iOS 17–26: by hand, with the word, a receipt as a text and as a file
+  local k a n=Old9; install old9 $n; a=$(lines); go "shortcuts://run-shortcut?name=$n" 5; yes o9-0; yes o9-1; go "shortcuts://run-shortcut?name=$n&input=text&text=%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D0%BA%D0%B0" 5; yes o9-2; yes o9-3; sleep 2; came "$a" | cut -d'"' -f4,24- | cut -c1-300
+  for k in текстом файлом; do a=$(lines); echo "== $k"; bank open; sleep 2; T=500 steps <<S
+app $BANK
+patience 8
+tap Чек $k
+wait 3
+swipe up
+wait 1.5
+snap o9-$k-0
+try $n
+wait 3
+S
+    yes o9-$k-1; yes o9-$k-2; yes o9-$k-3; sleep 3; came "$a" | cut -d'"' -f4,24- | cut -c1-420
+  done
+}
+todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8 share9 defs defs2 old9
