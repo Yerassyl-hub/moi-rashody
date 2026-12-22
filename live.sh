@@ -94,4 +94,14 @@ S
   came "$a"
 }
 open() { look open; }
-todo begin take add open
+bring() {   # Safari stops the walker, so the file comes by other ways, and simctl takes the pictures
+  local f=$P/file/look.shortcut m g q; ls -la "$f"
+  for m in "$DATA"/Containers/Shared/AppGroup/*/.com.apple.mobile_container_manager.metadata.plist; do [ "$(plutil -extract MCMMetadataIdentifier raw "$m")" = group.com.apple.FileProvider.LocalStorage ] && g=$(dirname "$m"); done
+  echo "storage ${g:-none}"; mkdir -p "$g/File Provider Storage"; cp "$f" "$g/File Provider Storage/Probe.shortcut"; q=$(python3 -c 'import sys, urllib.parse as u; print(u.quote(sys.argv[1]))' "$g/File Provider Storage/Probe.shortcut")
+  limit 20 xcrun simctl launch "$ID" com.apple.shortcuts; sleep 2; shot d0
+  go 'shortcuts://import-shortcut?url=http%3A%2F%2Flocalhost%3A8899%2Ffile%2Flook.shortcut&name=Probe' 7; shot d1
+  limit 20 xcrun simctl openurl "$ID" "file://$q"; sleep 7; shot d2
+  limit 20 xcrun simctl openurl "$ID" "shareddocuments://$q"; sleep 7; shot d3
+  tail -4 $P/requests.txt | cut -c1-300; base db; grep -c . $P/new/db.txt
+}
+todo begin take add bring
