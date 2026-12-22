@@ -734,4 +734,5 @@ S
 hello5() { hello4; }   # the first time the import sheet came later than the driver waited
 share5() { share4; }
 watch5() { watch4; }
-todo fresh hello4 watch4 share4 hello5 share5
+watch6() { watch4; }      # «Оплатить» without a sum on it counts now too
+todo fresh hello4 watch4 share4 hello5 share5 watch6
