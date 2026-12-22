@@ -1,5 +1,0 @@
-kz.yera.bank: 82311
-./run.sh: line 25: 82266 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-kz.yera.bank: 82311
-./live.sh: line 150: 82413 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 150: 83706 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1

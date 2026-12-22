@@ -1,9 +1,0 @@
-  9 «Параметры действия» =  14,53
-  9 «Параметры действия» =  14,364
-try Always Allow | Разрешить всегда  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
-no Always Allow | Разрешить всегда
-front ["com.apple.springboard", "kz.yera.bank"]
-kz.yera.bank: 82311
-./live.sh: line 151: 94791 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-{"t": "20:25:10", "m": "POST", "p": "/long", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"n\":\"1\",\"text\":\"Команды\\nLong, Нет действи
-./live.sh: line 151: 95372 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1

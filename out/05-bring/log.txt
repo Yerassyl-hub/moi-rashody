@@ -1,9 +1,0 @@
--rw-r--r--  1 runner  wheel  22853 Dec 22 19:50 /tmp/probe/file/look.shortcut
-storage /Users/runner/Library/Developer/CoreSimulator/Devices/EA169D1B-4974-4345-ABE5-9E5205241D5E/data/Containers/Shared/AppGroup/72A49490-B474-4568-A3B0-9C8AE386A31C
-com.apple.shortcuts: 6061
-./live.sh: line 97: 38587 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./run.sh: line 25: 38608 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 97: 39317 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 97: 39707 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 97: 40127 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-36

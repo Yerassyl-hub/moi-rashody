@@ -1,6 +1,0 @@
-/tmp/Bank2.app: replacing existing signature
-installed 0
-kz.yera.bank: 90633
-./live.sh: line 391: 90558 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-no Allow | Разрешить
-snap bell-0

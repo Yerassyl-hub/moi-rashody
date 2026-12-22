@@ -1,2 +1,0 @@
-Query chain:
- →Find: Application 'com.apple.shortcuts'
