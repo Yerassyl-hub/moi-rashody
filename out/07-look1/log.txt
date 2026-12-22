@@ -1,0 +1,19 @@
+kz.yera.bank: 46830
+./run.sh: line 25: 46664 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap open-0
+no Открыть | Open
+kz.yera.bank: 46830
+./run.sh: line 24: 47017 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+front ["com.apple.springboard", "kz.yera.bank"]
+snap open-1
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+snap open-2
+try Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+snap open-3
+try Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+snap open-4
+front ["com.apple.springboard", "kz.yera.bank"]
+{"t": "20:09:27", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"Bank\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\nЧек картинкой\\nЧек картинкой\\nЧек текстом\\nЧек текстом\\nрежим open\",\"what\":\"focused\"}"}
