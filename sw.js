@@ -11,7 +11,7 @@ const V = {
   "Исправил остановку команды на проверке и на квитанции",
   "Нужна новая команда: Настройки → Автоучёт → Шаги ещё раз, старую удалите"
  ],
- "mark": "c8e0d494",
+ "mark": "6bb148d6",
  "files": {
   "index.html": "d3daa6da926fe2b2504059f22131e3c2ba6aeab5349c3089d9964050e3a991c4",
   "app.html": "81cd5c6354c73ead707a9d2916bad48a9311b989a1b856b75daf84d1bce2363c",
@@ -33,7 +33,7 @@ const V = {
   "iphone/icon-192.png": "45be598d7ece258b2460d3dad5202dae561d1a51a035757aeb62b65962c8cb6f",
   "iphone/icon-512.png": "d305294e0e7af0a610d04487b108898ed09635f6a3f8f24e75f983f06b3bf2ab",
   "iphone/icon-mask.png": "da2698d034fa89650ce4cb12285e49a861be00184075b70ffe191657d24539ea",
-  "iphone/install.js": "e001c19cadcbc20884caac9c44886cd632883c86bd7062dca15d9496183bc715",
+  "iphone/install.js": "9f5d98c8cbea621b7b588d4de88d78665729edf7d17cdb743e8243af2f727618",
   "iphone/version.js": "44798196dc943f48156e50105df78b149dd1a8d6e419bf041f6f748c169da71d",
   "iphone/lib/pdf.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "iphone/lib/pdf.worker.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
