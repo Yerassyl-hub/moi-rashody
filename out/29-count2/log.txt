@@ -1,0 +1,12 @@
+long: 6
+{"t": "20:25:10", "m": "POST", "p": "/long", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"n\":\"1\",\"text\":\"Команды\\nLong, Нет действий\\nLong\\nProbe, Нет действий\\nProbe\\nНовая команда\\nдоб
+{"t": "21:07:57", "m": "POST", "p": "/long", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"n\":\"5\",\"text\":\"Bank\"}"}
+pay: 12
+{"t": "20:10:42", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"Bank\",\"what\":\"all\"}"}
+{"t": "20:11:52", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"Bank\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\nЧек картинкой\\nЧек картинкой\\nЧек текстом\\nЧек текстом\\nрежим window\",\"what\":\"focused\"}"}
+{"t": "20:11:57", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"Bank\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\nЧек картинкой\\nЧек картинкой\\nЧек текстом\\nЧек текстом\\nрежим window\",\"what\":\"all\"}"}
+{"t": "20:12:03", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"Bank\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\nЧек картинкой\\nЧек картинкой\\nЧек текстом\\nЧек текстом\\nрежим window\",\"what\":\"focused\"}"}
+{"t": "20:12:05", "m": "POST", "p": "/pay", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"Bank\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\nЧек картинкой\\nЧек картинкой\\nЧек текстом\\nЧек текстом\\nрежим window\",\"what\":\"all\"}"}
+   6 {"m": "POST", "p": "/long", "type": "applic
+  12 {"m": "POST", "p": "/pay", "type": "applica
+   5 {"m": "POST", "p": "/pay/picture", "type": 
