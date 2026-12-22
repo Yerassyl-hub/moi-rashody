@@ -765,4 +765,19 @@ tap Оплатить
 S
   sleep 15; shot t8-4; yes t8-5; sleep 10; came "$a" | cut -d'"' -f4,24- | cut -c1-300
 }
-todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8
+share9() {   # the whole command from the share sheet, with the witness
+  local k a n=Trace9; install trace9 $n; for k in текстом файлом; do a=$(lines); echo "== $k"; bank open; sleep 2; T=500 steps <<S
+app $BANK
+patience 8
+tap Чек $k
+wait 3
+swipe up
+wait 1.5
+snap t9-$k-0
+try $n
+wait 3
+S
+    yes t9-$k-1; yes t9-$k-2; yes t9-$k-3; sleep 4; yes t9-$k-4; sleep 3; came "$a" | cut -d'"' -f4,24- | cut -c1-420
+  done
+}
+todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8 share9
