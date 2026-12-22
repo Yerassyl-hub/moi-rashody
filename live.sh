@@ -483,4 +483,41 @@ snap stay-0
 S
   bank open; for i in 1 2 3 4 5 6 7 8 9 10; do sleep 15; echo "$(date +%T) $(tail -n +$((a + 1)) $P/requests.txt | grep -c '"/long"')"; done; shot stay-1; came "$a" | sed -n '1p;$p' | cut -c1-300
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what gaze stay count2
+
+ring2() {   # the same with the right application: its row is looked for by typing, because the list moves under the finger
+  local a; T=100 steps <<S
+app com.apple.shortcuts
+patience 4
+try отменить
+wait 0.5
+try отменить
+S
+  sign commands/ring.plist Ring2 ring2; sheet $P/file/ring2.shortcut Ring2; T=400 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+tap Поиск
+wait 1
+tap Автоматизация
+wait 1
+tap Уведомление
+wait 1.5
+tap Приложение | Выбрать | Приложения
+wait 2.5
+snap rr-0
+tap Поиск
+wait 1
+type Bank
+wait 2
+snap rr-1
+tap Bank
+wait 1.5
+snap rr-2
+home
+S
+  a=$(lines); push 'Kaspi.kz' '' 'Покупка 1 250 ₸ Magnum'; sleep 5; shot rr-3; yes27 rr-4; sleep 2; yes27 rr-5; came "$a" | cut -c1-700; a=$(lines)
+  push 'Kaspi.kz' 'Оплата' 'Покупка 3 400 ₸ Аптека'; sleep 6; shot rr-6; came "$a" | cut -c1-700
+  xcrun simctl spawn "$ID" log show --last 1m --style compact --predicate 'process CONTAINS[c] "siri" OR process CONTAINS[c] "hortcut" OR process CONTAINS[c] "workflow"' 2>/dev/null | grep -iE 'trigger|automation|notification' | tail -40 | cut -c1-400
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze stay count2
