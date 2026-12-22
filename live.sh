@@ -148,4 +148,41 @@ ls
 S
 }
 long() { local a; a=$(lines); bank open; go 'shortcuts://run-shortcut?name=Long' 3; limit 40 xcrun simctl launch "$ID" $BANK; sleep 15; shot g0; came "$a" | cut -c1-260 | tail -5; }
-todo begin take add bring put look1 look2 look3 real long
+long2() {   # the question of Long gets its yes, then the command runs on while other things are done
+  local a; a=$(lines); T=300 steps <<S
+app com.apple.springboard
+try Always Allow | Разрешить всегда
+app com.apple.shortcuts
+try Always Allow | Разрешить всегда
+wait 1
+front
+S
+  limit 40 xcrun simctl launch "$ID" $BANK; sleep 8; shot h0; came "$a" | cut -c1-200 | tail -4
+}
+real2() {   # the import again up to its end, then the editor
+  sheet $P/file/real.shortcut Real; T=900 steps <<S
+app com.apple.shortcuts
+patience 15
+snap h1
+tap Настроить быструю команду
+wait 1
+field
+type http://localhost:8899/pay
+try Продолжить
+wait 1
+try Закрыть
+wait 1
+snap h2
+tap Добавить
+wait 3
+snap h3
+S
+  base db; grep -E 'ZSHORTCUT |ZNAME|ZTRIGGER' $P/new/db.txt | head -20
+  go 'shortcuts://open-shortcut?name=Real' 5; T=600 steps <<S
+app com.apple.shortcuts
+patience 10
+snap h4
+ls
+S
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2
