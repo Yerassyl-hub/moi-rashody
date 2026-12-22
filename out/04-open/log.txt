@@ -1,0 +1,18 @@
+kz.yera.bank: 32669
+./run.sh: line 25: 32441 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap open-0
+no Открыть | Open
+kz.yera.bank: 32669
+./run.sh: line 24: 32957 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+front ["com.apple.springboard", "kz.yera.bank"]
+snap open-1
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+snap open-2
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+snap open-3
+no Разрешить всегда | Всегда разрешать | Разрешить | Always Allow | Allow
+snap open-4
+front ["com.apple.springboard", "kz.yera.bank"]
