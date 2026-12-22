@@ -219,4 +219,15 @@ wait 1
 snap j3
 S
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2
+trig3() {
+  shot k0; T=400 steps <<S
+app com.apple.shortcuts
+patience 6
+snap k1
+try Приложение
+wait 1.5
+snap k2
+S
+  shot k3
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3
