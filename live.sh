@@ -564,4 +564,68 @@ S
 }
 words() { witness words Words; }
 trace() { witness trace Trace; }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2
+YES='Always Allow | Разрешить всегда | Разрешать всегда | Allow | Разрешить | Разрешать'
+yes() { T=${T:-300} steps <<S
+app com.apple.springboard
+patience 3
+try $YES
+wait 1.5
+try $YES
+wait 1
+snap $1
+S
+}
+hello3() {   # the real command by hand: does it say hello, and does it read a receipt that is given to it?
+  local a; T=700 steps <<S
+app com.apple.shortcuts
+patience 4
+try отменить
+try Готово
+home
+S
+  a=$(lines); go 'shortcuts://run-shortcut?name=Real3' 5; shot h3-0; yes h3-1; sleep 2; came "$a" | cut -c1-600
+  a=$(lines); go 'shortcuts://run-shortcut?name=Real3&input=text&text=%D0%9F%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%20%D1%83%D1%81%D0%BF%D0%B5%D1%88%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%0A1%20250%20%E2%82%B8%0AMagnum' 5; shot h3-2; yes h3-3; sleep 2; came "$a" | cut -c1-600
+}
+trace2() {   # the watching with its witness again, now with the right answer to «may it connect»
+  local a; a=$(lines); go 'shortcuts://run-shortcut?name=Trace' 4; shot t2-0; yes t2-1; came "$a" | cut -c1-300; bank open; sleep 7; shot t2-2; yes t2-3; came "$a" | cut -c1-300; T=700 steps <<S
+app $BANK
+patience 8
+tap Оплатить
+wait 8
+snap t2-4
+S
+  yes t2-5; sleep 5; yes t2-6; T=700 steps <<S
+app $BANK
+patience 8
+tap Назад
+wait 8
+tap Оплатить
+wait 8
+S
+  yes t2-7; sleep 3; echo ==; came "$a" | cut -c1-420
+}
+words2() {   # what every pattern finds, reading by reading
+  local a; T=700 steps <<S
+app com.apple.shortcuts
+patience 4
+try отменить
+try Готово
+S
+  sign commands/words.plist Words words; sheet $P/file/words.shortcut Words; T=700 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+home
+S
+  a=$(lines); go 'shortcuts://run-shortcut?name=Words' 4; yes w2-0; bank open; sleep 6; yes w2-1; T=700 steps <<S
+app $BANK
+patience 8
+tap Оплатить
+wait 8
+tap Назад
+wait 6
+S
+  yes w2-2; sleep 6; came "$a" | cut -c1-520
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring what ring2 gaze words trace stay count2 hello3 trace2 words2
