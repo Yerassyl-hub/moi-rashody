@@ -36,3 +36,8 @@ a.btn{display:grid;place-items:center}
 a.lnk{display:grid;place-items:center}
 .waits::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.6em;border-radius:50%;background:var(--mark);box-shadow:0 0 0 1px var(--ink);animation:blink 1.6s steps(1) infinite}
 .nb{white-space:nowrap}
+/* Начало команды, как его рисуют «Команды». */
+.trig{display:flex;gap:12px;margin:12px 0 4px;padding:14px 16px;border-radius:16px;background:var(--tile);line-height:1.6}
+.trig b{padding:3px 8px;border-radius:8px;background:var(--sheet);font-weight:420;white-space:nowrap}
+.trig+.note+.steps{margin-top:0}
+summary{padding:8px 0;color:var(--ink);cursor:pointer}

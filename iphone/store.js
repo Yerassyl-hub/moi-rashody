@@ -72,7 +72,7 @@ self.Store = (() => {
     const raw = Catch.unpack(msg), text = [raw.app && `[${raw.app}]`, raw.title, raw.sub, raw.body].filter(Boolean).join(' | ');
     if (msg.probe) { await remember(''); await s.put('kv', { k: 'pushed', v: at }); return { what: 'probe' }; }
     await s.put('kv', { k: 'linked', v: at }); await s.del('kv', 'moved');
-    if (!Catch.clean(raw.title + raw.sub + raw.body)) { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test' }; }
+    if (!Catch.clean(raw.title + raw.sub + raw.body)) { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test', armed: await kv(s, 'armed') || await kv(s, 'real') }; }
     await s.put('kv', { k: 'real', v: at });
 
     const p = Catch.parse(raw);

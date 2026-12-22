@@ -1,15 +1,38 @@
 'use strict';
-/* Страница по ссылке: айфону показывает, как поставить приложение, Android — файл, компьютеру — код для камеры телефона. */
+/**
+ * Две страницы для браузера. Страница по ссылке: айфону показывает, как поставить приложение, Android — файл, компьютеру — код для камеры телефона.
+ * Страница команды (command.html): приложение открывает её в Safari, потому что «Команды» принимают файл только из его загрузок.
+ */
 (() => {
   document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  const $ = id => document.getElementById(id), ua = navigator.userAgent, take = $('take'), pad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const safari = +(ua.match(/Version\/(\d+)/) || [])[1] || 27;               // внутри чужого приложения номера нет
+  /** Строка адреса, какой её рисует эта версия Safari: видно, куда нажать. */
+  const hit = i => `<b>${i}</b>`, url = i => `<i class="url">${i}<em>адрес</em><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.67,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></svg></i>`;
+  const bar = safari > 26 ? `<i><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></i>${url(hit('<svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M32 64H224a8 8 0 0 1 0 16H32a8 8 0 0 1 0-16Zm0 56H224a8 8 0 0 1 0 16H32a8 8 0 0 1 0-16Zm0 56H160a8 8 0 0 1 0 16H32a8 8 0 0 1 0-16Z"/></svg>'))}<i><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg></i>` : `<i><svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg></i>${url('<svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M32 64H224a8 8 0 0 1 0 16H32a8 8 0 0 1 0-16Zm0 56H224a8 8 0 0 1 0 16H32a8 8 0 0 1 0-16Zm0 56H160a8 8 0 0 1 0 16H32a8 8 0 0 1 0-16Z"/></svg>')}${hit('<svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></svg>')}`;
+  const draw = id => $(id).insertAdjacentHTML('beforeend', `<span class="bar" aria-hidden="true">${bar}</span>`);
+
+  if (take) {
+    if (safari < 27) {
+      take.href = 'command-wallet.shortcut';
+      $('find').innerHTML = 'Нажмите значок загрузки <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg> у\u00a0адреса, потом «Загрузки» и «Мои расходы»';
+      $('add').textContent = 'Закройте клавиатуру и нажмите «Добавить»';
+      $('then').textContent = 'Вернитесь в «Мои расходы» на экране «Домой»';
+    } else if (!pad) draw('find');
+    // Второй файл назывался бы иначе, а с ним и команда, и приложение не нашло бы её по имени.
+    take.addEventListener('click', () => setTimeout(() => { take.textContent = 'Скачать ещё раз'; take.className = 'lnk'; }, 1500));
+    return;
+  }
   if (navigator.standalone === true || matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches) { location.replace('app.html'); return; }
-  const ua = navigator.userAgent, how = document.getElementById('how'), safari = +(ua.match(/Version\/(\d+)/) || [])[1];
-  const APK = 'https://raw.githubusercontent.com/Yerassyl-hub/moi-rashody/main/Moi-rashody.apk', GUIDE = 'https://github.com/Yerassyl-hub/moi-rashody';
-  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) {
+  const how = $('how'), APK = 'https://raw.githubusercontent.com/Yerassyl-hub/moi-rashody/main/Moi-rashody.apk', GUIDE = 'https://github.com/Yerassyl-hub/moi-rashody';
+  if (pad || /iPhone|iPod/.test(ua)) {
     document.body.classList.add('phone');
-    if (safari && safari < 26) document.getElementById('share').innerHTML = 'Нажмите «Поделиться» <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg> ' + (/iPad|Macintosh/.test(ua) ? 'вверху экрана' : 'внизу экрана');
+    if (pad || safari < 26) $('menu').innerHTML = 'Нажмите «Поделиться» <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg> ' + (pad ? 'вверху экрана' : 'внизу экрана');
+    else if (safari === 26) $('menu').innerHTML = 'Нажмите <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Z"/></svg> справа от адреса, потом «Поделиться» <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,112v96a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V112A16,16,0,0,1,56,96H80a8,8,0,0,1,0,16H56v96H200V112H176a8,8,0,0,1,0-16h24A16,16,0,0,1,216,112ZM93.66,69.66,120,43.31V136a8,8,0,0,0,16,0V43.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,69.66Z"/></svg>';
+    if (safari < 27) $('add').innerHTML = 'Выберите «На экран &#8288;„Домой“» <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208Zm-32-80a8,8,0,0,1-8,8H136v32a8,8,0,0,1-16,0V136H88a8,8,0,0,1,0-16h32V88a8,8,0,0,1,16,0v32h32A8,8,0,0,1,176,128Z"/></svg>';
+    if (!pad && safari > 25) draw('menu');
     // Внутри Telegram, Instagram и других приложений страницу на экран «Домой» не поставить.
-    if (!/Safari\//.test(ua) || /Telegram|Instagram|FBAN|FBAV|WhatsApp|VK/i.test(ua)) document.getElementById('else').innerHTML = '<b>Сначала откройте эту страницу в Safari:</b> она сейчас открыта внутри другого приложения.';
+    if (!/Safari\//.test(ua) || /Telegram|Instagram|FBAN|FBAV|WhatsApp|VK/i.test(ua)) $('else').innerHTML = '<b>Сначала откройте эту страницу в Safari:</b> она сейчас открыта внутри другого приложения.';
     return;
   }
   if (/Android/.test(ua)) {

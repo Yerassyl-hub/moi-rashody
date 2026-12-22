@@ -8,12 +8,13 @@ window.IPHONE = (() => {
   const links = { qr: 'https://kaspi.kz/qr', transfer: 'https://l.kaspi.kz/nra4iI0BrUs', payment: 'https://l.kaspi.kz/U9spQ17eDjm' };
   const NAME = 'Мои расходы', q = encodeURIComponent;
   const RUN = `shortcuts://run-shortcut?name=${q(NAME)}`, OPEN = `shortcuts://open-shortcut?name=${q(NAME)}`;
+  /** Файл команды «Команды» принимают только из загрузок Safari, поэтому её добавляют со страницы, которую открывает сам Safari. */
+  const ADD = 'x-safari-' + new URL('../command.html', document.baseURI).href;
   /**
-   * Готовых команд две: iOS 27 отдаёт «Командам» уведомления любых приложений, до неё они видели только оплату через Wallet.
+   * iOS 27 отдаёт «Командам» уведомления любых приложений, до неё они видели только оплату через Wallet.
    * Номер версии приложению с экрана «Домой» не виден, узнаём по новинке, а человек может поправить.
    */
   const is27 = () => (Phone.kv.ios || ('ariaNotify' in Element.prototype ? 27 : 17)) === 27;
-  const add = () => `shortcuts://import-shortcut?url=${q(new URL(is27() ? '../command.shortcut' : '../command-wallet.shortcut', document.baseURI).href)}&name=${q(NAME)}`;
   let went = false;
 
   /* ---------- включение автоучёта ---------- */
@@ -29,20 +30,25 @@ window.IPHONE = (() => {
       <div class="acts col"><button class="btn" data-on>Включить уведомления</button><button class="lnk" data-no>Буду записывать сам</button></div>`,
     () => `
       ${Phone.kv.moved ? '<p class="note">Айфон отменил прежний адрес для уведомлений, и команда шлёт оплаты по старому. Замените его на новый.</p>' : ''}
-      ${steps(Phone.kv.moved ? ['Нажмите «Открыть команду». Новый адрес скопируется сам', 'В первом блоке «Текст» сотрите старый адрес, вставьте новый и нажмите «Готово»', 'Вернитесь сюда и нажмите «Запустить команду»']
-      : ['Нажмите «Добавить команду». Секретный адрес скопируется сам', 'В «Командах» вставьте его в поле и нажмите «Добавить»', 'Вернитесь сюда, нажмите «Запустить команду» и выберите «Разрешать всегда»'])}
-      <div class="acts col">${Phone.kv.added ? `<a class="btn" href="${RUN}">Запустить команду</a>${Phone.kv.moved ? `<a class="lnk" href="${OPEN}" data-add>Открыть команду ещё раз</a>` : `<a class="lnk" href="${add()}" data-add>Добавить ещё раз</a>`}`
+      ${steps(Phone.kv.moved ? ['Нажмите «Открыть команду». Новый адрес скопируется сам', `В первом блоке «Текст» сотрите старый адрес и вставьте новый${is27() ? '' : ', потом нажмите «Готово»'}`, 'Вернитесь сюда и нажмите «Запустить команду»']
+      : ['Нажмите «Добавить команду». Адрес скопируется сам, а в Safari откроются шаги', 'Пройдите их и вернитесь сюда', `Нажмите «Запустить команду», потом ${is27() ? '«Разрешить»' : '«Разрешать всегда»'}`])}
+      <div class="acts col">${Phone.kv.added ? `<a class="btn" href="${RUN}">Запустить команду</a>${Phone.kv.moved ? `<a class="lnk" href="${OPEN}" data-add>Открыть команду ещё раз</a>` : `<a class="lnk" href="${ADD}" data-add>Открыть шаги ещё раз</a>`}`
       : Phone.kv.moved ? `<a class="btn" href="${OPEN}" data-add>Открыть команду</a><button class="lnk" data-lost>Команды больше нет</button>`
-      : `<a class="btn" href="${add()}" data-add>Добавить команду</a><button class="lnk" data-added>Уже добавил</button>`}</div>
-      ${Phone.kv.added ? '<p class="note waits" role="status">Жду ответ от команды</p>' : Phone.kv.moved ? '' : `<p class="note end">${is27() ? 'Это шаги для iOS 27. <button class="lk" data-ios="17">У меня старее</button>' : 'Это шаги для iOS 17–26: сама запишется только оплата через Apple Pay. <button class="lk" data-ios="27">У меня iOS 27</button>'}</p>`}`,
-    () => `
-      ${steps(is27() ? ['Откройте команду и нажмите «Автоматизация»', 'Выберите «Уведомление» и отметьте приложения <b>Kaspi.kz</b> и <b>Wallet</b>', 'Нажмите «Готово» и вернитесь сюда']
-      : ['В «Командах» откройте «Автоматизация», нажмите + и выберите «Wallet» или «Транзакция»', 'Отметьте карты, которыми платите', 'Выберите «Немедленный запуск», потом «Далее»', `Выберите команду «${NAME}»`])}
-      ${is27() ? '' : '<p class="note">Kaspi Алақан до iOS 27 сам не запишется. Обновите айфон, и он тоже попадёт в автоучёт.</p>'}
-      <div class="acts col">${went ? `<button class="btn" data-armed>Готово, включил</button><a class="lnk" href="${is27() ? OPEN : 'shortcuts://'}" data-went>Открыть ещё раз</a>` : `<a class="btn" href="${is27() ? OPEN : 'shortcuts://'}" data-went>${is27() ? 'Открыть команду' : 'Открыть «Команды»'}</a><button class="lnk" data-armed>Уже включил</button>`}</div>`,
+      : `<a class="btn" href="${ADD}" data-add>Добавить команду</a><button class="lnk" data-added>Уже добавил</button>`}</div>
+      ${Phone.kv.added ? '<p class="note waits" role="status">Жду ответ от команды</p><p class="note end">Айфон не нашёл команду? Нажмите на неё сами в приложении «Команды».</p>' : Phone.kv.moved ? '' : `<p class="note end">${is27() ? 'Это шаги для iOS 27. <button class="lk" data-ios="17">У меня старее</button>' : 'Это шаги для iOS 17–26: сама запишется только оплата через Apple Pay. <button class="lk" data-ios="27">У меня iOS 27</button>'}</p>`}`,
+    () => is27() ? `
+      <p class="note">Команда должна начинаться с такого блока:</p>
+      <p class="trig">${icon('bell-ringing')}<span>Когда я получаю уведомление от приложения <b>Kaspi.kz</b> <b>Wallet</b></span></p>
+      <p class="note">Если его ещё нет:</p>
+      ${steps(['Откройте команду, внизу нажмите «Поиск», потом «Автоматизация»', 'Пролистайте список и выберите «Уведомление»', 'В новом блоке нажмите «Приложение» и выберите <b>Kaspi.kz</b>, потом плюс и <b>Wallet</b>'])}
+      <div class="acts col"><button class="btn" data-armed>Такой блок есть</button><a class="lnk" href="${OPEN}">Открыть команду</a></div>` : `
+      ${steps(['В «Командах» откройте «Автоматизация», нажмите + и выберите «Wallet» или «Транзакция»', 'Отметьте карты, которыми платите', 'Выберите «Немедленный запуск», потом «Далее»', `Выберите команду «${NAME}»`])}
+      <p class="note">Kaspi Алақан до iOS 27 сам не запишется. Обновите айфон, и он тоже попадёт в автоучёт.</p>
+      <div class="acts col">${went ? '<button class="btn" data-armed>Готово, включил</button><a class="lnk" href="shortcuts://" data-went>Открыть ещё раз</a>' : '<a class="btn" href="shortcuts://" data-went>Открыть «Команды»</a><button class="lnk" data-armed>Уже включил</button>'}</div>`,
     () => `
       <p class="note">${Phone.kv.real ? `Последнее уведомление пришло ${when(Phone.kv.real)}.` : 'Жду первую оплату. Она запишется сама, а приложение спросит, на что ушли деньги.'}</p>
       <p class="note">Kaspi QR, переводы и платежи Kaspi проводит без уведомления. Платите кнопками снизу, и после возврата приложение спросит сумму.</p>
+      <details class="note"><summary>Оплата не записалась?</summary>Проверьте, что айфон показал уведомление от Kaspi.kz или Wallet, а в «Командах» на вкладке «Автоматизация» переключатель «${NAME}» включён. Иногда iOS сама пропускает уведомление, тогда добавьте трату через плюс.</details>
       <div class="acts"><button class="lnk" data-again>Шаги ещё раз</button><i class="sp"></i><button class="btn" data-x>Понятно</button></div>`,
   ];
 

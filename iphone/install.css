@@ -1,4 +1,4 @@
-/* Страница по ссылке: что это и как поставить. */
+/* Страницы для браузера: что это, как поставить и как добавить команду. */
 body.land{overflow:auto;height:auto;min-height:100%}
 .land main{max-width:430px;margin:auto;padding:calc(28px + var(--top)) var(--side) calc(40px + env(safe-area-inset-bottom,0px))}
 .land img{display:block;border-radius:17px;box-shadow:0 0 0 1px var(--line)}
@@ -9,6 +9,19 @@ body.land{overflow:auto;height:auto;min-height:100%}
 .land .steps{margin-top:8px}
 .land .steps .i{display:inline-block;width:1.375rem;height:1.375rem;margin:0 .1em;vertical-align:-.32em}
 .land .btn{margin-top:16px}
+.land .steps .btn{margin:12px 0 4px}
+.land .steps .lnk{justify-content:start;padding:0}
+.land h1.less{margin-top:22px;font-size:2rem;line-height:1.1}
+.from{display:flex;align-items:center;gap:10px;font-weight:480}
+.land .from img{border-radius:7px}
+/* Строка Safari внизу экрана: жёлтым то, что нажать. */
+.bar{display:flex;align-items:center;gap:8px;max-width:19rem;margin:12px 0 4px;color:var(--soft);font-size:.875rem}
+.bar>*{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:99px;background:var(--tile);font-style:normal}
+.bar .url{flex:1;grid-auto-flow:column;justify-content:space-between;padding:0 .75rem 0 .25rem}
+.bar em{font-style:normal}
+.bar b{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:99px;background:var(--mark);color:var(--on-mark);font-weight:inherit}
+.bar .url b{width:2rem;height:2rem}
+.land .steps .bar .i{width:1.125rem;height:1.125rem;margin:0}
 .land .note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .code{display:block;width:216px;margin-top:18px;padding:14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);fill:#121314}
 .land:not(.phone) main{display:grid;align-content:center;min-height:100vh}
