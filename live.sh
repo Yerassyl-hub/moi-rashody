@@ -59,7 +59,7 @@ app com.apple.springboard
 ls
 S
 }
-RUN='shortcuts://run-shortcut?name=%D0%9F%D1%80%D0%BE%D0%B1%D0%B0%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0'
+RUN='shortcuts://run-shortcut?name=Probe'
 look() {   # look <mode>: the command runs while the stand-in is in front; whatever iOS asks is answered with yes
   local a; a=$(lines); bank "$1"; go "$RUN" 3; T=900 steps <<S
 app com.apple.springboard
@@ -104,4 +104,21 @@ bring() {   # Safari stops the walker, so the file comes by other ways, and simc
   limit 20 xcrun simctl openurl "$ID" "shareddocuments://$q"; sleep 7; shot d3
   tail -4 $P/requests.txt | cut -c1-300; base db; grep -c . $P/new/db.txt
 }
-todo begin take add bring
+sheet() {   # sheet <file.shortcut> <name>: the import sheet of a file, opened as «Файлы» would do it
+  local g m; for m in "$DATA"/Containers/Shared/AppGroup/*/.com.apple.mobile_container_manager.metadata.plist; do [ "$(plutil -extract MCMMetadataIdentifier raw "$m")" = group.com.apple.FileProvider.LocalStorage ] && g=$(dirname "$m"); done
+  cp "$1" "$g/File Provider Storage/$2.shortcut"; limit 20 xcrun simctl openurl "$ID" "file://$(python3 -c 'import sys, urllib.parse as u; print(u.quote(sys.argv[1]))' "$g/File Provider Storage/$2.shortcut")"; sleep 5
+}
+put() {
+  sheet $P/file/look.shortcut Probe; shot e0; T=600 steps <<S
+app com.apple.shortcuts
+patience 25
+tap Добавить | Add Shortcut | Add
+wait 3
+snap e1
+S
+  base db; grep -E 'ZSHORTCUT |ZNAME' $P/new/db.txt | head
+}
+look1() { look open; }
+look2() { look inside; }
+look3() { look window; }
+todo begin take add bring put look1 look2 look3
