@@ -35,3 +35,4 @@ dialog.sheet{bottom:var(--kb);max-height:calc(var(--see) - 28px - var(--top))}
 a.btn{display:grid;place-items:center}
 a.lnk{display:grid;place-items:center}
 .waits::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.6em;border-radius:50%;background:var(--mark);box-shadow:0 0 0 1px var(--ink);animation:blink 1.6s steps(1) infinite}
+.nb{white-space:nowrap}

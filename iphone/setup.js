@@ -25,12 +25,16 @@ window.IPHONE = (() => {
       <p class="note">Уведомления для «${NAME}» выключены. Включите их: Настройки → Уведомления → ${NAME}, и вернитесь сюда.</p>
       <div class="acts col"><button class="btn" data-on>Проверить ещё раз</button><button class="lnk" data-no>Буду записывать сам</button></div>` : `
       <p class="note">После оплаты через <b>Apple Pay</b> или <b>Kaspi Алақан</b> айфон показывает уведомление. Встроенное приложение «Команды» передаст его сюда, и трата запишется сама, даже когда приложение закрыто.</p>
-      <p class="note">Команда отправляет только текст с суммой, коды подтверждения остаются на айфоне. Текст идёт через открытый сервис ntfy.sh по секретному адресу и хранится там до 12 часов.</p>
+      <p class="note">Команда отправляет только текст с суммой, коды подтверждения остаются на айфоне. Текст идёт через сервер приложения <span class="nb">clipper.jaqynda-kz.com</span>, он сразу передаёт его сюда и ничего не хранит.</p>
       <div class="acts col"><button class="btn" data-on>Включить уведомления</button><button class="lnk" data-no>Буду записывать сам</button></div>`,
     () => `
-      ${steps(['Нажмите «Добавить команду». Секретный адрес скопируется сам', 'В «Командах» вставьте его в поле и нажмите «Добавить»', 'Вернитесь сюда, нажмите «Запустить команду» и выберите «Разрешать всегда»'])}
-      <div class="acts col">${Phone.kv.added ? `<a class="btn" href="${RUN}">Запустить команду</a><a class="lnk" href="${add()}" data-add>Добавить ещё раз</a>` : `<a class="btn" href="${add()}" data-add>Добавить команду</a><button class="lnk" data-added>Уже добавил</button>`}</div>
-      ${Phone.kv.added ? '<p class="note waits" role="status">Жду ответ от команды</p>' : `<p class="note end">${is27() ? 'Это шаги для iOS 27. <button class="lk" data-ios="17">У меня старее</button>' : 'Это шаги для iOS 17–26: сама запишется только оплата через Apple Pay. <button class="lk" data-ios="27">У меня iOS 27</button>'}</p>`}`,
+      ${Phone.kv.moved ? '<p class="note">Айфон отменил прежний адрес для уведомлений, и команда шлёт оплаты по старому. Замените его на новый.</p>' : ''}
+      ${steps(Phone.kv.moved ? ['Нажмите «Открыть команду». Новый адрес скопируется сам', 'В первом блоке «Текст» сотрите старый адрес, вставьте новый и нажмите «Готово»', 'Вернитесь сюда и нажмите «Запустить команду»']
+      : ['Нажмите «Добавить команду». Секретный адрес скопируется сам', 'В «Командах» вставьте его в поле и нажмите «Добавить»', 'Вернитесь сюда, нажмите «Запустить команду» и выберите «Разрешать всегда»'])}
+      <div class="acts col">${Phone.kv.added ? `<a class="btn" href="${RUN}">Запустить команду</a>${Phone.kv.moved ? `<a class="lnk" href="${OPEN}" data-add>Открыть команду ещё раз</a>` : `<a class="lnk" href="${add()}" data-add>Добавить ещё раз</a>`}`
+      : Phone.kv.moved ? `<a class="btn" href="${OPEN}" data-add>Открыть команду</a><button class="lnk" data-lost>Команды больше нет</button>`
+      : `<a class="btn" href="${add()}" data-add>Добавить команду</a><button class="lnk" data-added>Уже добавил</button>`}</div>
+      ${Phone.kv.added ? '<p class="note waits" role="status">Жду ответ от команды</p>' : Phone.kv.moved ? '' : `<p class="note end">${is27() ? 'Это шаги для iOS 27. <button class="lk" data-ios="17">У меня старее</button>' : 'Это шаги для iOS 17–26: сама запишется только оплата через Apple Pay. <button class="lk" data-ios="27">У меня iOS 27</button>'}</p>`}`,
     () => `
       ${steps(is27() ? ['Откройте команду и нажмите «Автоматизация»', 'Выберите «Уведомление» и отметьте приложения <b>Kaspi.kz</b> и <b>Wallet</b>', 'Нажмите «Готово» и вернитесь сюда']
       : ['В «Командах» откройте «Автоматизация», нажмите + и выберите «Wallet» или «Транзакция»', 'Отметьте карты, которыми платите', 'Выберите «Немедленный запуск», потом «Далее»', `Выберите команду «${NAME}»`])}
@@ -51,7 +55,7 @@ window.IPHONE = (() => {
       const at = look ?? Phone.stage(), done = Phone.stage(); shown = done;
       if (done === 3 && !D.set.had) setting('had', 1);
       s.innerHTML = `<div class="sh"><h1 class="st">${done === 3 && look === null ? 'Автоучёт работает' : 'Автоучёт'}</h1><i class="sp"></i>${X}</div>
-        <div class="parts">${PARTS.map(([n, ok], i) => `<${done > i ? `button data-look="${i}"` : 'div'} class="row${i === at ? ' q' : ''}"><span class="lead"><span class="t">${n}</span><span class="n">${done > i ? ok : i === at ? 'Сейчас' : 'Потом'}</span></span></${done > i ? 'button' : 'div'}>`).join('')}</div>
+        <div class="parts">${PARTS.map(([n, ok], i) => `<${done > i ? `button data-look="${i}"` : 'div'} class="row${i === at ? ' q' : ''}"><span class="lead"><span class="t">${n}</span><span class="n">${done > i || (i === 2 && Phone.kv.moved) ? ok : i === at ? 'Сейчас' : 'Потом'}</span></span></${done > i ? 'button' : 'div'}>`).join('')}</div>
         ${STEP[at]()}<p class="err" role="alert"></p>`;
     };
     s.draw();
@@ -63,10 +67,11 @@ window.IPHONE = (() => {
       if ('on' in d) {
         b.disabled = true; b.textContent = 'Включаю…'; setting('manual', 0);
         try { const ok = await Phone.allow(); look = null; s.draw(); if (!ok) fail('Айфон не разрешил уведомления.'); }
-        catch (x) { A.oops(x && x.stack || x); s.draw(); fail(navigator.onLine ? 'Сервис ntfy.sh не ответил. Попробуйте ещё раз через минуту.' : 'Нет интернета. Подключитесь и попробуйте ещё раз.'); }
+        catch (x) { A.oops(x && x.stack || x); s.draw(); fail(navigator.onLine ? 'Сервер приложения не ответил. Попробуйте ещё раз через минуту.' : 'Нет интернета. Подключитесь и попробуйте ещё раз.'); }
       }
-      else if ('add' in d) { A.copy(Relay.address(Phone.kv.topic)); toast('Адрес скопирован'); setTimeout(() => { Phone.set('added', Date.now()); if (box) s.draw(); }, 900); }
+      else if ('add' in d) { A.copy(Phone.kv.address); toast('Адрес скопирован'); setTimeout(() => { Phone.set('added', Date.now()); if (box) s.draw(); }, 900); }
       else if ('added' in d) { Phone.set('added', Date.now()); s.draw(); }
+      else if ('lost' in d) { for (const k of ['moved', 'real', 'armed']) Phone.set(k, null); s.draw(); }
       else if ('went' in d) setTimeout(() => { went = true; if (box) s.draw(); }, 900);
       else if ('no' in d) { setting('manual', 1); s.finish(); }
       else if (d.ios) { Phone.set('ios', +d.ios); Phone.set('added', null); s.draw(); }

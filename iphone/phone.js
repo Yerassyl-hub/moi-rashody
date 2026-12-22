@@ -56,22 +56,28 @@
   const may = () => 'Notification' in window && 'PushManager' in window ? Notification.permission : 'none';
   const hide = async tag => { try { for (const n of await reg.getNotifications(tag ? { tag } : {})) n.close(); } catch (e) { /* нечего закрывать */ } };
   async function badge() { try { const n = [...M.tx.values()].filter(t => t.s < 0 && !t.c && !t.x).length + (M.kv.need || []).length; await (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()); } catch (e) { /* числа на значке нет */ } }
-  /** Разрешение, подписка и проверка дороги. Вызывать из нажатия: иначе iOS не покажет вопрос. */
+  /**
+   * Подписка и секретный адрес. Адрес меняется, только если iOS отменила прежнюю подписку: тогда команда шлёт в никуда,
+   * поэтому шаг «Команда» становится невыполненным, пока она не ответит с новым адресом.
+   */
+  async function link() {
+    const a = await Relay.connect(reg = await navigator.serviceWorker.ready), was = M.kv.address;
+    if (a !== was || !M.kv.subbed) await write(['kv', 'address', a], ['kv', 'subbed', Date.now()], ...was && a !== was ? [['kv', 'moved', M.kv.linked ? 1 : null], ['kv', 'linked', null], ['kv', 'added', null]] : []);
+  }
+  /** Разрешение, адрес и проверка дороги. Вызывать из нажатия: иначе iOS не покажет вопрос. */
   async function allow() {
     const p = Notification.requestPermission();
     if (await p !== 'granted') return false;
-    if (!M.kv.topic) await write(['kv', 'topic', Relay.topic()]);
-    await Relay.connect(reg = await navigator.serviceWorker.ready, M.kv.topic);
-    write(['kv', 'subbed', Date.now()]);
-    Relay.probe(M.kv.topic).catch(oops);
+    await link();
+    Relay.probe(M.kv.address).catch(oops);
     return true;
   }
-  /** То, что push не донёс, забираем сами. */
-  async function collect() {
-    if (!M.kv.topic || !navigator.onLine) return;
-    let news = 0;
-    for (const m of await Relay.missed(M.kv.topic)) if (!(M.kv.seen || []).some(x => x[0] === m.id)) { const r = await Store.receive(m); news += r.what === 'again' ? 0 : 1; }
-    if (news) { await refresh(); tell('resume'); IPHONE.tick(); badge(); }
+  /** При каждом входе: жива ли подписка. Без неё автоучёт честно показывается выключенным. */
+  async function check() {
+    if (may() !== 'granted' || !M.kv.address) return;
+    if (!await reg.pushManager.getSubscription()) await write(['kv', 'subbed', null]);
+    try { await link(); } catch (e) { if (navigator.onLine) oops(e); }
+    tell('resume'); IPHONE.tick();
   }
 
   /* ---------- новая версия ---------- */
@@ -90,13 +96,12 @@
     reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) fresh(w); }); });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     badge();
-    if (may() === 'granted' && M.kv.topic) { try { await Relay.connect(await navigator.serviceWorker.ready, M.kv.topic); await collect(); } catch (e) { if (navigator.onLine) oops(e); } }
+    await check();
   }
   document.addEventListener('visibilitychange', async () => {
     if (document.hidden) { const g = box(GO); if (g && !g.left) { g.left = Date.now(); box(GO, g); } return; }
     await refresh(); tell('resume'); IPHONE.tick();
     if (reg) reg.update().catch(() => {});
-    collect().catch(() => {});
   });
   dark.addEventListener('change', () => tell('resume'));
 
@@ -143,5 +148,5 @@
     ready() { start().catch(e => oops(e && e.stack || e)); },
   };
   window.Android = new Proxy(api, { get: (o, k) => o[k] || (() => {}) });
-  window.Phone = { V, allow, may, stage, collect, get kv() { return M.kv; }, get log() { return M.log; }, set: (k, v) => write(['kv', k, v]), wake: async () => { await refresh(); }, start: refresh };
+  window.Phone = { V, allow, may, stage, get kv() { return M.kv; }, get log() { return M.log; }, set: (k, v) => write(['kv', k, v]), wake: async () => { await refresh(); }, start: refresh };
 })();

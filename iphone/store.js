@@ -70,9 +70,9 @@ self.Store = (() => {
     const remember = async id => { seen.push([msg.id, id]); await s.put('kv', { k: 'seen', v: seen.slice(-300) }); };
 
     const raw = Catch.unpack(msg), text = [raw.app && `[${raw.app}]`, raw.title, raw.sub, raw.body].filter(Boolean).join(' | ');
-    if (raw.body === 'probe') { await remember(''); await s.put('kv', { k: 'pushed', v: at }); return { what: 'probe' }; }
-    await s.put('kv', { k: 'linked', v: at });
-    if (!Catch.clean(raw.title + raw.sub + raw.body) || raw.body === 'triggered') { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test' }; }   // пустое сообщение ntfy подписывает словом triggered
+    if (msg.probe) { await remember(''); await s.put('kv', { k: 'pushed', v: at }); return { what: 'probe' }; }
+    await s.put('kv', { k: 'linked', v: at }); await s.del('kv', 'moved');
+    if (!Catch.clean(raw.title + raw.sub + raw.body)) { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test' }; }
     await s.put('kv', { k: 'real', v: at });
 
     const p = Catch.parse(raw);

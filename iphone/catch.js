@@ -114,15 +114,10 @@ self.Catch = (() => {
   /** Тот же ключ места, что в core.js: по нему запоминается, на что это обычно. */
   const who = w => (w || '').toLowerCase().replace(/[^\p{L}\s]+/gu, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' ');
 
-  /** Что пришло через ntfy: простой текст, заголовок с текстом или JSON готовой команды. */
-  function unpack(msg) {
-    const text = String(msg.message ?? ''), title = String(msg.title ?? '');
-    if (/^\s*\{/.test(text)) {
-      try { const j = JSON.parse(text), g = (...k) => { for (const x of k) if (j[x] != null && j[x] !== '') return typeof j[x] === 'string' ? j[x] : JSON.stringify(j[x]); return ''; };
-        const pay = g('merchant') || g('amount');
-        return { app: g('app') || (pay ? 'Wallet' : ''), title: g('title', 'merchant'), sub: g('subtitle', 'sub'), body: [g('body', 'text'), g('amount')].filter(Boolean).join('\n') }; } catch (e) { /* не JSON, значит обычный текст */ }
-    }
-    return { app: '', title, sub: '', body: text };
+  /** Что прислала команда: текст уведомления, а с Apple Pay до iOS 27 — ещё место и сумма. */
+  function unpack(m) {
+    const s = x => String(x ?? ''), pay = s(m.merchant) || s(m.amount);
+    return { app: pay ? 'Wallet' : '', title: s(m.merchant), sub: '', body: [s(m.text), s(m.amount)].filter(Boolean).join('\n') };
   }
 
   return { parse, mask, who, unpack, clean, amount };
