@@ -1,0 +1,32 @@
+Attributes: Application, 0x12521ea80, pid: 5799, label: 'Bank'
+Element subtree:
+ →Application, 0x12521ea80, pid: 5799, label: 'Bank'
+    Window (Main), 0x12521da40, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x12521f700, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x12521ef80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x12521d540, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x12521d900, {{0.0, 0.0}, {402.0, 874.0}}
+              Other, 0x12521e800, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x12521ebc0, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x12521fac0, {{24.0, 258.3}, {354.0, 357.3}}
+                    StaticText, 0x12521cdc0, {{24.0, 258.3}, {354.0, 86.0}}, label: 'Платеж успешно совершен
+2 000 ₸
+Magnum'
+                    Button, 0x12521e1c0, {{24.0, 358.3}, {354.0, 34.3}}, label: 'Оплатить'
+                      StaticText, 0x12521df40, {{163.0, 365.3}, {75.7, 20.3}}, label: 'Оплатить'
+                    Button, 0x12521e300, {{24.0, 406.7}, {354.0, 34.3}}, label: 'Назад'
+                      StaticText, 0x12521d180, {{176.0, 413.7}, {49.3, 20.3}}, label: 'Назад'
+                    Button, 0x12521fe80, {{24.0, 455.0}, {354.0, 34.3}}, label: 'Чек файлом'
+                      StaticText, 0x12521f480, {{152.7, 462.0}, {96.7, 20.3}}, label: 'Чек файлом'
+                    Button, 0x12521fd40, {{24.0, 503.3}, {354.0, 34.3}}, label: 'Чек картинкой'
+                      StaticText, 0x12521cf00, {{142.3, 510.3}, {117.0, 20.3}}, label: 'Чек картинкой'
+                    Button, 0x12521d7c0, {{24.0, 551.7}, {354.0, 34.3}}, label: 'Чек текстом'
+                      StaticText, 0x12521fc00, {{151.7, 558.7}, {98.7, 20.3}}, label: 'Чек текстом'
+                    StaticText, 0x12521ed00, {{24.0, 600.0}, {354.0, 15.7}}, label: 'режим open'
+Path to element:
+ →Application, 0x12521ea80, pid: 5799, label: 'Bank'
+Query chain:
+ →Find: Target Application 'kz.yera.bank'
+  Output: {
+    Application, 0x12521de00, pid: 5799, label: 'Bank'
+  }

@@ -1,0 +1,22 @@
+try отменить  ->  9 «отменить» (39.0, 792.6666666666666, 50.0, 50.0)
+signed watch 200 25570
+./live.sh: line 107:  4102 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+kz.yera.bank: 5799
+./run.sh: line 24:  5785 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+STEPS DID NOT END
+2026-12-22 20:21:27.168 xcodebuild[22200:66776] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-22 20:22:12.977 xcodebuild[84600:210552] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[84767]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a3c8310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.q44iMA/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a82c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+snap gaze-0
+no Always Allow | Разрешить всегда | Разрешать всегда
+no Always Allow | Разрешить всегда | Разрешать всегда
+snap gaze-1
+tap Назад  ->  9 «Назад» (24.0, 406.66666666666674, 354.0, 34.333333333333314)
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+no Always Allow | Разрешить всегда | Разрешать всегда
+snap gaze-2
+tap Назад  ->  9 «Назад» (24.0, 406.66666666666674, 354.0, 34.333333333333314)
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+tap Назад  ->  9 «Назад» (24.0, 406.66666666666674, 354.0, 34.333333333333314)
