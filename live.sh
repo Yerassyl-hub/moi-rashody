@@ -338,4 +338,72 @@ snap m5
 S
   sleep 4; shot m6; came "$a" | cut -c1-700
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2
+
+count() { echo "long: $(grep -c '"/long"' $P/requests.txt)"; grep '"/long"' $P/requests.txt | sed -n '1p;$p' | cut -c1-260; echo "pay: $(grep -c '"/pay"' $P/requests.txt)"; grep '"/pay"' $P/requests.txt | tail -5 | cut -c1-600; cut -c1-60 $P/requests.txt | sed -E 's/"t": "[^"]*", //' | sort | uniq -c; }
+hang() {   # hang <file> <name> <trigger>: the command is taken and gets its trigger, as a person does it
+  T=200 steps <<S
+app com.apple.shortcuts
+patience 4
+try отменить
+wait 0.5
+try отменить
+S
+  sign commands/$1.plist $2 $1; sheet $P/file/$1.shortcut $2; T=330 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+tap Поиск
+wait 1
+tap Автоматизация
+wait 1
+tap $3
+wait 1.5
+snap $1-0
+tap Приложение | Выбрать | Приложения
+wait 1.5
+tap Bank
+wait 1
+snap $1-1
+tap Подробнее | Развернуть
+wait 1
+snap $1-2
+S
+}
+yes27() { T=60 steps <<S
+app com.apple.springboard
+try Always Allow | Разрешить всегда | Разрешать всегда | Разрешить
+wait 1
+snap $1
+S
+}
+eye() {   # is a command started when the bank opens?
+  local a; hang eye Eye Приложение; a=$(lines); T=60 steps <<S
+app com.apple.shortcuts
+home
+S
+  bank open; sleep 5; shot eye-3; yes27 eye-4; sleep 2; yes27 eye-5; came "$a" | cut -c1-700; a=$(lines)
+  T=60 steps <<S
+home
+S
+  sleep 2; limit 20 xcrun simctl launch "$ID" $BANK; sleep 6; shot eye-6; yes27 eye-7; came "$a" | cut -c1-700
+}
+bell() {   # the stand-in learns to send notifications
+  rm -rf /tmp/Bank2.app; cp -R "$(ls -d /tmp/dd/Build/Products/*/Bank.app | head -1)" /tmp/Bank2.app; limit 100 xcrun -sdk iphonesimulator swiftc -target "$(uname -m)-apple-ios26.0-simulator" -parse-as-library Bank.swift -o /tmp/Bank2.app/Bank 2>&1 | tail -5
+  codesign -f -s - /tmp/Bank2.app; limit 60 xcrun simctl install "$ID" /tmp/Bank2.app; echo "installed $?"; bank notify; sleep 3; T=60 steps <<S
+app com.apple.springboard
+try Allow | Разрешить
+wait 1
+snap bell-0
+S
+}
+push() { printf '{"Simulator Target Bundle":"%s","aps":{"alert":{"title":"%s","subtitle":"%s","body":"%s"},"sound":"default"}}' $BANK "$1" "$2" "$3" > $P/push.json; limit 20 xcrun simctl push "$ID" $BANK $P/push.json; }
+ring() {   # is a command started by a notification, and what does it get?
+  local a; hang ring Ring Уведомление; a=$(lines); T=60 steps <<S
+app com.apple.shortcuts
+home
+S
+  push 'Kaspi.kz' '' 'Покупка 1 250 ₸ Magnum'; sleep 4; shot ring-3; yes27 ring-4; sleep 2; yes27 ring-5; came "$a" | cut -c1-700; a=$(lines)
+  push 'Kaspi.kz' 'Оплата' 'Покупка 3 400 ₸ Аптека'; sleep 6; shot ring-6; came "$a" | cut -c1-700
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2 count eye bell ring

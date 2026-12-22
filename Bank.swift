@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /// Two screens with made-up words, for one question: what do Apple's Shortcuts see when an app keeps its screen from being photographed?
 /// MODE: open     usual labels
@@ -32,6 +33,7 @@ final class Screen: UIViewController {
         rows.axis = .vertical; rows.spacing = 14; rows.translatesAutoresizingMaskIntoConstraints = false; box.addSubview(rows)
         NSLayoutConstraint.activate([rows.centerYAnchor.constraint(equalTo: box.centerYAnchor), rows.leadingAnchor.constraint(equalTo: box.leadingAnchor, constant: 24), rows.trailingAnchor.constraint(equalTo: box.trailingAnchor, constant: -24)])
         ask()
+        if mode == "notify" { UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in } }
     }
 
     override func viewDidAppear(_ animated: Bool) {
