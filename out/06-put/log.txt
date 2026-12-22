@@ -1,0 +1,7 @@
+./live.sh: line 107: 45367 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./run.sh: line 24: 45972 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Добавить | Add Shortcut | Add  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+snap e1
+== ZSHORTCUT 1
+    ZNAME = Probe
+    ZSHORTCUT = 1
