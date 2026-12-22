@@ -810,3 +810,5 @@ S
   done
 }
 todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8 share9 defs defs2 old9
+
+touch $P/quit   # everything has been tried
