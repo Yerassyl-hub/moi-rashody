@@ -32,7 +32,7 @@
   });
 
   /* ---------- что спросить ---------- */
-  const auto = t => ['wallet', 'kaspi', 'note', 'check'].includes(t.src), asked = () => M.kv.asked || [];
+  const auto = t => ['wallet', 'kaspi', 'note', 'check', 'screen'].includes(t.src), asked = () => M.kv.asked || [];
   const came = t => t.src === 'check' ? Math.max(t.t, t.u || 0) : t.t;       // чек бывает и вчерашний, а спросить о нём надо сейчас
   /** Трата, о которой спросить сейчас: та, чьё уведомление нажали, или только что пришедшая. */
   function question() {

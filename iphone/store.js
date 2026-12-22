@@ -4,7 +4,7 @@
  * Строки те же, что в Db.java: суммы в тиынах.
  */
 self.Store = (() => {
-  const NAME = 'rashody', ALL = ['tx', 'cats', 'rules', 'kv', 'log'], LOG = 60, SAME = 4 * 60e3, TYPED = 20 * 60e3;
+  const NAME = 'rashody', ALL = ['tx', 'cats', 'rules', 'kv', 'log'], LOG = 60, SAME = 4 * 60e3, TYPED = 20 * 60e3, CLOSE = 60e3, HALF = 12 * 36e5;
   const BLANK = { s: -1, k: '', w: '', c: '', n: '', src: '', x: 0, f: 0, u: 0 };
   let base = null;
 
@@ -64,15 +64,32 @@ self.Store = (() => {
    */
   async function double(s, p, t, paper) {
     const near = async (from, to) => (await s.near(t - from, t + to)).filter(x => x.s < 0 && x.a === p.a && x.src !== 'pdf').sort((a, b) => Math.abs(a.t - t) - Math.abs(b.t - t));
-    if (!paper) return (await near(SAME, SAME)).find(x => x.src !== p.src);
+    // О том, что оплачено внутри Kaspi, он не уведомляет, поэтому уведомление с той же суммой минутой позже — уже другая оплата.
+    if (p.src === 'screen') return (await near(CLOSE, CLOSE)).find(x => ['app', 'hand'].includes(x.src) ? x.t > t - 15e3 : !['screen', 'check'].includes(x.src));
+    if (!paper) return (await near(SAME, SAME)).find(x => x.src !== p.src && (x.src !== 'screen' || Math.abs(x.t - t) < CLOSE));
     if (p.id) { const x = await s.get('tx', 'r' + p.id) || (await near(TYPED, TYPED)).find(x => x.r === p.id); if (x) return x; }
     // Из уведомления время приходит сразу, а руками сумму записывают после оплаты, когда вернулись из Kaspi.
     return (await near(SAME, TYPED)).find(x => x.src === 'check' ? !p.id && x.t === t && x.w === p.w : !x.r && (['app', 'hand'].includes(x.src) ? x.t > t - 90e3 : Math.abs(x.t - t) <= SAME));
   }
 
   /**
+   * Экран «платеж принят» приходит не всегда один раз: iOS запускает команду при каждом открытии Kaspi, и за одной оплатой иногда следят двое,
+   * а к прежнему экрану человек может вернуться. Ответ: two — второй сторож о той же оплате, он уже смотрел на Kaspi, когда она прошла;
+   * more — кнопки «Оплатить» с этой суммой перед экраном не видели, а такая оплата недавно была; '' — новая оплата.
+   */
+  async function shown(s, p, raw, at) {
+    const l = (await kv(s, 'shown', [])).filter(x => at - x.at < HALF), sign = [p.a, p.k, p.w].join('|'), same = l.filter(x => x.sign === sign).reverse();
+    const two = same.find(x => !x.runs.includes(raw.run) && at - x.at <= Math.max(5, Math.min(60, raw.looks || 0)) * 1000), more = !two && !p.fresh && p.a && same[0];
+    if (two) two.runs.push(raw.run);
+    const keep = id => s.put('kv', { k: 'shown', v: [...l, ...id ? [{ sign, runs: [raw.run], at, id }] : []].slice(-20) });
+    if (two) await keep();
+    return { what: two ? 'two' : more ? 'more' : '', id: (two || more || {}).id, keep };
+  }
+
+  /**
    * Сообщение от команды: записывает трату один раз, сколько бы раз и какими путями оно ни пришло.
-   * what: new — записана; same — та же оплата уже пришла от другого приложения; sum — нужна сумма; again — это сообщение уже было;
+   * what: new — записана; same — та же оплата уже пришла другой дорогой; more — похоже на прежнюю, но если это ещё одна, её запишет нажатие;
+   * sum — нужна сумма; again — это сообщение уже было;
    * test — команду запустили руками; probe — проверка из приложения; skip — не трата.
    */
   const receive = msg => work('readwrite', async s => {
@@ -81,21 +98,25 @@ self.Store = (() => {
     if (was) { const tx = was[1] && await s.get('tx', was[1]); return { what: 'again', tx, cat: tx && named(tx.c) }; }
     const remember = async id => { seen.push([msg.id, id]); await s.put('kv', { k: 'seen', v: seen.slice(-300) }); };
 
-    const raw = Catch.unpack(msg), text = [raw.app && `[${raw.app}]`, raw.title, raw.sub, raw.body].filter(Boolean).join(' | ');
+    const raw = Catch.unpack(msg), text = [raw.app && `[${raw.app}]`, raw.title, raw.sub, raw.body, raw.before && 'до: ' + raw.before].filter(Boolean).join(' | '), said = Catch.clean(raw.title + raw.sub + raw.body);
     if (msg.probe) { await remember(''); await s.put('kv', { k: 'pushed', v: at }); return { what: 'probe' }; }
     await s.put('kv', { k: 'linked', v: at }); await s.del('kv', 'moved');
-    if (!Catch.clean(raw.title + raw.sub + raw.body)) { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test', armed: await kv(s, 'armed') || await kv(s, 'real') }; }
+    if (!said || /^проверка$/i.test(said)) { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test', armed: await kv(s, 'armed') || await kv(s, 'real') }; }
     if (!raw.paper) await s.put('kv', { k: 'real', v: at });                  // чек приходит из «Поделиться» и об автоматизации ничего не говорит
 
-    const p = raw.paper ? Catch.receipt(raw.body, at) : Catch.parse(raw), t = p.t || at;
+    const p = raw.screen ? Catch.screen(raw.body, raw.before, at) : raw.paper ? Catch.receipt(raw.body, at) : Catch.parse(raw), t = p.t || at;
     if (p.no) { await remember(''); await log(s, at, p.no, p.hide ? '…' : Catch.mask(text, p.a)); return { what: 'skip', no: p.no, paper: raw.paper }; }
+    const before = raw.screen && !(p.id && await s.get('tx', 'r' + p.id)) && await shown(s, p, raw, at);
+    if (before && before.what === 'two') { await remember(before.id); await log(s, at, 'та же оплата', Catch.mask(text, p.a)); const tx = await s.get('tx', before.id); return { what: 'again', tx, cat: tx && named(tx.c), need: tx ? null : { w: p.w } }; }
     if (!p.a) {
+      if (before) await before.keep('need');
       const need = { id: 'n' + msg.id, t: at, k: p.k, w: p.w, f: p.f };
       await remember(''); await s.put('kv', { k: 'need', v: [...await kv(s, 'need', []), need].slice(-9) }); await log(s, at, 'спросил сумму', Catch.mask(text));
       return { what: 'sum', need };
     }
-    const twin = await double(s, p, t, raw.paper);
+    const twin = raw.screen && p.id && await s.get('tx', 'r' + p.id) || !(before && before.what) && await double(s, p, t, raw.paper);
     if (twin) {
+      if (before) await before.keep(twin.id);
       if (!twin.w && p.w) twin.w = p.w;
       if (raw.paper && twin.src !== 'check') twin.r = p.id || 'чек';
       await s.put('tx', twin); await remember(twin.id); await log(s, at, 'уже записано', Catch.mask(text, p.a));
@@ -103,7 +124,9 @@ self.Store = (() => {
     }
     // Где уже платили, там категория та же, что в прошлый раз. Переводы всегда спрашиваем.
     const rule = p.w && p.k !== 'transfer' && await s.get('rules', Catch.who(p.w)), cat = rule && named(rule.c);
-    const tx = { ...BLANK, id: raw.paper && p.id ? 'r' + p.id : 'n' + at.toString(36) + msg.id, t, d: day(t), a: p.a, k: p.k, w: p.w, c: cat ? cat.id : '', src: p.src, u: at };
+    const tx = { ...BLANK, id: p.id ? 'r' + p.id : 'n' + at.toString(36) + msg.id, t, d: day(t), a: p.a, k: p.k, w: p.w, c: cat ? cat.id : '', src: p.src, u: at, ...raw.screen && p.id ? { r: p.id } : {} };
+    if (before && before.what === 'more') { await remember(before.id); await log(s, at, 'похоже на прежнюю, предложил записать ещё одну', Catch.mask(text, p.a)); return { what: 'more', tx: await s.get('tx', before.id), more: tx }; }
+    if (before) await before.keep(tx.id);
     await s.put('tx', tx); await remember(tx.id); await log(s, at, 'записано', Catch.mask(text, p.a));
     return { what: 'new', tx, cat };
   });

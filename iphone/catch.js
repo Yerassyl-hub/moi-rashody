@@ -175,15 +175,98 @@ self.Catch = (() => {
     return { a, w, k, src: 'check', f: '', t: moment(all, now), id: id.replace(/[^\p{L}\d]/gu, '').toUpperCase() };
   }
 
+  /* ---------- экран Kaspi сразу после оплаты ---------- */
+  /**
+   * Его прочитала сама команда (iOS 27): строки вокруг слов «платеж принят», а из экрана перед ним заголовок, суммы, получатель и кнопка «Оплатить».
+   * На экране успеха бывает только сумма без комиссии или вообще никакой, тогда верна та, что стояла на кнопке. Правила те же, что у Android
+   * (Flow.java), слова те же, что в его rules.json: совпадение сверяет catch.test.cjs.
+   */
+  const RULES = {
+    button: '^(?:подтвердить(?: и)? )?(?:оплатить|перевести|отправить|подтвердить|пополнить|купить|заплатить)(?!\\p{L})|(?:төлеу|аудару|жіберу|растау|толтыру)$',
+    total: '^(?:сумма списания|итого к списанию|к списанию|итого к оплате|всего к оплате|итого|шығару сомасы|барлығы)(?!\\p{L})',
+    pay: '^(?:к оплате|төлеуге|төлем сомасы)(?!\\p{L})',
+    sum: '^(?:сумма(?: перевода| платежа| покупки| к зачислению)?|аударым сомасы|сома)(?!\\p{L})',
+    fee: '^(?:комиссия|комиссиясы)(?!\\p{L})',
+    who: '^(?:продавец|получатель|кому|магазин|поставщик|сатушы|алушы|кімге)(?!\\p{L})[: ]*',
+    own: 'между своими сч|на kaspi депозит|на депозит|kaspi gold → kaspi|өз шоттар',
+    generic: '^(?:платежи|платеж|переводы|перевод|kaspi qr|клиенту kaspi|клиенту каспи|оплата|оплата .*qr.*|подтверждение.*|сообщения|главная|магазин|kaspi\\.kz|kaspi|на карту .*|детали.*|чек.*|квитанция.*|история.*|готово|закрыть|назад|төлемдер|аударымдар|kaspi клиентіне)$',
+    noise: 'qr|скан|способ|kaspi gold|kaspi red|депозит|бонус|сумм|комисси|сообщени|выберите|наведите|введите|камер|оплат|итого|списани|частые|заинтерес|история|квитанц|чек|вернуться|потратить|скрыть|показать|счет|номер|баланс|телефон|карт',
+  }, R = Object.fromEntries(Object.entries(RULES).map(([k, v]) => [k, re(v)]));
+  const OURS = re('^(?:сохран|поделиться|поиск|мой банк|оценит|повторить|подробн|перейти|на главную|вас мо)|kaspi\\.kz');      // чего у Android нет: там место названия видно по высоте
+  const SURE = [['transfer', 'ваш\\S* перевод|аударымыңыз'], ['payment', 'ваш\\S* плат[её]ж|төлеміңіз'], ['qr', 'спасибо за (?:покупку|оплату)|сч[её]т оплачен|сатып алғаныңызға рахмет']].map(([k, v]) => [k, re(v)]);
+  const PERSON = /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){0,2} \p{Lu}\.$/u, SIGN = re('^(?:₸|〒|тг\\.?|т|t)$');
+  const low = s => s.toLowerCase().replace(/ё/g, 'е'), sumOf = s => (amount(s) || { a: 0 }).a;
+  /** Строки экрана без названия приложения. Знак тенге, стоящий отдельно, возвращается к своему числу. */
+  function rows(text) {
+    const out = [];
+    for (const l of String(text ?? '').split(/[\r\n]+/).map(clean).filter(Boolean)) if (SIGN.test(l) && out.length && BARE.test(out[out.length - 1])) out[out.length - 1] += ' ₸'; else out.push(l);
+    return /^(?:kaspi|каспи)/i.test(out[0] || '') ? out.slice(1) : out;
+  }
+  const label = s => s.length < 40 && [R.total, R.pay, R.sum, R.fee].some(r => r.test(low(s)));
+  const named = s => s.length > 2 && !sumOf(s) && !/^\d{1,2}:\d{2}$/.test(s) && !R.generic.test(low(s)) && !R.noise.test(low(s)) && !OURS.test(low(s)) && !R.button.test(low(s)) && !PAID.test(s) && !generic(s);
+  /** «Получатель: Айгерим К.», «Продавец» и имя строкой ниже или просто имя с инициалом. */
+  function whom(l) {
+    for (let i = 0; i < l.length; i++) {
+      const m = low(l[i]).match(R.who); if (!m) continue;
+      const rest = l[i].slice(m[0].length).trim(), w = rest || l[i + 1] || '';
+      if (w && (!rest || m[0].includes(':')) && !sumOf(w) && !label(w) && !R.generic.test(low(w)) && !OURS.test(low(w))) return w.slice(0, 60).trim();
+    }
+    return l.find(s => PERSON.test(s)) || '';
+  }
+  /** Что обещал экран с кнопкой: сколько спишется, сколько из этого комиссия, кому. */
+  function promise(text) {
+    const l = rows(text), p = { a: 0, sum: 0, fee: 0, move: false, own: R.own.test(low(l.join(' '))) }; let best = 0;
+    const take = (a, n) => { if (a && n > best) { p.a = a; best = n; } };
+    for (let i = 0; i < l.length; i++) {
+      const s = low(l[i]), next = l[i + 1] || '';
+      let a = sumOf(l[i]); if (!a && (label(s) || R.button.test(s)) && next.length < 24) a = sumOf(next);
+      if (R.button.test(s)) { take(a, 90); p.move ||= /перевести|аудару/.test(s); }
+      if (R.total.test(s)) take(a, 100); else if (R.pay.test(s)) take(a, 80); else if (R.sum.test(s)) { p.sum ||= a; take(a, 60); } else if (R.fee.test(s)) p.fee ||= a;
+    }
+    if (!p.a) p.a = l.slice(0, 4).filter(x => /^[\d\s.,]+(?:₸|тг|т)?$/i.test(x)).map(sumOf).find(Boolean) || 0;      // «Оплатить» без суммы, а сумма крупно вверху
+    if (p.fee >= p.a) p.fee = 0;
+    p.w = whom(l) || l.slice(0, 3).find(named) || '';
+    return p;
+  }
+  /** Дата на экране не сегодняшняя или время не нынешнее: человек смотрит старую оплату. */
+  function past(all, now) {
+    const l = [...all.matchAll(new RegExp(WHEN.source, 'g'))], d = new Date(now);
+    return l.length > 0 && !l.some(m => {
+      const y = +m[3] < 100 ? 2000 + +m[3] : +m[3];
+      return d.getFullYear() === y && d.getMonth() === m[2] - 1 && d.getDate() === +m[1] && (!m[4] || Math.abs(d.getHours() * 60 + d.getMinutes() - m[4] * 60 - m[5]) <= 5);
+    });
+  }
+  /** Ответ тот же, что у receipt, и ещё fresh: сумму видели на кнопке перед самой оплатой, значит, это не прежний экран, к которому вернулись. */
+  function screen(text, before = '', now = Date.now()) {
+    const l = rows(text).join('\n').replace(/(спасибо)\n(за )/i, '$1 $2').split('\n').filter(Boolean), all = low(l.join('\n')), p = promise(before);
+    const kind = (SURE.find(([, r]) => r.test(all)) || [])[0], sure = kind && SURE.find(([k]) => k === kind)[1];
+    const at = l.findIndex(s => sure ? sure.test(low(s)) : PAID.test(s) || /(?:^|\s)(?:успешно (?:оплачен|пополнен)|заявка.*принята|заказ.*(?:оплачен|принят|оформлен))/i.test(low(s)));
+    if (at < 0) return { no: 'на экране нет слов об оплате' };
+    if (p.own) return { no: 'перевод между своими счетами' };
+    if (!sure && FAILED.test(all)) return { no: 'оплата не прошла' };
+    const near = [l[at], l[at + 1], l[at + 2], l[at + 3], l[at - 1], l[at - 2]].map(s => s ? sumOf(s) : 0).find(Boolean) || 0, ours = near === p.a || near === p.sum;
+    if (!sure && (!p.a || near && !ours)) return { no: 'не похоже на оплату' };
+    if ((!p.a || near && !ours) && past(all, now)) return { no: 'это прежняя оплата' };
+    let a = near || p.a; if (p.a && a !== p.a && (p.sum === a || p.fee === p.a - a)) a = p.a;
+    const up = [at - 1, at - 2, at - 3].map(i => l[i] || '').find(named) || '', w = whom(l) || (a === p.a && p.w) || up || [l[at + 1], l[at + 2]].find((s, i) => s && named(s) && sumOf(l[at + i] || '')) || '';
+    const id = (all.match(/qr ?\d{6,}/) || [])[0] || (fields(l).filter(x => x[0] === 'no').map(x => x[1].match(/[A-ZА-Я]{0,4}[\d-]{5,}/i)).find(Boolean) || [])[0] || '';
+    const k = /^qr/i.test(id) ? 'qr' : kind || (/перевод|аударым/.test(low(l[at])) || p.move ? 'transfer' : /покупк|заказ/.test(low(l[at])) ? 'qr' : 'payment');
+    return { a, w: tidy(w), k, src: 'screen', f: '', t: now, id: id.replace(/[^\p{L}\d]/gu, '').toUpperCase(), fresh: p.a > 0 && a === p.a };
+  }
+
   /** Тот же ключ места, что в core.js: по нему запоминается, на что это обычно. */
   const who = w => (w || '').toLowerCase().replace(/[^\p{L}\s]+/gu, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' ');
 
-  /** Что прислала команда: текст уведомления, а с Apple Pay до iOS 27 — ещё место и сумма. Чек из «Поделиться» начинается со слова «#чек». */
+  /**
+   * Что прислала команда: текст уведомления, а с Apple Pay до iOS 27 — ещё место и сумма. Чек из «Поделиться» начинается со слова «#чек»,
+   * экран Kaspi после оплаты — со слова «#экран», номера, под которым за Kaspi следила эта команда, и счёта её взглядов; ниже «#до» — экран с кнопкой.
+   */
   function unpack(m) {
-    const s = x => String(x ?? ''), pay = s(m.merchant) || s(m.amount), paper = s(m.text).match(/^#чек\s*/);
-    if (paper) return { app: 'чек', title: '', sub: '', body: s(m.text).slice(paper[0].length), paper: true };
-    return { app: pay ? 'Wallet' : '', title: s(m.merchant), sub: '', body: [s(m.text), s(m.amount)].filter(Boolean).join('\n') };
+    const s = x => String(x ?? ''), text = s(m.text), pay = s(m.merchant) || s(m.amount), paper = text.match(/^#чек\s*/), seen = text.match(/^#экран ?(\d*) ?(\d*)\s*/);
+    if (paper) return { app: 'чек', title: '', sub: '', body: text.slice(paper[0].length), paper: true };
+    if (seen) { const [body, before = ''] = text.slice(seen[0].length).split(/\n#до(?:\n|$)/); return { app: 'экран', title: '', sub: '', body: body.trim(), before: before.trim() === '-' ? '' : before.trim(), run: seen[1], looks: +seen[2], screen: true }; }
+    return { app: pay ? 'Wallet' : '', title: s(m.merchant), sub: '', body: [text, s(m.amount)].filter(Boolean).join('\n') };
   }
 
-  return { parse, receipt, mask, who, unpack, clean, amount };
+  return { RULES, parse, receipt, screen, mask, who, unpack, clean, amount };
 })();

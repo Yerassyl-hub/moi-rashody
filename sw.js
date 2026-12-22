@@ -4,13 +4,14 @@
  * Строки между метками подставляет tools/pack-iphone.mjs: номер версии, что нового и отпечатки всех файлов.
  */
 const V = {
- "code": 4,
- "name": "1.1",
+ "code": 5,
+ "name": "1.2",
  "what": [
-  "Kaspi QR, переводы и платежи записываются по квитанции: в Kaspi «Поделиться» → «Мои расходы»",
-  "Нужна новая команда: Настройки → Автоучёт → Шаги ещё раз"
+  "На iOS 27 команда читает экран Kaspi после оплаты по QR, перевода и платежа, если Kaspi не закрыл его от чтения",
+  "Исправил остановку команды на проверке и на квитанции",
+  "Нужна новая команда: Настройки → Автоучёт → Шаги ещё раз, старую удалите"
  ],
- "mark": "8b617d60",
+ "mark": "c8e0d494",
  "files": {
   "index.html": "d3daa6da926fe2b2504059f22131e3c2ba6aeab5349c3089d9964050e3a991c4",
   "app.html": "81cd5c6354c73ead707a9d2916bad48a9311b989a1b856b75daf84d1bce2363c",
@@ -21,11 +22,11 @@ const V = {
   "iphone/icons.js": "022d39125756f353ae15a6b161d404cb5fb428215307738c1413acbc7a9a1ffe",
   "iphone/import.js": "7d8e7298d2116f25f738f4f45c7c478e8e704793e29093c07903328cca86362c",
   "iphone/boot.js": "6198230150a867eb30694f62b97bdb7509b548722981c743ba4d7f3b704607ce",
-  "iphone/catch.js": "3af8df374814dadb6522fb9411b88877f4839759c6d0e592f0b4e2f3f5fe2a4f",
-  "iphone/store.js": "6856059b1cc499544f5fa12593aeae74c7608d3ab07caa8a25b4cd5d0a306398",
+  "iphone/catch.js": "e9ae047195e92c0c2e1a463a0170b65f1668028de625fab6f9b469cffeb41c64",
+  "iphone/store.js": "f9c656acaf654cedc588e8486b209a1e07ac8805ed501542e57b6c0ee344c95d",
   "iphone/relay.js": "b6753c796e2dd2fb2e7a7829bb0e71f73950ea55147be5b2aa924c7842b99e0c",
-  "iphone/phone.js": "3dd954b963166e949c9f15d61e636ae4414734647cf60a4a9122bfbb53a75a65",
-  "iphone/setup.js": "3a40d8c75b9797c24e7de4aee431f3e991bbd8ce8657d39746bdd3ad4d4c0e40",
+  "iphone/phone.js": "9121080278636100fbcd1df20034cdb42c9cecf759b2d1b4a747b1af963d706b",
+  "iphone/setup.js": "25f13e3720e9f97f6561eea0cd364212f2edcad414978c820ed57f410933ac6b",
   "iphone/iphone.css": "3621f331e28229954125c0c776c6da4fab7d5ae54394265e1ce817c355dccf87",
   "iphone/install.css": "ecf15088a22c63a5cf51c959cf3332c0f7a46b2b2b0382a784a6a0e2138d75d0",
   "iphone/icon-180.png": "71c73ebf8f15d7a5626c13eb30e0335f0b976fc4ce1af80b2d7d1ad82afe2351",
@@ -33,7 +34,7 @@ const V = {
   "iphone/icon-512.png": "d305294e0e7af0a610d04487b108898ed09635f6a3f8f24e75f983f06b3bf2ab",
   "iphone/icon-mask.png": "da2698d034fa89650ce4cb12285e49a861be00184075b70ffe191657d24539ea",
   "iphone/install.js": "e001c19cadcbc20884caac9c44886cd632883c86bd7062dca15d9496183bc715",
-  "iphone/version.js": "8aa9665bf6de02a1c9af3a510225ad083248d76dc4f2dffd5969a7df49e48c17",
+  "iphone/version.js": "44798196dc943f48156e50105df78b149dd1a8d6e419bf041f6f748c169da71d",
   "iphone/lib/pdf.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "iphone/lib/pdf.worker.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "iphone/fonts/latin.woff2": "b14f1edee95a57f8782d505232e54584c80c673acbd25a0e7c6366332977b47d",
@@ -42,7 +43,7 @@ const V = {
   "iphone/fonts/tenge.woff2": "399a761102e6de1f6f0a554fe2ff8e2d4eb6c33e47950331c00ffbad80f9f25a"
  }
 };
-importScripts('iphone/catch.js?3af8df374814', 'iphone/store.js?6856059b1cc4');
+importScripts('iphone/catch.js?e9ae047195e9', 'iphone/store.js?f9c656acaf65');
 const BASE = new URL('./', location.href).pathname, CACHE = `rashody-${V.code}-${V.mark || ''}`, NB = '\u00a0';
 
 /* ---------- страницы ---------- */
@@ -80,11 +81,12 @@ const KIND = { qr: 'Kaspi QR', payment: 'платёж', transfer: 'перево�
 /** Заголовок, текст и метка: два уведомления с одной меткой не копятся, второе встаёт на место первого. */
 function words(r) {
   const t = r.tx;
+  if (r.more) return [`${money(r.more.a)} · ${r.more.w || KIND[r.more.k] || 'оплата'}`, 'Уже записано. Заплатили ещё раз? Нажмите, и запишу ещё одну', (r.tx ? r.tx.id : '') + '+'];
   if (t) {
     const head = `${money(t.a)} · ${t.w || KIND[t.k] || 'оплата'}`;
     return t.c && r.cat ? [head, `Записал в «${r.cat.n}». Нажмите, если это не так`, t.id] : t.c || t.x ? [head, 'Уже записано', t.id] : [head, 'На что потратили? Нажмите и отметьте', t.id];
   }
-  if (r.need) return [`${r.need.w || 'Оплата'}${r.need.f ? ' · ' + r.need.f : ''}`, 'Сколько это в тенге? Нажмите и запишите', 'need'];
+  if (r.need) return [`${r.need.w || 'Оплата'}${r.need.f ? ' · ' + r.need.f : ''}`, r.need.f ? 'Сколько это в тенге? Нажмите и запишите' : 'Сколько ушло? Нажмите и запишите', 'need'];
   if (r.what === 'probe') return ['Уведомления работают', 'Осталось добавить команду', 'setup'];
   if (r.what === 'test') return ['Команда работает', r.armed ? 'Оплаты снова записываются сами' : 'Вернитесь в приложение, остался один шаг', 'setup'];
   if (r.paper) return ['Чек не записал', r.no[0].toUpperCase() + r.no.slice(1), 'skip'];
@@ -97,8 +99,8 @@ async function handle(e) {
     Store.apply([['log', { t: Date.now(), r: 'ошибка в приложении', s: String(x && x.stack || x) }]]).catch(() => {});
   }
   // Safari отбирает разрешение, если на push ничего не показать, поэтому уведомление есть всегда, но не о трате оно беззвучное.
-  const [title, body, tag] = words(r), quiet = r.what === 'skip' || r.what === 'again' || r.what === 'same';
-  await self.registration.showNotification(title, { body, tag, silent: quiet, lang: 'ru', icon: BASE + 'iphone/icon-192.png', data: { id: r.tx ? r.tx.id : '' } });
+  const [title, body, tag] = words(r), quiet = ['skip', 'again', 'same', 'more'].includes(r.what);
+  await self.registration.showNotification(title, { body, tag, silent: quiet, lang: 'ru', icon: BASE + 'iphone/icon-192.png', data: { id: r.tx ? r.tx.id : '', more: r.more } });
   for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) c.postMessage('new');
   await badge();
 }
@@ -109,8 +111,8 @@ self.addEventListener('push', e => e.waitUntil(handle(e)));
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil((async () => {
-    const id = e.notification.data && e.notification.data.id;
-    if (id) await Store.apply([['kv', 'ask', id]]);
+    const { id, more } = e.notification.data || {};
+    if (more) await Store.apply([['tx', more], ['kv', 'ask', more.id]]); else if (id) await Store.apply([['kv', 'ask', id]]);
     const c = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0];
     if (c) { c.postMessage('ask'); try { await c.focus(); return; } catch (x) { /* тогда откроем заново */ } }
     await self.clients.openWindow(BASE + 'app.html');
