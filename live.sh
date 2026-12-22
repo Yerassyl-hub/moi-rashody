@@ -677,7 +677,7 @@ hello4() {   # by hand in «Команды», with the word of the app, with a r
   go 'shortcuts://run-shortcut?name=Real4&input=text&text=%D0%9F%D0%BB%D0%B0%D1%82%D0%B5%D0%B6%20%D1%83%D1%81%D0%BF%D0%B5%D1%88%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%0A1%20250%20%E2%82%B8%0AMagnum' 5; yes r4-6; yes r4-7; sleep 2; came "$a" | cut -c1-600
 }
 watch4() {   # the bank is in front when the command begins to look, as with a trigger
-  local a; install late Late; a=$(lines); go 'shortcuts://run-shortcut?name=Late' 3; bank open; sleep 20; shot w4-0; T=300 steps <<S
+  local a n=${1:-Late}; install late $n; a=$(lines); go "shortcuts://run-shortcut?name=$n" 3; bank open; sleep 20; shot w4-0; T=300 steps <<S
 app $BANK
 patience 8
 tap Оплатить
@@ -735,6 +735,7 @@ hello5() { hello4; }   # the first time the import sheet came later than the dri
 share5() { share4; }
 watch5() { watch4; }
 watch6() { watch4; }      # «Оплатить» without a sum on it counts now too
+watch7() { watch4 Late7; }      # under a name of its own: «Late» may still be the command of the first try
 suspects() {   # what of it does the share sheet not know? Five small commands, a text, a picture and a file
   local n k a; for n in sa sb sc sd se; do install $n S-$n; done
   for k in текстом файлом картинкой; do for n in sa sb sc sd se; do [ $k = текстом ] || [ $n = se ] || [ $n = sa ] || continue; a=$(lines); echo "== $k $n"; bank open; sleep 2; T=500 steps <<S
@@ -751,4 +752,17 @@ S
     yes su-$k-$n-1; yes su-$k-$n-2; sleep 2; came "$a" | cut -c1-500
   done; done
 }
-todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects
+watch8() {   # which way does the whole command take, what does every look read, how long does it last?
+  local a n=Trace8; install trace8 $n; a=$(lines); go "shortcuts://run-shortcut?name=$n" 3; yes t8-0; bank open; sleep 25; shot t8-1; yes t8-2; T=300 steps <<S
+app $BANK
+patience 8
+tap Назад
+S
+  sleep 10; shot t8-3; T=300 steps <<S
+app $BANK
+patience 8
+tap Оплатить
+S
+  sleep 15; shot t8-4; yes t8-5; sleep 10; came "$a" | cut -d'"' -f4,24- | cut -c1-300
+}
+todo fresh hello4 watch4 share4 hello5 share5 watch6 suspects watch7 watch8
