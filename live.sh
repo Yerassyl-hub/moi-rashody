@@ -284,4 +284,58 @@ snap l5
 S
   sleep 4; shot l6; came "$a" | cut -c1-700
 }
-todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1
+auto2() {   # the command with its address and its trigger; then the bank is opened as a person does it
+  T=200 steps <<S
+app com.apple.shortcuts
+patience 4
+try отменить
+wait 0.5
+try отменить
+wait 0.5
+try отменить
+S
+  sign commands/real3.plist Real3 real3; sheet $P/file/real3.shortcut Real3; T=300 steps <<S
+app com.apple.shortcuts
+patience 15
+tap Добавить
+wait 2
+snap m0
+S
+  go 'shortcuts://open-shortcut?name=Real3' 4; T=600 steps <<S
+app com.apple.shortcuts
+patience 10
+tap Поиск
+wait 1
+tap Автоматизация
+wait 1
+tap Приложение
+wait 1.5
+tap Приложение | Выбрать | Приложения
+wait 1.5
+tap Bank
+wait 1
+tap Подробнее | Развернуть
+wait 1
+snap m1
+tap Назад
+wait 1
+snap m2
+home
+S
+  local a; a=$(lines); bank open; sleep 6; shot m3; T=400 steps <<S
+app com.apple.springboard
+try Always Allow | Разрешить всегда | Разрешить
+wait 1
+snap m4
+app kz.yera.bank
+patience 6
+tap Оплатить
+wait 4
+app com.apple.springboard
+try Always Allow | Разрешить всегда | Разрешить
+wait 3
+snap m5
+S
+  sleep 4; shot m6; came "$a" | cut -c1-700
+}
+todo begin take add bring put look1 look2 look3 real long long2 real2 trig trig2 trig3 auto1 auto2
