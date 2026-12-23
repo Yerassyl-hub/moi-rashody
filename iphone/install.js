@@ -14,7 +14,7 @@
 
   if (take) {
     if (safari < 27) {
-      take.href = 'command-wallet.shortcut';
+      take.href = take.getAttribute('href').replace('ios27', 'ios17');
       $('find').innerHTML = 'Нажмите значок загрузки <svg class="i" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,149.66l-72,72a8,8,0,0,1-11.32,0l-72-72a8,8,0,0,1,11.32-11.32L120,196.69V40a8,8,0,0,1,16,0V196.69l58.34-58.35a8,8,0,0,1,11.32,11.32Z"/></svg> у\u00a0адреса, потом «Загрузки» и «Мои расходы»';
       $('add').textContent = 'Закройте клавиатуру и нажмите «Добавить»';
       $('then').textContent = 'Вернитесь в «Мои расходы» на экране «Домой»';
