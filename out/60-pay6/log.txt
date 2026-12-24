@@ -1,0 +1,39 @@
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354
+16:15:16 paid 1
+./live.sh: line 432: 56574 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 56608 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+16:15:23 came after 7 s, no question
+{"t": "16:15:20", "m": "POST", "p": "/pay?to=Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#экран 6922 7 1\\nBank\\nПлатеж успешно совершен\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\n\\n#до\\nОплата по QR\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354
+16:15:50 paid 2
+./live.sh: line 432: 58288 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 58780 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 58952 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 59009 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 59378 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 59807 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+16:16:19 came after 29 s, no question
+{"t": "16:16:18", "m": "POST", "p": "/pay?to=Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#экран 6922 14 1\\nПлатеж успешно совершен\\n2 000 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\n\\n#до\\nBank\\nОплата по QR\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатит
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354
+16:16:47 paid 3
+./live.sh: line 432: 61014 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 61103 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 61417 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 61722 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 62154 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 62365 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 62479 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+16:17:28 came after 41 s, no question
+{"t": "16:17:25", "m": "POST", "p": "/pay?to=Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#экран 6922 16 1\\nBank\\nПлатеж успешно совершен\\n3 000 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\n\\n#до\\nBank\\nОплата по QR\\n1 250 ₸\\nMagnum\\nОплатить\\n
+tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354
+16:17:56 paid 4
+./live.sh: line 432: 64422 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 64459 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 64556 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+16:18:07 QUESTION after 11 s
+./run.sh: line 24: 64707 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap g-4-a-1
+try Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать  ->  9 «Always Allow» (23.0, 615.0, 356.0, 54.0)
+16:18:22 came after the yes
+{"t": "16:18:21", "m": "POST", "p": "/pay?to=Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#экран 6922 22 1\\nBank\\nПлатеж успешно совершен\\n4 000 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\n\\n#до\\nBank\\nОплата по QR\\n1 250 ₸\\nMagnum\\nОплатить\\n
+ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA1'} 'Name': 'SpringBoard' 'count': 7 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA1'} 'Name': 'Bank' 'count': 108 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA1'} 
