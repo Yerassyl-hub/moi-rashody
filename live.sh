@@ -142,12 +142,18 @@ clean() {   # clean <picture>: no alert and no sheet left
 app com.apple.shortcuts
 patience 2
 try ОК | OK
-try ОК | OK
-try Закрыть | Отменить
+try Отменить
 wait 1
 snap $1
 S
 }
+out() { T=600 steps <<S
+app com.apple.shortcuts
+xy 0.094 0.096
+wait 2
+snap $1
+S
+}   # out of the editor: with two hundred blocks behind it every search takes a minute
 take() {   # take <file> <name> <pictures>: the import, step by step as it is
   sheet "$P/file/$1.shortcut" "$2"; T=600 steps <<S
 app com.apple.shortcuts
@@ -165,14 +171,14 @@ wait 5
 snap $1-1
 S
 }
-one1() { clean o-9; take trig Trig o; put o; }
+one1() { out o-8; clean o-9; take trig Trig o; put o; }
 one2() { T=600 steps <<S
 app com.apple.shortcuts
 ls
 switch
 S
   base trig; grep -iE 'trigger' $P/new/trig.txt | cut -c1-1500 | head -40; }
-two1() { take ghost Ghost g; put g; }
-both1() { take whole Both b; put b; }
+two1() { out g-8; take ghost Ghost g; put g; }
+both1() { out b-8; take whole Both b; put b; }
 both2() { bank open; connect k; }
 todo one1 one2 two1 both1 both2
