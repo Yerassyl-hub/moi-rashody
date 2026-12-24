@@ -121,7 +121,7 @@ ls
 S
 }
 connect() {   # connect <pictures>: what «Подключить» does; every question is answered with yes, and each is in a picture
-  local a i; a=$(lines); go "shortcuts://run-shortcut?name=Whole&input=text&text=$ADDR" 5
+  local a i; a=$(lines); go "shortcuts://run-shortcut?name=Both&input=text&text=$ADDR" 5
   for i in 1 2 3 4 5 6; do
     T=100 steps <<S
 app com.apple.springboard
@@ -142,42 +142,43 @@ clean() {   # clean <picture>: no alert and no sheet left
 app com.apple.shortcuts
 patience 2
 try ОК | OK
-try ОК | OK
-try Закрыть | Отменить
+try Отменить
 wait 1
 snap $1
 S
 }
-look1() { clean a-9; take trig Trig a; }
-look2() {   # adds it, and looks at what Apple keeps
-  T=400 steps <<S
+out() { T=600 steps <<S
 app com.apple.shortcuts
-patience 4
-tap $ADD | Настроить быструю команду | Set Up Shortcut
-wait 3
-snap a-1
-ls
+xy 0.094 0.096
+wait 2
+snap $1
 S
-  base trig; grep -iE 'trigger' $P/new/trig.txt | cut -c1-1500 | head -40
-}
-look3() { take ghost Ghost g; T=300 steps <<S
+}   # out of the editor: with two hundred blocks behind it every search takes a minute
+take() {   # take <file> <name> <pictures>: the import, step by step as it is
+  sheet "$P/file/$1.shortcut" "$2"; T=600 steps <<S
 app com.apple.shortcuts
-patience 4
-tap $ADD | Настроить быструю команду | Set Up Shortcut
-wait 3
-snap g-1
-ls
+patience 15
+see Добавить | Настроить быструю команду | ОК
+snap $3-0
 S
 }
-full1() {   # the command as it goes out: its sheet and its editor
-  take whole Whole h; T=400 steps <<S
+put() {   # put <pictures>: adds what the sheet shows; the editor comes a moment later
+  T=600 steps <<S
 app com.apple.shortcuts
-patience 4
-tap $ADD | Настроить быструю команду | Set Up Shortcut
-wait 3
-snap h-1
-ls
+patience 5
+tap Добавить | Настроить быструю команду | Set Up Shortcut | Add Shortcut
+wait 5
+snap $1-1
 S
 }
-full2() { bank open; connect k; }
-todo use look1 look2 look3 full1 full2
+one1() { out o-8; clean o-9; take trig Trig o; put o; }
+one2() { T=600 steps <<S
+app com.apple.shortcuts
+ls
+switch
+S
+  base trig; grep -iE 'trigger' $P/new/trig.txt | cut -c1-1500 | head -40; }
+two1() { out g-8; take ghost Ghost g; put g; }
+both1() { out b-8; take whole Both b; put b; }
+both2() { bank open; connect k; }
+todo one1 one2 two1 both1 both2
