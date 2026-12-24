@@ -1,0 +1,17 @@
+15:04:15
+./live.sh: line 291: 50512 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+15:04:28
+./live.sh: line 291: 51549 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap m-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+snap m-2
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+snap m-3
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+snap m-4
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+15:04:42

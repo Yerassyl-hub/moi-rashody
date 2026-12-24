@@ -1,0 +1,554 @@
+== ZACCESSRESOURCEPERMISSION 0
+== ZAUTOSHORTCUTSPREFERENCES 0
+== ZCLOUDKITSYNCTOKEN 0
+== ZCOLLECTION 0
+== ZFILESTATE 0
+== ZLIBRARY 1
+  --
+    Z_PK = 1
+    Z_ENT = 6
+    Z_OPT = 7
+    ZLASTSYNCEDHASH = 0
+    ZRESETVERSION = 1
+    ZSYNCHASH = -6597868596278472498
+    ZIDENTIFIER = Library-2
+    ZDATA = 1948 bytes b'crdt\x07\x00\x00\x00\x1a\t*\x07\x12\x05\x01root*\t\n\x01\x00\x12\x04\x12\x02\x00\r2\x88\x05\n\xd0\x02\x01\xa2\xa8m\xe3\xb2{\xa5\x9dhn\x94S\xe6\xdb\x10\x01\xa2\xa8w\x05,v\x82\x93/\xacmKX\xbc$\x01\xa2\xa8~\xeb\xa5t\x93\x9bJ\x86a`\xa7\xc4|\x01\xa2\xa8w\x05,vQ\x93\xcd\x91{\x9c\x82\xd1\x14\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\xa2\xa8~\xeb\xa6~\x03\x91s\x99\x13\xd5\xbb\xd9\x88\x01\xa2\xa8~\xeb\xa7tj\x9b\x83rk\xa5\xaf\x96\xd9\x01\xa2\xa8m\xe3\xaf|\xd8\x9b\xb92\x03\xb9\xc9#\x7f\x01\xa2\xa8~\xeb\xa8yc\x92\x18\xb6\x12\x99\x15\x9e\x93\x01\xa2\xa8w\x053\x7f2\x86\xf6\x96\x1c\xf1Aj\x00\x01\xa2\xa8~\xeb>{|\x9a\xd4ML\x07\x8c\xec\xf1\x01\xa2\xa8\x84\x96Zx\xa7\x8e\xd0\xe8\x94\x87-\xa7\xd8\x01\xa2\xa8\x84\x96Z{\x19\x95*\x99\xd7+c\x81-\x01\xa2\xa8\x84\x96Q~\xbf\x84A\xc2m\xdc\xbb\x93\xf5\x01\xa2\xa8\x84\x96[|\xa3\x9b\x92\xdd\x8a\x0c\xb5\x9d\xf9\x01\xa2\xa8\x84\x96Rp\xc4\x80\xbc\x13`\x9d\x9e\xfbo\x01\xa2\xa8~\xeb\xa0u*'
+== ZPERSISTEDSERIALIZEDPARAMETERS 0
+== ZSHORTCUT 5
+  --
+    Z_PK = 1
+    Z_ENT = 8
+    Z_OPT = 1
+    ZACTIONCOUNT = 0
+    ZDISABLEDONLOCKSCREEN = 0
+    ZHASOUTPUTACTION = 0
+    ZHASOUTPUTFALLBACK = 0
+    ZHASSHORTCUTINPUTVARIABLES = 1
+    ZHASUSERPROVIDEDNAMEORICON = 0
+    ZHIDDENFROMLIBRARYANDSYNC = 0
+    ZHIDDENFROMWIDGET = 1
+    ZLASTSYNCEDENCRYPTEDSCHEMAVERSION = 0
+    ZLASTSYNCEDHASH = 0
+    ZMODIFIEDUSINGDAS = 0
+    ZRECEIVESINPUTFROMSEARCH = 0
+    ZRECEIVESONSCREENCONTENT = 0
+    ZREMOTEQUARANTINESTATUSVALUE = 0
+    ZRUNEVENTSCOUNT = 0
+    ZSHOULDAUTOUPDATEASSOCIATEDAPPBUNDLEIDENTIFIER = 1
+    ZSHOWINSEARCH = 0
+    ZSPOTLIGHTSYNCHASH = -5213139447322989026
+    ZSYNCHASH = 8526746266262343436
+    ZTOMBSTONED = 0
+    ZTRIGGERCOUNT = 0
+    ZWANTEDENCRYPTEDSCHEMAVERSION = 0
+    ZACTIONS = 1
+    ZICON = 1
+    ZQUARANTINE = 1
+    ZCREATIONDATE = 819815986.0482689
+    ZMODIFICATIONDATE = 819815986.0482689
+    ZLASTMIGRATEDCLIENTVERSION = 5114.0.8.3
+    ZLASTSAVEDONDEVICENAME = probe
+    ZMINIMUMCLIENTVERSION = 900
+    ZNAME = Whole
+    ZSOURCE = ShortcutSourceFilePublic
+    ZWORKFLOWID = F3C0E9F1-CCE5-4529-AD41-F36917FC64C2
+    ZIMPORTQUESTIONSDATA = []
+    ZINPUTCLASSESDATA = ['WFAppContentItem', 'WFAppStoreAppContentItem', 'WFArticleContentItem', 'WFContactContentItem', 'WFDateContentItem', 'WFEmailAddressContentItem', 'WFFolderContentItem', 'WFGenericFileContentItem', 'WFImageContentItem', 'WFiTunesProductContentItem', 'WFLocationContentItem', 'WFDCMapsLinkContentItem', 'WFAVAssetContentItem', 'WFPDFContentItem', 'WFPhoneNumberContentItem', 'WFRichTextContentItem', 'WFSafariWebPageContentItem', 'WFStringContentItem', 'WFURLContentItem']
+    ZOUTPUTCLASSESDATA = []
+  --
+    Z_PK = 2
+    Z_ENT = 8
+    Z_OPT = 3
+    ZACTIONCOUNT = 0
+    ZDISABLEDONLOCKSCREEN = 0
+    ZHASOUTPUTACTION = 0
+    ZHASOUTPUTFALLBACK = 0
+    ZHASSHORTCUTINPUTVARIABLES = 1
+    ZHASUSERPROVIDEDNAMEORICON = 0
+    ZHIDDENFROMLIBRARYANDSYNC = 0
+    ZHIDDENFROMWIDGET = 1
+    ZLASTSYNCEDENCRYPTEDSCHEMAVERSION = 0
+    ZLASTSYNCEDHASH = 0
+    ZMODIFIEDUSINGDAS = 0
+    ZRECEIVESINPUTFROMSEARCH = 0
+    ZRECEIVESONSCREENCONTENT = 0
+    ZREMOTEQUARANTINESTATUSVALUE = 0
+    ZRUNEVENTSCOUNT = 0
+    ZSHOULDAUTOUPDATEASSOCIATEDAPPBUNDLEIDENTIFIER = 1
+    ZSHOWINSEARCH = 0
+    ZSPOTLIGHTSYNCHASH = -2865299351193219928
+    ZSYNCHASH = 8445400830934525716
+    ZTOMBSTONED = 0
+    ZTRIGGERCOUNT = 0
+    ZWANTEDENCRYPTEDSCHEMAVERSION = 0
+    ZACTIONS = 2
+    ZICON = 2
+    ZQUARANTINE = 2
+    ZCREATIONDATE = 819816382.1856908
+    ZMODIFICATIONDATE = 819816773.354179
+    ZLASTMIGRATEDCLIENTVERSION = 5114.0.8.3
+    ZLASTSAVEDONDEVICENAME = probe
+    ZMINIMUMCLIENTVERSION = 900
+    ZNAME = Trig
+    ZSOURCE = ShortcutSourceFilePublic
+    ZWORKFLOWID = DF56B17C-AD01-4303-AF17-140F87E39D82
+    ZWORKFLOWSUBTITLE = 1 действие
+    ZIMPORTQUESTIONSDATA = []
+    ZINPUTCLASSESDATA = ['WFAppContentItem', 'WFAppStoreAppContentItem', 'WFArticleContentItem', 'WFContactContentItem', 'WFDateContentItem', 'WFEmailAddressContentItem', 'WFFolderContentItem', 'WFGenericFileContentItem', 'WFImageContentItem', 'WFiTunesProductContentItem', 'WFLocationContentItem', 'WFDCMapsLinkContentItem', 'WFAVAssetContentItem', 'WFPDFContentItem', 'WFPhoneNumberContentItem', 'WFRichTextContentItem', 'WFSafariWebPageContentItem', 'WFStringContentItem', 'WFURLContentItem']
+    ZOUTPUTCLASSESDATA = []
+  --
+    Z_PK = 3
+    Z_ENT = 8
+    Z_OPT = 1
+    ZACTIONCOUNT = 0
+    ZDISABLEDONLOCKSCREEN = 0
+    ZHASOUTPUTACTION = 0
+    ZHASOUTPUTFALLBACK = 0
+    ZHASSHORTCUTINPUTVARIABLES = 1
+    ZHASUSERPROVIDEDNAMEORICON = 0
+    ZHIDDENFROMLIBRARYANDSYNC = 0
+    ZHIDDENFROMWIDGET = 1
+    ZLASTSYNCEDENCRYPTEDSCHEMAVERSION = 0
+    ZLASTSYNCEDHASH = 0
+    ZMODIFIEDUSINGDAS = 0
+    ZRECEIVESINPUTFROMSEARCH = 0
+    ZRECEIVESONSCREENCONTENT = 0
+    ZREMOTEQUARANTINESTATUSVALUE = 0
+    ZRUNEVENTSCOUNT = 0
+    ZSHOULDAUTOUPDATEASSOCIATEDAPPBUNDLEIDENTIFIER = 1
+    ZSHOWINSEARCH = 0
+    ZSPOTLIGHTSYNCHASH = 2395771766645876655
+    ZSYNCHASH = 2748235423683977588
+    ZTOMBSTONED = 0
+    ZTRIGGERCOUNT = 0
+    ZWANTEDENCRYPTEDSCHEMAVERSION = 0
+    ZACTIONS = 3
+    ZICON = 3
+    ZQUARANTINE = 3
+    ZCREATIONDATE = 819816481.1743034
+    ZMODIFICATIONDATE = 819816481.1743034
+    ZLASTMIGRATEDCLIENTVERSION = 5114.0.8.3
+    ZLASTSAVEDONDEVICENAME = probe
+    ZMINIMUMCLIENTVERSION = 900
+    ZNAME = Ghost
+    ZSOURCE = ShortcutSourceFilePublic
+    ZWORKFLOWID = 6D0ECE5C-1D92-49EE-9B91-32229567E6BF
+    ZIMPORTQUESTIONSDATA = []
+    ZINPUTCLASSESDATA = ['WFAppContentItem', 'WFAppStoreAppContentItem', 'WFArticleContentItem', 'WFContactContentItem', 'WFDateContentItem', 'WFEmailAddressContentItem', 'WFFolderContentItem', 'WFGenericFileContentItem', 'WFImageContentItem', 'WFiTunesProductContentItem', 'WFLocationContentItem', 'WFDCMapsLinkContentItem', 'WFAVAssetContentItem', 'WFPDFContentItem', 'WFPhoneNumberContentItem', 'WFRichTextContentItem', 'WFSafariWebPageContentItem', 'WFStringContentItem', 'WFURLContentItem']
+    ZOUTPUTCLASSESDATA = []
+  --
+    Z_PK = 4
+    Z_ENT = 8
+    Z_OPT = 8
+    ZACTIONCOUNT = 0
+    ZDISABLEDONLOCKSCREEN = 0
+    ZHASOUTPUTACTION = 0
+    ZHASOUTPUTFALLBACK = 0
+    ZHASSHORTCUTINPUTVARIABLES = 1
+    ZHASUSERPROVIDEDNAMEORICON = 0
+    ZHIDDENFROMLIBRARYANDSYNC = 0
+    ZHIDDENFROMWIDGET = 1
+    ZLASTSYNCEDENCRYPTEDSCHEMAVERSION = 0
+    ZLASTSYNCEDHASH = 0
+    ZMODIFIEDUSINGDAS = 0
+    ZRECEIVESINPUTFROMSEARCH = 0
+    ZRECEIVESONSCREENCONTENT = 0
+    ZREMOTEQUARANTINESTATUSVALUE = 0
+    ZRUNEVENTSCOUNT = 2
+    ZSHOULDAUTOUPDATEASSOCIATEDAPPBUNDLEIDENTIFIER = 1
+    ZSHOWINSEARCH = 0
+    ZSPOTLIGHTSYNCHASH = -6054940681494332236
+    ZSYNCHASH = -5742684712448717065
+    ZTOMBSTONED = 0
+    ZTRIGGERCOUNT = 0
+    ZWANTEDENCRYPTEDSCHEMAVERSION = 0
+    ZACTIONS = 4
+    ZICON = 4
+    ZQUARANTINE = 4
+    ZCREATIONDATE = 819816656.9062736
+    ZLASTRUNEVENTDATE = 819817072.273376
+    ZMODIFICATIONDATE = 819817072.240676
+    ZLASTMIGRATEDCLIENTVERSION = 5114.0.8.3
+    ZLASTSAVEDONDEVICENAME = probe
+    ZMINIMUMCLIENTVERSION = 900
+    ZNAME = Both
+    ZSOURCE = ShortcutSourceFilePublic
+    ZWORKFLOWID = C6DB1ED1-0156-4307-AFB6-D70E975489A8
+    ZIMPORTQUESTIONSDATA = []
+    ZINPUTCLASSESDATA = ['WFAppContentItem', 'WFAppStoreAppContentItem', 'WFArticleContentItem', 'WFContactContentItem', 'WFDateContentItem', 'WFEmailAddressContentItem', 'WFFolderContentItem', 'WFGenericFileContentItem', 'WFImageContentItem', 'WFiTunesProductContentItem', 'WFLocationContentItem', 'WFDCMapsLinkContentItem', 'WFAVAssetContentItem', 'WFPDFContentItem', 'WFPhoneNumberContentItem', 'WFRichTextContentItem', 'WFSafariWebPageContentItem', 'WFStringContentItem', 'WFURLContentItem']
+    ZOUTPUTCLASSESDATA = []
+    ZREMOTEQUARANTINEHASH = 8 bytes b'\xfcB\xf7mJ\xba%\xac'
+  --
+    Z_PK = 5
+    Z_ENT = 8
+    Z_OPT = 16
+    ZACTIONCOUNT = 0
+    ZDISABLEDONLOCKSCREEN = 0
+    ZHASOUTPUTACTION = 0
+    ZHASOUTPUTFALLBACK = 0
+    ZHASSHORTCUTINPUTVARIABLES = 1
+    ZHASUSERPROVIDEDNAMEORICON = 0
+    ZHIDDENFROMLIBRARYANDSYNC = 0
+    ZHIDDENFROMWIDGET = 1
+    ZLASTSYNCEDENCRYPTEDSCHEMAVERSION = 0
+    ZLASTSYNCEDHASH = 0
+    ZMODIFIEDUSINGDAS = 0
+    ZRECEIVESINPUTFROMSEARCH = 0
+    ZRECEIVESONSCREENCONTENT = 0
+    ZREMOTEQUARANTINESTATUSVALUE = 0
+    ZRUNEVENTSCOUNT = 5
+    ZSHOULDAUTOUPDATEASSOCIATEDAPPBUNDLEIDENTIFIER = 1
+    ZSHOWINSEARCH = 0
+    ZSPOTLIGHTSYNCHASH = -2121941622683682595
+    ZSYNCHASH = 8990438736641501811
+    ZTOMBSTONED = 0
+    ZTRIGGERCOUNT = 0
+    ZWANTEDENCRYPTEDSCHEMAVERSION = 0
+    ZACTIONS = 5
+    ZICON = 5
+    ZQUARANTINE = 5
+    ZCREATIONDATE = 819817108.4213561
+    ZLASTRUNEVENTDATE = 819817338.044314
+    ZMODIFICATIONDATE = 819817338.036104
+    ZLASTMIGRATEDCLIENTVERSION = 5114.0.8.3
+    ZLASTSAVEDONDEVICENAME = probe
+    ZMINIMUMCLIENTVERSION = 900
+    ZNAME = Raw
+    ZSEARCHATTRIBUTIONAPPBUNDLEIDENTIFIER = kz.yera.bank
+    ZSOURCE = ShortcutSourceFilePublic
+    ZWORKFLOWID = B3EDB7FC-71FA-483D-97F5-7381438052D3
+    ZIMPORTQUESTIONSDATA = []
+    ZINPUTCLASSESDATA = ['WFAppContentItem', 'WFAppStoreAppContentItem', 'WFArticleContentItem', 'WFContactContentItem', 'WFDateContentItem', 'WFEmailAddressContentItem', 'WFFolderContentItem', 'WFGenericFileContentItem', 'WFImageContentItem', 'WFiTunesProductContentItem', 'WFLocationContentItem', 'WFDCMapsLinkContentItem', 'WFAVAssetContentItem', 'WFPDFContentItem', 'WFPhoneNumberContentItem', 'WFRichTextContentItem', 'WFSafariWebPageContentItem', 'WFStringContentItem', 'WFURLContentItem']
+    ZOUTPUTCLASSESDATA = []
+    ZREMOTEQUARANTINEHASH = 8 bytes b'\x9e \xd7\x90\x1b\xf83\x91'
+== ZSHORTCUTACTIONS 5
+  --
+    Z_PK = 1
+    Z_ENT = 9
+    Z_OPT = 1
+    ZSHORTCUT = 1
+    ZDATA = [{'WFWorkflowActionIdentifier': 'is.workflow.actions.comment', 'WFWorkflowActionParameters': {'WFCommentActionText': 'Эта команда записывает ваши траты в «Мои расходы».\n\nМенять здесь ничего не нужно. Если вы её только что добавили, вернитесь в «Мои расходы» и нажмите «Подключить».'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getstoredcontent', 'WFWorkflowActionParameters': {'WFStoredContentKey': 'Адрес', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getstoredcontent', 'WFWorkflowActionParameters': {'WFStoredContentKey': 'Что искать', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A02'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.gettext', 'WFWorkflowActionParameters': {'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'WFTextActionText': {'Value': {'string': '￼\n￼\n￼', 'attachmentsByRange': {'{2, 1}': {'Aggrandizements': [{'PropertyUserInfo': {'WFLinkEntityContentPropertyUserInfoPropertyIdentifier': 'subtitle'}, 'Type': 'WFPropertyVariableAggrandizement', 'PropertyName': 'subtitle'}], 'Type': 'TriggerOutput', 'TriggerIdentifier': 'WFNotificationTrigger'}, '{4, 1}': {'Aggrandizements': [{'PropertyUserInfo': {'WFLinkEntityContentPropertyUserInfoPropertyIdentifier': 'body'}, 'Type': 'WFPropertyVariableAggrandizement', 'PropertyName': 'body'}], 'Type': 'TriggerOutput', 'TriggerIdentifier': 'WFNotificationTrigger'}, '{0, 1}': {'Aggrandizements': [{'PropertyUserInfo': {'WFLinkEntityContentPropertyUserInfoPropertyIdentifier': 'title'}, 'Type': 'WFPropertyVariableAggrandizement', 'PropertyName': 'title'}], 'Type': 'TriggerOutput', 'TriggerIdentifier': 'WFNotificationTrigger'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.text.match', 'WFWorkflowActionParameters': {'WFMatchTextCaseSensitive': True, 'WFMatchTextPattern': '\\S', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A04', 'text': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A04', 'Type': 'ActionOutput', 'OutputName': 'Matches'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A05', 'WFCondition': 100}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'Type': 'ActionOutput', 'OutputName': 'Stored Content'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06', 'WFCondition': 101}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.notification', 'WFWorkflowActionParameters': {'WFNotificationActionBody': {'Value': {'string': 'Осталось подключить: откройте «Мои расходы» и нажмите «Подключить»', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFNotificationActionTitle': 'Мои расходы'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.exit', 'WFWorkflowActionParameters': {}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.detect.dictionary', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A02', 'Type': 'ActionOutput', 'OutputName': 'Stored Content'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A07'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getvalueforkey', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A07', 'Type': 'ActionOutput', 'OutputName': 'Dictionary'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A08', 'WFDictionaryKey': 'private'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.setvariable', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A08', 'Type': 'ActionOutput', 'OutputName': 'Dictionary Value'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'WFVariableName': '? private'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.text.match', 'WFWorkflowActionParameters': {'WFMatchTextCaseSensitive': True, 'WFMatchTextPattern': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'VariableName': '? private', 'Type': 'Variable'}}}, 'WFSerializationType': 'WFTextTokenString'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A09', 'text': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A09', 'Type': 'ActionOutput', 'OutputName': 'Matches'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0A', 'WFCondition': 100}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0A', 'WFControlFlowMode': 1}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.gettext', 'WFWorkflowActionParameters': {'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0B', 'WFTextActionText': {'Value': {'string': '#увед\n￼', 'attachmentsByRange': {'{6, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.downloadurl', 'WFWorkflowActionParameters': {'WFHTTPBodyType': 'JSON', 'ShowHeaders': False, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0C', 'WFJSONValues': {'Value': {'WFDictionaryFieldValueItems': [{'WFItemType': 0, 'WFKey': {'Value': {'string': 'text', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0B', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}]}, 'WFSerializationType': 'WFDictionaryFieldValue'}, 'WFURL': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'Type': 'ActionOutput', 'OutputName': 'Stored Content'}}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFHTTPMethod': 'POST'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getvalueforkey', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0C', 'Type': 'ActionOutput', 'OutputName': 'Contents of URL'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0D', 'WFDictionaryKey': 'say'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0D', 'Type': 'ActionOutput', 'OutputName': 'Dictionary Value'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0E', 'WFCondition': 100}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.notification', 'WFWorkflowActionParameters': {'WFNotificationActionBody': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0D', 'Type': 'ActionOutput', 'OutputName': 'Dictionary Value'}}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFNotificationActionTitle': 'Мои расходы'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0E', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0A', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.exit', 'WFWorkflowActionParameters': {}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A05', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Vari
+  --
+    Z_PK = 2
+    Z_ENT = 9
+    Z_OPT = 1
+    ZSHORTCUT = 2
+    ZDATA = [{'WFWorkflowActionIdentifier': 'is.workflow.actions.downloadurl', 'WFWorkflowActionParameters': {'WFHTTPBodyType': 'JSON', 'ShowHeaders': False, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'WFJSONValues': {'Value': {'WFDictionaryFieldValueItems': [{'WFItemType': 0, 'WFKey': {'Value': {'string': 'step', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': 'start', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}}, {'WFItemType': 0, 'WFKey': {'Value': {'string': 'event', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'TriggerIdentifier': 'WFNotificationTrigger', 'Type': 'TriggerOutput'}}}, 'WFSerializationType': 'WFTextTokenString'}}, {'WFItemType': 0, 'WFKey': {'Value': {'string': 'input', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'Type': 'ExtensionInput'}}}, 'WFSerializationType': 'WFTextTokenString'}}]}, 'WFSerializationType': 'WFDictionaryFieldValue'}, 'WFURL': {'Value': {'string': 'http://localhost:8899/trig', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFHTTPMethod': 'POST'}}]
+  --
+    Z_PK = 3
+    Z_ENT = 9
+    Z_OPT = 1
+    ZSHORTCUT = 3
+    ZDATA = [{'WFWorkflowActionIdentifier': 'is.workflow.actions.downloadurl', 'WFWorkflowActionParameters': {'WFHTTPBodyType': 'JSON', 'ShowHeaders': False, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'WFJSONValues': {'Value': {'WFDictionaryFieldValueItems': [{'WFItemType': 0, 'WFKey': {'Value': {'string': 'step', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': 'start', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}}, {'WFItemType': 0, 'WFKey': {'Value': {'string': 'event', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'TriggerIdentifier': 'WFNotificationTrigger', 'Type': 'TriggerOutput'}}}, 'WFSerializationType': 'WFTextTokenString'}}, {'WFItemType': 0, 'WFKey': {'Value': {'string': 'input', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'Type': 'ExtensionInput'}}}, 'WFSerializationType': 'WFTextTokenString'}}]}, 'WFSerializationType': 'WFDictionaryFieldValue'}, 'WFURL': {'Value': {'string': 'http://localhost:8899/ghost', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFHTTPMethod': 'POST'}}]
+  --
+    Z_PK = 4
+    Z_ENT = 9
+    Z_OPT = 1
+    ZSHORTCUT = 4
+    ZDATA = [{'WFWorkflowActionIdentifier': 'is.workflow.actions.comment', 'WFWorkflowActionParameters': {'WFCommentActionText': 'Эта команда записывает ваши траты в «Мои расходы».\n\nМенять здесь ничего не нужно. Если вы её только что добавили, вернитесь в «Мои расходы» и нажмите «Подключить».'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getstoredcontent', 'WFWorkflowActionParameters': {'WFStoredContentKey': 'Адрес', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getstoredcontent', 'WFWorkflowActionParameters': {'WFStoredContentKey': 'Что искать', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A02'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.gettext', 'WFWorkflowActionParameters': {'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'WFTextActionText': {'Value': {'string': '￼\n￼\n￼', 'attachmentsByRange': {'{2, 1}': {'Aggrandizements': [{'PropertyUserInfo': {'WFLinkEntityContentPropertyUserInfoPropertyIdentifier': 'subtitle'}, 'Type': 'WFPropertyVariableAggrandizement', 'PropertyName': 'subtitle'}], 'Type': 'TriggerOutput', 'TriggerIdentifier': 'WFNotificationTrigger'}, '{4, 1}': {'Aggrandizements': [{'PropertyUserInfo': {'WFLinkEntityContentPropertyUserInfoPropertyIdentifier': 'body'}, 'Type': 'WFPropertyVariableAggrandizement', 'PropertyName': 'body'}], 'Type': 'TriggerOutput', 'TriggerIdentifier': 'WFNotificationTrigger'}, '{0, 1}': {'Aggrandizements': [{'PropertyUserInfo': {'WFLinkEntityContentPropertyUserInfoPropertyIdentifier': 'title'}, 'Type': 'WFPropertyVariableAggrandizement', 'PropertyName': 'title'}], 'Type': 'TriggerOutput', 'TriggerIdentifier': 'WFNotificationTrigger'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.text.match', 'WFWorkflowActionParameters': {'WFMatchTextCaseSensitive': True, 'WFMatchTextPattern': '\\S', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A04', 'text': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A04', 'Type': 'ActionOutput', 'OutputName': 'Matches'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A05', 'WFCondition': 100}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'Type': 'ActionOutput', 'OutputName': 'Stored Content'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06', 'WFCondition': 101}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.notification', 'WFWorkflowActionParameters': {'WFNotificationActionBody': {'Value': {'string': 'Осталось подключить: откройте «Мои расходы» и нажмите «Подключить»', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFNotificationActionTitle': 'Мои расходы'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.exit', 'WFWorkflowActionParameters': {}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.detect.dictionary', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A02', 'Type': 'ActionOutput', 'OutputName': 'Stored Content'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A07'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getvalueforkey', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A07', 'Type': 'ActionOutput', 'OutputName': 'Dictionary'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A08', 'WFDictionaryKey': 'private'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.setvariable', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A08', 'Type': 'ActionOutput', 'OutputName': 'Dictionary Value'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'WFVariableName': '? private'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.text.match', 'WFWorkflowActionParameters': {'WFMatchTextCaseSensitive': True, 'WFMatchTextPattern': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'VariableName': '? private', 'Type': 'Variable'}}}, 'WFSerializationType': 'WFTextTokenString'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A09', 'text': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A09', 'Type': 'ActionOutput', 'OutputName': 'Matches'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0A', 'WFCondition': 100}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0A', 'WFControlFlowMode': 1}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.gettext', 'WFWorkflowActionParameters': {'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0B', 'WFTextActionText': {'Value': {'string': '#увед\n￼', 'attachmentsByRange': {'{6, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.downloadurl', 'WFWorkflowActionParameters': {'WFHTTPBodyType': 'JSON', 'ShowHeaders': False, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0C', 'WFJSONValues': {'Value': {'WFDictionaryFieldValueItems': [{'WFItemType': 0, 'WFKey': {'Value': {'string': 'text', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0B', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}]}, 'WFSerializationType': 'WFDictionaryFieldValue'}, 'WFURL': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'Type': 'ActionOutput', 'OutputName': 'Stored Content'}}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFHTTPMethod': 'POST'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getvalueforkey', 'WFWorkflowActionParameters': {'WFInput': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0C', 'Type': 'ActionOutput', 'OutputName': 'Contents of URL'}, 'WFSerializationType': 'WFTextTokenAttachment'}, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0D', 'WFDictionaryKey': 'say'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0D', 'Type': 'ActionOutput', 'OutputName': 'Dictionary Value'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0E', 'WFCondition': 100}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.notification', 'WFWorkflowActionParameters': {'WFNotificationActionBody': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0D', 'Type': 'ActionOutput', 'OutputName': 'Dictionary Value'}}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFNotificationActionTitle': 'Мои расходы'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0E', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A0A', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.exit', 'WFWorkflowActionParameters': {}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A05', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Vari
+  --
+    Z_PK = 5
+    Z_ENT = 9
+    Z_OPT = 1
+    ZSHORTCUT = 5
+    ZDATA = [{'WFWorkflowActionIdentifier': 'is.workflow.actions.gettext', 'WFWorkflowActionParameters': {'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'WFTextActionText': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'Type': 'ExtensionInput'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.text.match', 'WFWorkflowActionParameters': {'WFMatchTextCaseSensitive': True, 'WFMatchTextPattern': 'open', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A02', 'text': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A01', 'Type': 'ActionOutput', 'OutputName': 'Text'}}}, 'WFSerializationType': 'WFTextTokenString'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'WFInput': {'Type': 'Variable', 'Variable': {'Value': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A02', 'Type': 'ActionOutput', 'OutputName': 'Matches'}, 'WFSerializationType': 'WFTextTokenAttachment'}}, 'WFControlFlowMode': 0, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'WFCondition': 100}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.openapp', 'WFWorkflowActionParameters': {'WFAppIdentifier': 'kz.yera.bank', 'WFSelectedApp': {'BundleIdentifier': 'kz.yera.bank', 'Name': 'Bank', 'TeamIdentifier': '0000000000'}}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.conditional', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A03', 'WFControlFlowMode': 2}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.repeat.count', 'WFWorkflowActionParameters': {'WFControlFlowMode': 0, 'WFRepeatCount': 40, 'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A04'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.getonscreencontext', 'WFWorkflowActionParameters': {'WFOnScreenContextResultType': 'Text', 'WFOnScreenContextScope': 'Focused App Only', 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A05'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.downloadurl', 'WFWorkflowActionParameters': {'WFHTTPBodyType': 'JSON', 'ShowHeaders': False, 'UUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06', 'WFJSONValues': {'Value': {'WFDictionaryFieldValueItems': [{'WFItemType': 0, 'WFKey': {'Value': {'string': 'n', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'VariableName': 'Repeat Index', 'Type': 'Variable'}}}, 'WFSerializationType': 'WFTextTokenString'}}, {'WFItemType': 0, 'WFKey': {'Value': {'string': 'text', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFValue': {'Value': {'string': '￼', 'attachmentsByRange': {'{0, 1}': {'OutputUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A05', 'Type': 'ActionOutput', 'OutputName': 'On-Screen Content'}}}, 'WFSerializationType': 'WFTextTokenString'}}]}, 'WFSerializationType': 'WFDictionaryFieldValue'}, 'WFURL': {'Value': {'string': 'http://localhost:8899/raw', 'attachmentsByRange': {}}, 'WFSerializationType': 'WFTextTokenString'}, 'WFHTTPMethod': 'POST'}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.delay', 'WFWorkflowActionParameters': {'WFDelayTime': 1}}, {'WFWorkflowActionIdentifier': 'is.workflow.actions.repeat.count', 'WFWorkflowActionParameters': {'GroupingIdentifier': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A04', 'WFControlFlowMode': 2}}]
+== ZSHORTCUTBOOKMARK 0
+== ZSHORTCUTICON 5
+  --
+    Z_PK = 1
+    Z_ENT = 11
+    Z_OPT = 1
+    ZBACKGROUNDCOLORVALUE = 4274264319
+    ZGLYPHNUMBER = 59511
+    ZWORKFLOW = 1
+  --
+    Z_PK = 2
+    Z_ENT = 11
+    Z_OPT = 1
+    ZBACKGROUNDCOLORVALUE = 4274264319
+    ZGLYPHNUMBER = 59511
+    ZWORKFLOW = 2
+  --
+    Z_PK = 3
+    Z_ENT = 11
+    Z_OPT = 1
+    ZBACKGROUNDCOLORVALUE = 4274264319
+    ZGLYPHNUMBER = 59511
+    ZWORKFLOW = 3
+  --
+    Z_PK = 4
+    Z_ENT = 11
+    Z_OPT = 1
+    ZBACKGROUNDCOLORVALUE = 4274264319
+    ZGLYPHNUMBER = 59511
+    ZWORKFLOW = 4
+  --
+    Z_PK = 5
+    Z_ENT = 11
+    Z_OPT = 1
+    ZBACKGROUNDCOLORVALUE = 4274264319
+    ZGLYPHNUMBER = 59511
+    ZWORKFLOW = 5
+== ZSHORTCUTQUARANTINE 5
+  --
+    Z_PK = 1
+    Z_ENT = 12
+    Z_OPT = 1
+    ZWORKFLOW = 1
+    ZIMPORTDATE = 819815986.051389
+    ZSOURCEAPPIDENTIFIER = com.apple.CoreSimulator.CoreSimulatorBridge
+  --
+    Z_PK = 2
+    Z_ENT = 12
+    Z_OPT = 1
+    ZWORKFLOW = 2
+    ZIMPORTDATE = 819816382.187252
+    ZSOURCEAPPIDENTIFIER = com.apple.CoreSimulator.CoreSimulatorBridge
+  --
+    Z_PK = 3
+    Z_ENT = 12
+    Z_OPT = 1
+    ZWORKFLOW = 3
+    ZIMPORTDATE = 819816481.175062
+    ZSOURCEAPPIDENTIFIER = com.apple.CoreSimulator.CoreSimulatorBridge
+  --
+    Z_PK = 4
+    Z_ENT = 12
+    Z_OPT = 1
+    ZWORKFLOW = 4
+    ZIMPORTDATE = 819816656.907911
+    ZSOURCEAPPIDENTIFIER = com.apple.CoreSimulator.CoreSimulatorBridge
+  --
+    Z_PK = 5
+    Z_ENT = 12
+    Z_OPT = 1
+    ZWORKFLOW = 5
+    ZIMPORTDATE = 819817108.422164
+    ZSOURCEAPPIDENTIFIER = com.apple.CoreSimulator.CoreSimulatorBridge
+== ZSHORTCUTRUNEVENT 7
+  --
+    Z_PK = 1
+    Z_ENT = 13
+    Z_OPT = 2
+    ZOUTCOME = 2
+    ZSHORTCUT = 4
+    ZDATE = 819816684.484029
+    ZIDENTIFIER = DC4EB4D8-DEB0-48D8-9912-C102B43AF313
+    ZSOURCE = x-callback-url
+  --
+    Z_PK = 2
+    Z_ENT = 13
+    Z_OPT = 2
+    ZOUTCOME = 1
+    ZSHORTCUT = 4
+    ZDATE = 819817072.273376
+    ZIDENTIFIER = 43D188E2-4D36-42E3-86C5-166D205A4FF5
+    ZSOURCE = x-callback-url
+  --
+    Z_PK = 3
+    Z_ENT = 13
+    Z_OPT = 2
+    ZOUTCOME = 3
+    ZSHORTCUT = 5
+    ZDATE = 819817132.96065
+    ZIDENTIFIER = ECEC0180-3FA3-47BF-9268-E0DCEC1DFB7E
+    ZSOURCE = x-callback-url
+  --
+    Z_PK = 4
+    Z_ENT = 13
+    Z_OPT = 2
+    ZOUTCOME = 3
+    ZSHORTCUT = 5
+    ZDATE = 819817183.145307
+    ZIDENTIFIER = FEF0CAB4-053B-48C2-A9D7-19BA16D74EA0
+    ZSOURCE = x-callback-url
+  --
+    Z_PK = 5
+    Z_ENT = 13
+    Z_OPT = 2
+    ZOUTCOME = 3
+    ZSHORTCUT = 5
+    ZDATE = 819817197.453679
+    ZIDENTIFIER = 11EE747C-D8F9-41A7-A6E0-D704B3F275AC
+    ZSOURCE = x-callback-url
+  --
+    Z_PK = 6
+    Z_ENT = 13
+    Z_OPT = 2
+    ZOUTCOME = 3
+    ZSHORTCUT = 5
+    ZDATE = 819817312.12539
+    ZIDENTIFIER = 5C347801-AB06-4917-AF85-A94C53D1CC88
+    ZSOURCE = x-callback-url
+  --
+    Z_PK = 7
+    Z_ENT = 13
+    Z_OPT = 1
+    ZOUTCOME = 0
+    ZSHORTCUT = 5
+    ZDATE = 819817338.044314
+    ZIDENTIFIER = EAF062E1-8D71-4B4B-A6BE-BDCB7ADD1EBC
+    ZSOURCE = x-callback-url
+== ZSMARTPROMPTPERMISSION 7
+  --
+    Z_PK = 1
+    Z_ENT = 14
+    Z_OPT = 3
+    ZSHORTCUT = 4
+    ZACTIONUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21
+    ZDATA = {'ContentDestination': {'allowsAnyHostname': False, 'hostnames': ['localhost'], 'identifier': 'com.apple.shortcuts.urldestination'}, 'DataType': 'SmartPrompt', 'Mode': 'ActionWildcard', 'Status': 'Allow', 'ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'}
+  --
+    Z_PK = 2
+    Z_ENT = 14
+    Z_OPT = 1
+    ZSHORTCUT = 4
+    ZACTIONUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21
+    ZDATA = {'ContentDestination': {'allowsAnyHostname': False, 'hostnames': ['localhost'], 'identifier': 'com.apple.shortcuts.urldestination'}, 'DataType': 'SmartPrompt', 'SourceContentAttribution': {'origin': {'appDescriptor': {'BundleIdentifier': 'com.apple.shortcuts', 'Name': 'Shortcuts', 'TeamIdentifier': 'None'}, 'managedLevel': 1, 'identifier': 'com.apple.shortcuts.appdestination'}, 'count': 15, 'disclosureLevel': 1}, 'Mode': 'Normal', 'Status': 'Allow', 'ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'}
+  --
+    Z_PK = 3
+    Z_ENT = 14
+    Z_OPT = 1
+    ZSHORTCUT = 4
+    ZACTIONUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21
+    ZDATA = {'ContentDestination': {'allowsAnyHostname': False, 'hostnames': ['localhost'], 'identifier': 'com.apple.shortcuts.urldestination'}, 'DataType': 'SmartPrompt', 'SourceContentAttribution': {'origin': {'appDescriptor': {'BundleIdentifier': 'com.apple.springboard', 'Name': 'SpringBoard', 'TeamIdentifier': 'None'}, 'managedLevel': 1, 'identifier': 'com.apple.shortcuts.appdestination'}, 'count': 1, 'disclosureLevel': 1}, 'Mode': 'Normal', 'Status': 'Allow', 'ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'}
+  --
+    Z_PK = 4
+    Z_ENT = 14
+    Z_OPT = 5
+    ZSHORTCUT = 5
+    ZACTIONUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06
+    ZDATA = {'ContentDestination': {'allowsAnyHostname': False, 'hostnames': ['localhost'], 'identifier': 'com.apple.shortcuts.urldestination'}, 'DataType': 'SmartPrompt', 'Mode': 'ActionWildcard', 'Status': 'Allow', 'ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'}
+  --
+    Z_PK = 5
+    Z_ENT = 14
+    Z_OPT = 1
+    ZSHORTCUT = 5
+    ZACTIONUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06
+    ZDATA = {'ContentDestination': {'allowsAnyHostname': False, 'hostnames': ['localhost'], 'identifier': 'com.apple.shortcuts.urldestination'}, 'DataType': 'SmartPrompt', 'SourceContentAttribution': {'origin': {'appDescriptor': {'BundleIdentifier': 'com.apple.shortcuts', 'Name': 'Shortcuts', 'TeamIdentifier': 'None'}, 'managedLevel': 1, 'identifier': 'com.apple.shortcuts.appdestination'}, 'count': 11, 'disclosureLevel': 1}, 'Mode': 'Normal', 'Status': 'Allow', 'ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'}
+  --
+    Z_PK = 6
+    Z_ENT = 14
+    Z_OPT = 2
+    ZSHORTCUT = 5
+    ZACTIONUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06
+    ZDATA = {'ContentDestination': {'allowsAnyHostname': False, 'hostnames': ['localhost'], 'identifier': 'com.apple.shortcuts.urldestination'}, 'DataType': 'SmartPrompt', 'SourceContentAttribution': {'origin': {'appDescriptor': {'BundleIdentifier': 'com.apple.springboard', 'Name': 'SpringBoard', 'TeamIdentifier': 'None'}, 'managedLevel': 1, 'identifier': 'com.apple.shortcuts.appdestination'}, 'count': 6, 'disclosureLevel': 1}, 'Mode': 'Normal', 'Status': 'Allow', 'ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'}
+  --
+    Z_PK = 7
+    Z_ENT = 14
+    Z_OPT = 1
+    ZSHORTCUT = 5
+    ZACTIONUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06
+    ZDATA = {'ContentDestination': {'allowsAnyHostname': False, 'hostnames': ['localhost'], 'identifier': 'com.apple.shortcuts.urldestination'}, 'DataType': 'SmartPrompt', 'SourceContentAttribution': {'origin': {'appDescriptor': {'BundleIdentifier': 'kz.yera.bank', 'Name': 'Bank', 'TeamIdentifier': 'None'}, 'managedLevel': 1, 'identifier': 'com.apple.shortcuts.appdestination'}, 'count': 12, 'disclosureLevel': 1}, 'Mode': 'Normal', 'Status': 'Allow', 'ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'}
+== ZSTOREDVALUE 3
+  --
+    Z_PK = 1
+    Z_ENT = 15
+    Z_OPT = 2
+    ZLASTSYNCEDHASH = 0
+    ZSYNCHASH = -7671869630948521437
+    ZTOMBSTONED = 0
+    ZCREATIONDATE = 819816691.755968
+    ZMODIFICATIONDATE = 819817072.679969
+    ZDISPLAYNAME = Адрес
+    ZIDENTIFIER = CBB15FC3-CB23-4578-9D1C-8849AFB31A3C
+    ZWORKFLOWID = C6DB1ED1-0156-4307-AFB6-D70E975489A8
+    ZVALUE = 559 bytes b'\x01bplist00\xd4\x01\x02\x03\x04\x05\x06\x07\nX$versionY$archiverT$topX$objects\x12\x00\x01\x86\xa0_\x10\x0fNSKeyedArchiver\xd1\x08\tTroot\x80\x01\xa9\x0b\x0c\x11\x16\x1e\x1f"(,U$null\xd2\r\x0e\x0f\x10]archivedItemsV$class\x80\x02\x80\x08\xd2\x12\x0e\x13\x15ZNS.objects\xa1\x14\x80\x03\x80\x06\xd4\x17\x18\x19\x0e\x1a\x1b\x1c\x1d_\x10\x12auxiliaryFileNames[archiveName_\x10\x13hasTemporaryStorage\x80\x05\x80\x04\x08\x80\x07_\x10$95E1F692-391F-4A0F-A493-96A3959709CA\xd2\x12\x0e \x15\xa0\x80\x06\xd2#$%&Z$classnameX$classesWNSAr'
+  --
+    Z_PK = 2
+    Z_ENT = 15
+    Z_OPT = 2
+    ZLASTSYNCEDHASH = 0
+    ZSYNCHASH = -7145527339098526099
+    ZTOMBSTONED = 0
+    ZCREATIONDATE = 819816691.792542
+    ZMODIFICATIONDATE = 819817073.23847
+    ZDISPLAYNAME = Что искать
+    ZIDENTIFIER = 71F40889-EAAA-447C-9287-CE468B922727
+    ZWORKFLOWID = C6DB1ED1-0156-4307-AFB6-D70E975489A8
+    ZVALUE = 559 bytes b'\x01bplist00\xd4\x01\x02\x03\x04\x05\x06\x07\nX$versionY$archiverT$topX$objects\x12\x00\x01\x86\xa0_\x10\x0fNSKeyedArchiver\xd1\x08\tTroot\x80\x01\xa9\x0b\x0c\x11\x16\x1e\x1f"(,U$null\xd2\r\x0e\x0f\x10]archivedItemsV$class\x80\x02\x80\x08\xd2\x12\x0e\x13\x15ZNS.objects\xa1\x14\x80\x03\x80\x06\xd4\x17\x18\x19\x0e\x1a\x1b\x1c\x1d_\x10\x12auxiliaryFileNames[archiveName_\x10\x13hasTemporaryStorage\x80\x05\x80\x04\x08\x80\x07_\x10$EC4C7773-67E6-43A2-86E0-2E2543C31359\xd2\x12\x0e \x15\xa0\x80\x06\xd2#$%&Z$classnameX$classesWNSAr'
+  --
+    Z_PK = 3
+    Z_ENT = 15
+    Z_OPT = 2
+    ZLASTSYNCEDHASH = 0
+    ZSYNCHASH = 1311132211700954185
+    ZTOMBSTONED = 0
+    ZCREATIONDATE = 819816691.803374
+    ZMODIFICATIONDATE = 819817073.254572
+    ZDISPLAYNAME = Проба
+    ZIDENTIFIER = B40B7479-1413-49BB-B141-DFC9B607E45F
+    ZWORKFLOWID = C6DB1ED1-0156-4307-AFB6-D70E975489A8
+    ZVALUE = 559 bytes b'\x01bplist00\xd4\x01\x02\x03\x04\x05\x06\x07\nX$versionY$archiverT$topX$objects\x12\x00\x01\x86\xa0_\x10\x0fNSKeyedArchiver\xd1\x08\tTroot\x80\x01\xa9\x0b\x0c\x11\x16\x1e\x1f"(,U$null\xd2\r\x0e\x0f\x10]archivedItemsV$class\x80\x02\x80\x08\xd2\x12\x0e\x13\x15ZNS.objects\xa1\x14\x80\x03\x80\x06\xd4\x17\x18\x19\x0e\x1a\x1b\x1c\x1d_\x10\x12auxiliaryFileNames[archiveName_\x10\x13hasTemporaryStorage\x80\x05\x80\x04\x08\x80\x07_\x10$6E248199-F3C6-4A48-8A2A-1E8F92454F31\xd2\x12\x0e \x15\xa0\x80\x06\xd2#$%&Z$classnameX$classesWNSAr'
+== ZSYSTEMSHORTCUTENTRY 0
+== ZTRACKEDFILESYSTEMNODE 0
+== ZTRIGGER 0
+== ZTRIGGEREVENT 0
+== ZTRUSTEDDOMAIN 0
+== ZUNIFIEDTRIGGER 6
+  --
+    Z_PK = 1
+    Z_ENT = 21
+    Z_OPT = 4
+    ZENABLEMENT = 1
+    ZNOTIFICATIONLEVEL = 0
+    ZPENDINGINITIALSYNC = 1
+    ZSHORTCUT = 2
+    Z_FOK_SHORTCUT = 2048
+    ZUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF1
+    ZDATA = {'WFTriggerIdentifier': 'WFNotificationTrigger', 'WFTriggerUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF1', 'WFTriggerSerializedParameters': {'Conditions': {'Value': {'WFContentPredicateBoundedDate': False, 'WFActionParameterFilterPrefix': 1, 'WFActionParameterFilterTemplates': [{'Removable': True, 'Values': {}, 'Property': 'Title', 'Operator': 0}]}, 'WFSerializationType': 'WFContentPredicateTableTemplate'}, 'SelectedApps': [{'BundleIdentifier': 'kz.yera.bank', 'Name': 'Bank', 'TeamIdentifier': '0000000000'}, {'BundleIdentifier': 'com.apple.Passbook', 'Name': 'Wallet', 'TeamIdentifier': '0000000000'}]}}
+  --
+    Z_PK = 2
+    Z_ENT = 21
+    Z_OPT = 3
+    ZNOTIFICATIONLEVEL = 0
+    ZPENDINGINITIALSYNC = 1
+    ZSHORTCUT = 2
+    Z_FOK_SHORTCUT = 3072
+    ZUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF2
+    ZDATA = {'WFTriggerSerializedParameters': {'WFSelectedApps': {'BundleIdentifier': 'kz.yera.bank', 'Name': 'Bank', 'TeamIdentifier': '0000000000'}}, 'WFTriggerIdentifier': 'WFAppInFocusTrigger', 'WFTriggerUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF2'}
+  --
+    Z_PK = 3
+    Z_ENT = 21
+    Z_OPT = 1
+    ZNOTIFICATIONLEVEL = 0
+    ZPENDINGINITIALSYNC = 1
+    ZSHORTCUT = 3
+    Z_FOK_SHORTCUT = 3072
+    ZUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF2
+    ZDATA = {'WFTriggerIdentifier': 'WFAppInFocusTrigger', 'WFTriggerUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF2', 'WFTriggerSerializedParameters': {'WFAppState': ['opened'], 'WFSelectedApps': [{'BundleIdentifier': 'kz.example.nobody', 'Name': 'Nobody', 'TeamIdentifier': 'ABCDE12345'}]}}
+  --
+    Z_PK = 4
+    Z_ENT = 21
+    Z_OPT = 1
+    ZNOTIFICATIONLEVEL = 0
+    ZPENDINGINITIALSYNC = 1
+    ZSHORTCUT = 3
+    Z_FOK_SHORTCUT = 2048
+    ZUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF1
+    ZDATA = {'WFTriggerIdentifier': 'WFNotificationTrigger', 'WFTriggerUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF1', 'WFTriggerSerializedParameters': {'SelectedApps': [{'BundleIdentifier': 'kz.example.nobody', 'Name': 'Nobody', 'TeamIdentifier': 'ABCDE12345'}, {'BundleIdentifier': 'com.apple.Passbook', 'Name': 'Wallet', 'TeamIdentifier': '0000000000'}]}}
+  --
+    Z_PK = 5
+    Z_ENT = 21
+    Z_OPT = 1
+    ZNOTIFICATIONLEVEL = 0
+    ZPENDINGINITIALSYNC = 1
+    ZSHORTCUT = 4
+    Z_FOK_SHORTCUT = 3072
+    ZUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF2
+    ZDATA = {'WFTriggerIdentifier': 'WFAppInFocusTrigger', 'WFTriggerUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF2', 'WFTriggerSerializedParameters': {'WFAppState': ['opened'], 'WFSelectedApps': [{'BundleIdentifier': 'kz.yera.bank', 'Name': 'Bank', 'TeamIdentifier': '0000000000'}]}}
+  --
+    Z_PK = 6
+    Z_ENT = 21
+    Z_OPT = 1
+    ZNOTIFICATIONLEVEL = 0
+    ZPENDINGINITIALSYNC = 1
+    ZSHORTCUT = 4
+    Z_FOK_SHORTCUT = 2048
+    ZUUID = B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF1
+    ZDATA = {'WFTriggerIdentifier': 'WFNotificationTrigger', 'WFTriggerUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AF1', 'WFTriggerSerializedParameters': {'SelectedApps': [{'BundleIdentifier': 'kz.yera.bank', 'Name': 'Bank', 'TeamIdentifier': '0000000000'}, {'BundleIdentifier': 'com.apple.Passbook', 'Name': 'Wallet', 'TeamIdentifier': '0000000000'}]}}
+== ZVCVOICESHORTCUTMANAGEDOBJECT 0
+== ZVCVOICESHORTCUTSUGGESTIONLISTMANAGEDOBJECT 0
+== ZVCVOICESHORTCUTSYNCSTATEMANAGEDOBJECT 0
+== Z_METADATA 1
+== Z_MODELCACHE 1
+== Z_PRIMARYKEY 24
