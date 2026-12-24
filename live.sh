@@ -529,4 +529,12 @@ end1() {   # does the watcher end when another app is opened, and on the home sc
     limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 3; go "shortcuts://run-shortcut?name=Eye&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 25
     if [ $i = com.apple.springboard ]; then home > /dev/null; else limit 20 xcrun simctl launch "$ID" $i > /dev/null; fi; echo "$(date +%T) now $i"; for _ in 1 2 3 4 5 6 7 8; do sleep 10; echo "$(date +%T) $(runs | head -1)"; runs | head -1 | grep -q "'ZOUTCOME': 0" || break; done; shot z-$i; done; }
 
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1
+kill7() {   # the start by Kaspi ends «Подключить» before it has answered: does the watcher answer for it, and are the payments after it not asked about?
+  local a i; swap2; bank open > /dev/null; sleep 4; a=$(lines); echo "$(date +%T) connect"; go "shortcuts://run-shortcut?name=Eye&input=text&text=$ADDR" 2
+  for i in $(seq 40); do kept | grep -q "Проба" && break; sleep 1; done; echo "$(date +%T) waiting for its start"; sleep 3; go "shortcuts://run-shortcut?name=Eye&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null
+  echo "$(date +%T) opened"; runs | head -3; await "$a" 420 k7; came "$a" | cut -c1-300; allowed k7; sleep 8; spend p 3; }
+
+last8() {   # the whole way with the signed file of the last edition: the import, «Подключить», the start by the bank, two payments
+  use > /dev/null; take eye Last l8; put l8; out l8-9; limit 20 xcrun simctl terminate "$ID" $BANK; greet Last l8; sleep 5; notice Last l8n; sleep 8; spend l8p 2; runs | head -3; }
+
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 kill7 last8

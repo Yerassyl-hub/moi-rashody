@@ -3,7 +3,7 @@
 swap.py <Shortcuts.sqlite> <name of the command> <file.plist>: its permissions and stored values are forgotten, as after a fresh import."""
 import plistlib, sqlite3, sys
 db = sqlite3.connect(sys.argv[1], timeout=20); new = plistlib.load(open(sys.argv[3], 'rb'))['WFWorkflowActions']
-key, actions, own = db.execute('select Z_PK, ZACTIONS, ZWORKFLOWID from ZSHORTCUT where ZNAME = ?', [sys.argv[2]]).fetchone()
+key, actions, own = db.execute('select Z_PK, ZACTIONS, ZWORKFLOWID from ZSHORTCUT where ZNAME = ? order by Z_PK desc', [sys.argv[2]]).fetchone()
 old = db.execute('select ZDATA from ZSHORTCUTACTIONS where Z_PK = ?', [actions]).fetchone()[0]
 kind = plistlib.FMT_BINARY if old[:6] == b'bplist' else plistlib.FMT_XML
 print(sys.argv[2], key, old[:8], len(plistlib.loads(old)), 'actions ->', len(new))
