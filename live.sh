@@ -295,4 +295,28 @@ words1() { local r; r=$(xcrun simctl list runtimes -j | python3 -c 'import json,
 texts1() { grep '"/raw' $P/requests.txt | python3 -c 'import json,sys
 for l in sys.stdin:
     d=json.loads(l); b=json.loads(d["b"]); print(d["t"], b.get("n"), repr(b.get("text","")))' | tail -n 12; }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1
+build1() {   # the stand-in with many labels
+  xcodebuild build -quiet -project Probe.xcodeproj -target Bank -configuration Debug -sdk iphonesimulator CODE_SIGNING_ALLOWED=YES SYMROOT=/tmp/dd2 2>&1 | tail -15
+  limit 120 xcrun simctl install "$ID" /tmp/dd2/Debug-iphonesimulator/Bank.app; echo "install $?"; bank rows80; sleep 4; shot i-0
+}
+sums() { python3 - "$1" $P/requests.txt <<'Q'
+import json, sys
+for l in open(sys.argv[2], encoding='utf8').read().split('\n')[int(sys.argv[1]):]:
+    if not l: continue
+    d = json.loads(l); b = json.loads(d['b']) if d['b'].startswith('{') else {}; t = b.get('text', '')
+    print(d['t'], d['p'][:12], b.get('n', ''), len(t.split('\n')), 'lines', repr(t[:50]), '…', repr(t[-30:]))
+Q
+}
+ask() {   # ask <pictures> <n>: a picture, and yes to Apple's question if there is one
+  local i; for i in $(seq $2); do T=60 steps <<S
+app com.apple.springboard
+snap $1-$i
+try $YES
+wait 1
+S
+  done
+}
+many1() {   # many items on one screen: a limit, a second question?
+  local a; a=$(lines); go "shortcuts://run-shortcut?name=Raw" 2; limit 20 xcrun simctl launch "$ID" $BANK; date +%T; ask i 9; date +%T; sums "$a"; base many; }
+
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1

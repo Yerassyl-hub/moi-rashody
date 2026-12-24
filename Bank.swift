@@ -7,6 +7,7 @@ import UserNotifications
 ///       inside   the words stand inside the view that iOS leaves out of pictures
 ///       window   the whole window does
 ///       drawn    the words are only a drawing, open to everybody
+///       rows80   so many small labels besides, all in sight: how much may a command send, and when does Apple ask again?
 @main struct BankApp: App {
     var body: some Scene { WindowGroup { Shown().ignoresSafeArea() } }
 }
@@ -30,6 +31,9 @@ final class Screen: UIViewController {
         let state = UILabel(); state.text = "режим \(mode)"; state.font = .systemFont(ofSize: 13); state.textColor = .secondaryLabel
         let rows = UIStackView(arrangedSubviews: [words, button("Оплатить") { [weak self] in self?.pay() }, button("Назад") { [weak self] in self?.ask() },
                                                   button("Чек файлом") { [weak self] in self?.share("pdf") }, button("Чек картинкой") { [weak self] in self?.share("png") }, button("Чек текстом") { [weak self] in self?.share("txt") }, state])
+        if mode.hasPrefix("rows"), let n = Int(mode.dropFirst(4)) {
+            for i in 0..<n { let l = UILabel(), y = i / 4; l.text = "Строка \(i + 1)"; l.font = .systemFont(ofSize: 7); l.frame = CGRect(x: 10 + CGFloat(i % 4) * 96, y: CGFloat(y < 20 ? 64 + y * 9 : 470 + y * 9), width: 94, height: 9); box.addSubview(l) }
+        }
         rows.axis = .vertical; rows.spacing = 14; rows.translatesAutoresizingMaskIntoConstraints = false; box.addSubview(rows)
         NSLayoutConstraint.activate([rows.centerYAnchor.constraint(equalTo: box.centerYAnchor), rows.leadingAnchor.constraint(equalTo: box.leadingAnchor, constant: 24), rows.trailingAnchor.constraint(equalTo: box.trailingAnchor, constant: -24)])
         ask()
