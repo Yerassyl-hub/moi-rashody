@@ -1,0 +1,19 @@
+curl: (28) Operation timed out after 60151 milliseconds with 0 bytes received
+signed hand 000 0
+Traceback (most recent call last):
+  File "/Users/runner/work/moi-rashody/moi-rashody/unpack.py", line 4, in <module>
+    d = open(sys.argv[1], 'rb').read(); assert d[:4] == b'AEA1', d[:60]
+                                               ^^^^^^^^^^^^^^^^
+AssertionError: b'<!DOCTYPE html><html lang="en-US"><head><title>Just a moment'
+signed store 200 23381
+Traceback (most recent call last):
+  File "/Users/runner/work/moi-rashody/moi-rashody/unpack.py", line 18, in <module>
+    print({k: v for k, v in w.items() if k not in ('WFWorkflowActions', 'WFWorkflowInputContentItemClasses')}); print(len(w['WFWorkflowActions']), 'actions')
+                            ^
+NameError: name 'w' is not defined
+signed whole 200 33507
+Traceback (most recent call last):
+  File "/Users/runner/work/moi-rashody/moi-rashody/unpack.py", line 18, in <module>
+    print({k: v for k, v in w.items() if k not in ('WFWorkflowActions', 'WFWorkflowInputContentItemClasses')}); print(len(w['WFWorkflowActions']), 'actions')
+                            ^
+NameError: name 'w' is not defined
