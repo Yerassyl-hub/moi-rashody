@@ -1461,7 +1461,7 @@
 						<key>attachmentsByRange</key>
 						<dict/>
 						<key>string</key>
-						<string>ждёт</string>
+						<string>мимо</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
@@ -1488,50 +1488,6 @@
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>WFVariableName</key>
-				<string>Проба</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.gettext</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A23</string>
-				<key>WFTextActionText</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>attachmentsByRange</key>
-						<dict/>
-						<key>string</key>
-						<string>мимо</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenString</string>
-				</dict>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>Text</string>
-						<key>OutputUUID</key>
-						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A23</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
 				<string>Показано</string>
 			</dict>
 		</dict>
@@ -1541,7 +1497,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A24</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A23</string>
 				<key>WFTextActionText</key>
 				<dict>
 					<key>Value</key>
@@ -1568,7 +1524,7 @@
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A24</string>
+						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A23</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -1585,7 +1541,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A25</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A24</string>
 				<key>WFTextActionText</key>
 				<dict>
 					<key>Value</key>
@@ -1612,7 +1568,7 @@
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A25</string>
+						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A24</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -1660,11 +1616,11 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A26</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A25</string>
 				<key>WFMatchTextCaseSensitive</key>
 				<true/>
 				<key>WFMatchTextPattern</key>
-				<string>\A(?:сам(?:.* \d{2,4}){2}|ждёт(?:.* \d{2,4}){5})(?!\d)</string>
+				<string>(?:.* \d{2,4}){5}(?!\d)</string>
 				<key>text</key>
 				<dict>
 					<key>Value</key>
@@ -1676,18 +1632,11 @@
 								<key>Type</key>
 								<string>Variable</string>
 								<key>VariableName</key>
-								<string>Проба</string>
-							</dict>
-							<key>{2, 1}</key>
-							<dict>
-								<key>Type</key>
-								<string>Variable</string>
-								<key>VariableName</key>
 								<string>Строк</string>
 							</dict>
 						</dict>
 						<key>string</key>
-						<string>￼ ￼</string>
+						<string>￼</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
@@ -1700,7 +1649,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A26</string>
 				<key>WFCondition</key>
 				<integer>100</integer>
 				<key>WFControlFlowMode</key>
@@ -1716,7 +1665,7 @@
 							<key>OutputName</key>
 							<string>Matches</string>
 							<key>OutputUUID</key>
-							<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A26</string>
+							<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A25</string>
 							<key>Type</key>
 							<string>ActionOutput</string>
 						</dict>
@@ -1732,7 +1681,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A26</string>
 				<key>WFControlFlowMode</key>
 				<integer>1</integer>
 			</dict>
@@ -1752,7 +1701,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A28</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
 				<key>WFOnScreenContextResultType</key>
 				<string>Text</string>
 				<key>WFOnScreenContextScope</key>
@@ -1765,7 +1714,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A29</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A28</string>
 				<key>WFMatchTextCaseSensitive</key>
 				<true/>
 				<key>WFMatchTextPattern</key>
@@ -1781,7 +1730,7 @@
 								<key>OutputName</key>
 								<string>On-Screen Content</string>
 								<key>OutputUUID</key>
-								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A28</string>
+								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 							</dict>
@@ -1806,7 +1755,7 @@
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A29</string>
+						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A28</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -1823,7 +1772,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2A</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A29</string>
 				<key>WFMatchTextCaseSensitive</key>
 				<true/>
 				<key>WFMatchTextPattern</key>
@@ -1839,7 +1788,7 @@
 								<key>OutputName</key>
 								<string>On-Screen Content</string>
 								<key>OutputUUID</key>
-								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A28</string>
+								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 							</dict>
@@ -1864,7 +1813,7 @@
 						<key>OutputName</key>
 						<string>Matches</string>
 						<key>OutputUUID</key>
-						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2A</string>
+						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A29</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -1872,7 +1821,7 @@
 					<string>WFTextTokenAttachment</string>
 				</dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2B</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2A</string>
 				<key>WFCountType</key>
 				<string>Items</string>
 			</dict>
@@ -1883,7 +1832,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2C</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2B</string>
 				<key>WFTextActionText</key>
 				<dict>
 					<key>Value</key>
@@ -1902,7 +1851,7 @@
 								<key>OutputName</key>
 								<string>Count</string>
 								<key>OutputUUID</key>
-								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2B</string>
+								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2A</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 							</dict>
@@ -1927,7 +1876,7 @@
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2C</string>
+						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2B</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
 					</dict>
@@ -1944,7 +1893,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2D</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2C</string>
 				<key>WFMatchTextCaseSensitive</key>
 				<true/>
 				<key>WFMatchTextPattern</key>
@@ -1960,7 +1909,7 @@
 								<key>OutputName</key>
 								<string>On-Screen Content</string>
 								<key>OutputUUID</key>
-								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A28</string>
+								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 							</dict>
@@ -1979,7 +1928,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2E</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2D</string>
 				<key>WFCondition</key>
 				<integer>100</integer>
 				<key>WFControlFlowMode</key>
@@ -1995,7 +1944,7 @@
 							<key>OutputName</key>
 							<string>Matches</string>
 							<key>OutputUUID</key>
-							<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2D</string>
+							<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2C</string>
 							<key>Type</key>
 							<string>ActionOutput</string>
 						</dict>
@@ -2011,7 +1960,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2F</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2E</string>
 				<key>WFMatchTextCaseSensitive</key>
 				<true/>
 				<key>WFMatchTextPattern</key>
@@ -2027,7 +1976,7 @@
 								<key>OutputName</key>
 								<string>On-Screen Content</string>
 								<key>OutputUUID</key>
-								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A28</string>
+								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
 								<key>Type</key>
 								<string>ActionOutput</string>
 							</dict>
@@ -2046,7 +1995,7 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A30</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2F</string>
 				<key>WFCondition</key>
 				<integer>100</integer>
 				<key>WFControlFlowMode</key>
@@ -2062,7 +2011,7 @@
 							<key>OutputName</key>
 							<string>Matches</string>
 							<key>OutputUUID</key>
-							<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2F</string>
+							<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2E</string>
 							<key>Type</key>
 							<string>ActionOutput</string>
 						</dict>
@@ -2070,6 +2019,61 @@
 						<string>WFTextTokenAttachment</string>
 					</dict>
 				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.gettext</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A30</string>
+				<key>WFTextActionText</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>attachmentsByRange</key>
+						<dict/>
+						<key>string</key>
+						<string>да</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenString</string>
+				</dict>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.setvariable</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>WFInput</key>
+				<dict>
+					<key>Value</key>
+					<dict>
+						<key>OutputName</key>
+						<string>Text</string>
+						<key>OutputUUID</key>
+						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A30</string>
+						<key>Type</key>
+						<string>ActionOutput</string>
+					</dict>
+					<key>WFSerializationType</key>
+					<string>WFTextTokenAttachment</string>
+				</dict>
+				<key>WFVariableName</key>
+				<string>Показано</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2F</string>
+				<key>WFControlFlowMode</key>
+				<integer>1</integer>
 			</dict>
 		</dict>
 		<dict>
@@ -2086,7 +2090,7 @@
 						<key>attachmentsByRange</key>
 						<dict/>
 						<key>string</key>
-						<string>да</string>
+						<string>нет</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
@@ -2122,9 +2126,53 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A30</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2F</string>
 				<key>WFControlFlowMode</key>
-				<integer>1</integer>
+				<integer>2</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2D</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.conditional</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A26</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.repeat.count</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>GroupingIdentifier</key>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A1B</string>
+				<key>WFControlFlowMode</key>
+				<integer>2</integer>
+			</dict>
+		</dict>
+		<dict>
+			<key>WFWorkflowActionIdentifier</key>
+			<string>is.workflow.actions.getstoredcontent</string>
+			<key>WFWorkflowActionParameters</key>
+			<dict>
+				<key>UUID</key>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A32</string>
+				<key>WFStoredContentKey</key>
+				<string>Проба</string>
 			</dict>
 		</dict>
 		<dict>
@@ -2133,15 +2181,25 @@
 			<key>WFWorkflowActionParameters</key>
 			<dict>
 				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A32</string>
+				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A33</string>
 				<key>WFTextActionText</key>
 				<dict>
 					<key>Value</key>
 					<dict>
 						<key>attachmentsByRange</key>
-						<dict/>
+						<dict>
+							<key>{0, 1}</key>
+							<dict>
+								<key>OutputName</key>
+								<string>Stored Content</string>
+								<key>OutputUUID</key>
+								<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A32</string>
+								<key>Type</key>
+								<string>ActionOutput</string>
+							</dict>
+						</dict>
 						<key>string</key>
-						<string>нет</string>
+						<string>￼</string>
 					</dict>
 					<key>WFSerializationType</key>
 					<string>WFTextTokenString</string>
@@ -2160,62 +2218,6 @@
 						<key>OutputName</key>
 						<string>Text</string>
 						<key>OutputUUID</key>
-						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A32</string>
-						<key>Type</key>
-						<string>ActionOutput</string>
-					</dict>
-					<key>WFSerializationType</key>
-					<string>WFTextTokenAttachment</string>
-				</dict>
-				<key>WFVariableName</key>
-				<string>Показано</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A30</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A2E</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.getstoredcontent</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>UUID</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A33</string>
-				<key>WFStoredContentKey</key>
-				<string>Проба</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.setvariable</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>WFInput</key>
-				<dict>
-					<key>Value</key>
-					<dict>
-						<key>OutputName</key>
-						<string>Stored Content</string>
-						<key>OutputUUID</key>
 						<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A33</string>
 						<key>Type</key>
 						<string>ActionOutput</string>
@@ -2225,28 +2227,6 @@
 				</dict>
 				<key>WFVariableName</key>
 				<string>Проба</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.conditional</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A27</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
-			</dict>
-		</dict>
-		<dict>
-			<key>WFWorkflowActionIdentifier</key>
-			<string>is.workflow.actions.repeat.count</string>
-			<key>WFWorkflowActionParameters</key>
-			<dict>
-				<key>GroupingIdentifier</key>
-				<string>B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A1B</string>
-				<key>WFControlFlowMode</key>
-				<integer>2</integer>
 			</dict>
 		</dict>
 		<dict>
