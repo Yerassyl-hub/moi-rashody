@@ -281,4 +281,15 @@ S
 }
 raw3() {   # the command itself opens the bank: does it go on, and does it run twice at once? The second start comes while the first is still busy
   local a; a=$(lines); go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 3; rounds x 3; go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 2; rounds y 4; came "$a" | sed 's/BackgroundShortcutRunner[^"]*/B/' | cut -c1-420; base raw; }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3
+times() { grep '"/raw' $P/requests.txt | python3 -c 'import json,sys
+for l in sys.stdin:
+    d=json.loads(l); b=json.loads(d["b"]); print(d["t"], b.get("n"), repr(b.get("text",""))[:60])' | tail -n ${1:-60}; }
+raw4() {   # the same without a walker in the way: one start, 25 s, then a second start while the first is still looking, 25 s
+  date +%T; times 40; echo; limit 20 xcrun simctl terminate "$ID" $BANK; sleep 20; date +%T
+  go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 25; shot z-1; date +%T; go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 25; shot z-2; date +%T; times 60; }
+new1() { hub two Two; out n-8; take two Two n; put n; }      # the command that sends from one single place
+new2() {   # «Подключить», as a person does it: the only question should come over the bank
+  local a; a=$(lines); limit 20 xcrun simctl terminate "$ID" $BANK; date +%T; go "shortcuts://run-shortcut?name=Two&input=text&text=$ADDR" 12; shot m-0; date +%T; rounds m 4; date +%T; came "$a"; base two; }
+words1() { local r; r=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print([x["bundlePath"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and "iOS-27" in x["identifier"]][-1])')/Contents/Resources/RuntimeRoot
+  python3 ru.py "$r" "always allow" "allow once" "to send" "to connect" "potentially other" "previously this" "automation is off" "turn on" "confirm before" "run immediately" "add shortcut" "already" "replace" "want to open" "running your automation" "automation toggle" "when locked" "could not be opened" "couldn’t find shortcut" "enable" ; }
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 new1 new2 words1
