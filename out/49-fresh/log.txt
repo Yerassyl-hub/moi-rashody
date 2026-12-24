@@ -1,0 +1,9 @@
+kz.yera.bank: 5247
+./run.sh: line 24:  5207 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+sees «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+com.apple.DocumentsApp: 6931
+./live.sh: line 12:  6725 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+com.apple.shortcuts: 7742
+./run.sh: line 24:  7323 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Продолжить | Continue  ->  9 «Продолжить» (38.0, 784.0, 326.0, 52.0)
+snap f1
