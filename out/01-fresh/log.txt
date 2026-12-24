@@ -1,0 +1,15 @@
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch kz.yera.bank.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "kz.yera.bank" failed.
+./run.sh: line 24:  5549 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+STEPS DID NOT END
+2026-12-24 14:26:43.294 xcodebuild[5162:23016] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 14:27:41.937 xcodebuild[9308:33734] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[9584]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107268310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10729c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+com.apple.DocumentsApp: 19669
+./live.sh: line 12: 19551 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+com.apple.shortcuts: 20393
+./run.sh: line 24: 20308 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+tap Продолжить | Continue  ->  9 «Продолжить» (38.0, 784.0, 326.0, 52.0)
+snap f1
