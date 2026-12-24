@@ -594,4 +594,21 @@ wait 4
 snap y-3
 S
   runs | head -2; kept | grep -A9 SMARTPROMPT | cut -c1-300; limit 20 xcrun simctl terminate "$ID" $BANK; sleep 2; go "shortcuts://run-shortcut?name=Deny&input=text&text=$ADDR" 5; await "$(lines)" 240 y-4; runs | head -2; }
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 twice4 deny1
+wipe() {   # wipe <command> <pictures>: deletes a command by hand, as a person does it
+  T=900 steps <<S
+app com.apple.shortcuts
+patience 12
+long $1
+wait 1
+tap Удалить
+wait 3
+snap $2-1
+try Удалить быструю команду | Удалить
+wait 4
+snap $2-2
+S
+}
+library() { limit 20 xcrun simctl terminate "$ID" $BANK; clean $1; limit 20 xcrun simctl terminate "$ID" com.apple.shortcuts; sleep 3; limit 20 xcrun simctl launch "$ID" com.apple.shortcuts > /dev/null; sleep 8; }
+del2() {   # two of one name: one is deleted by hand, does the link find the other? Then that one too, and the file is added once more
+  library x-0; wipe Last x1; names; found Last x-3; library x-4; wipe Last x5; names; take eye Last x6; put x6; sleep 5; shot x-7; names; found Last x-8; }
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 del2 twice4 deny1
