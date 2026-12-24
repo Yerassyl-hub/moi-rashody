@@ -423,4 +423,10 @@ own1() {   # does Apple's own tool sign here, without anybody's account?
 
 eyes1() { use > /dev/null; take eye Eye e; put e; out e-9; }
 # The first session (24 Dec, 14:17 to 15:30) did: one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7 swap1 one4 watch4
-todo own1 fresh eyes1 swap2 one5 watch5 pay5 more5 big1 big2
+own2() {   # the same with a file as Shortcuts itself writes it: binary, .shortcut
+  local m f=$P/own; mkdir -p $f; plutil -convert binary1 -o $f/eye.shortcut commands/eye.plist; ls -la $f; head -c 8 $f/eye.shortcut; echo
+  for m in anyone people-who-know-me; do echo "-- $m"; limit 80 shortcuts sign --mode $m --input $f/eye.shortcut --output $f/$m.shortcut 2>&1 | grep -v "^$" | head -8; ls -la $f/$m.shortcut; done
+  for m in anyone people-who-know-me; do [ -s $f/$m.shortcut ] && { head -c 4 $f/$m.shortcut; echo; python3 unpack.py $f/$m.shortcut $f/$m.plist | cut -c1-300; grep -c WFWorkflowTriggers $f/$m.plist; }; done
+  log show --last 3m --predicate 'process == "shortcuts" OR process CONTAINS "siriactionsd"' --style compact 2>/dev/null | grep -i "sign\|account\|icloud\|error" | cut -c1-260 | tail -25; }
+
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 big1 big2
