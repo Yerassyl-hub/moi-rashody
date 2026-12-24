@@ -1,0 +1,22 @@
+snap x-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+snap x-2
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+snap x-3
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "kz.yera.bank"]
+snap y-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+snap y-2
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "com.apple.shortcuts"]
+snap y-3
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "kz.yera.bank"]
+snap y-4
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+front ["com.apple.springboard", "kz.yera.bank"]
+{"t": "14:59:49", "m": "POST", "p": "/raw", "type": "application/json", "ua": "B", "b": "{\"n\":\"1\",\"text\":\"Bank\\nОплата по QR\\n1 250 ₸\\nMagnum\\nОплатить\\nОплатить\\nНазад\\nНазад\\nЧек файлом\\nЧек файлом\\nЧек картинкой\\nЧек картинкой\\nЧек текстом\\nЧек текстом\\nрежим open\"}"}
