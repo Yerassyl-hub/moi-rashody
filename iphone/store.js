@@ -91,7 +91,8 @@ self.Store = (() => {
    * what: new — записана; same — та же оплата уже пришла другой дорогой; more — похоже на прежнюю, но если это ещё одна, её запишет нажатие;
    * sum — нужна сумма; again — это сообщение уже было;
    * test — команду запустили руками; probe — проверка из приложения; skip — не трата, а если это пришли деньги, то got — сколько и от кого,
-   * и если слов об этом не было, more — трата, которую запишет нажатие.
+   * и если слов об этом не было, more — трата, которую запишет нажатие; sight — автоматизация запустилась в первый раз, и видно, читается ли экран Kaspi;
+   * old — уведомление от прежней команды «Мои расходы», когда новая уже запускается сама: она пришлёт его тоже.
    */
   const receive = msg => work('readwrite', async s => {
     const at = msg.time ? msg.time * 1000 : Date.now(), seen = await kv(s, 'seen', []), was = seen.find(x => x[0] === msg.id);
@@ -102,8 +103,23 @@ self.Store = (() => {
     const raw = Catch.unpack(msg), text = [raw.app && `[${raw.app}]`, raw.title, raw.sub, raw.body, raw.before && 'до: ' + raw.before].filter(Boolean).join(' | '), said = Catch.clean(raw.title + raw.sub + raw.body);
     if (msg.probe) { await remember(''); await s.put('kv', { k: 'pushed', v: at }); return { what: 'probe' }; }
     await s.put('kv', { k: 'linked', v: at }); await s.del('kv', 'moved');
+    const had = await kv(s, 'cmd', 0), cmd = raw.hello || had || +!!raw.ours, note = async why => { await remember(''); await log(s, at, why, text); }, rows = raw.rows ? `, строк со словами: ${raw.rows}` : '';
+    if (cmd !== had) await s.put('kv', { k: 'cmd', v: cmd });
+    if (raw.hello) {
+      if (!had) for (const k of ['armed', 'real', 'sight']) await s.del('kv', k);       // отметки остались от прежней команды, включена ли автоматизация новой, покажет Kaspi
+      if (raw.sight) await s.put('kv', { k: 'sight', v: raw.sight });
+      if (raw.auto) await s.put('kv', { k: 'armed', v: at });
+      const armed = await kv(s, 'armed') || await kv(s, 'real');
+      await note(`команда подключена, автоматизация ${raw.auto ? 'включена' : armed ? 'уже запускалась' : 'пока не запускалась'}, экран Kaspi ${{ yes: 'читается', no: 'закрыт от чтения' }[raw.sight] || 'не видела'}${rows}`);
+      return { what: 'test', hello: true, sight: raw.sight, armed };
+    }
+    if (raw.sight) { for (const [k, v] of [['sight', raw.sight], ['armed', at]]) await s.put('kv', { k, v }); await note((raw.sight === 'yes' ? 'экран Kaspi читается' : 'экран Kaspi закрыт от чтения') + rows); return { what: 'sight', sight: raw.sight }; }
     if (!said || /^проверка$/i.test(said)) { await remember(''); await log(s, at, 'команду запустили вручную', text); return { what: 'test', armed: await kv(s, 'armed') || await kv(s, 'real') }; }
-    if (!raw.paper) await s.put('kv', { k: 'real', v: at });                  // чек приходит из «Поделиться» и об автоматизации ничего не говорит
+    // Прежняя команда записывает траты, пока новая не запустилась сама. В первый раз об одной оплате могут сказать обе.
+    const old = cmd && raw.app === '' && !raw.ours, works = await kv(s, 'armed') || await kv(s, 'real'), late = await kv(s, 'late', {}), both = raw.ours && !works && late.s === said && at - late.at < CLOSE;
+    if (old && works || both) { if (both) await s.put('kv', { k: 'real', v: at }); await note('прислала прежняя команда'); return { what: 'old' }; }
+    if (old) await s.put('kv', { k: 'late', v: { s: said, at } });
+    else if (!raw.paper) await s.put('kv', { k: 'real', v: at });             // чек приходит из «Поделиться» и об автоматизации ничего не говорит
 
     const p = raw.screen ? Catch.screen(raw.body, raw.before, at) : raw.paper ? Catch.receipt(raw.body, at) : Catch.parse(raw), t = p.t || at;
     if (p.no) {

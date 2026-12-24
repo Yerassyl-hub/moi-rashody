@@ -244,11 +244,12 @@ self.Catch = (() => {
   const SURE = [['transfer', 'ваш\\S* перевод|аударымыңыз'], ['payment', 'ваш\\S* плат[её]ж|төлеміңіз'], ['qr', 'спасибо за (?:покупку|оплату)|сч[её]т оплачен|сатып алғаныңызға рахмет']].map(([k, v]) => [k, re(v)]);
   const PERSON = /^\p{Lu}[\p{L}'’-]+(?: \p{Lu}[\p{L}'’-]+){0,2} \p{Lu}\.$/u, SIGN = re('^(?:₸|〒|тг\\.?|т|t)$');
   const low = s => s.toLowerCase().replace(/ё/g, 'е'), sumOf = s => (amount(s) || { a: 0 }).a;
-  /** Строки экрана без названия приложения. Знак тенге, стоящий отдельно, возвращается к своему числу. */
+  /** Строки экрана без названия приложения: оно стоит первым, а если Kaspi уже был открыт раньше, то последним. Знак тенге, стоящий отдельно, возвращается к своему числу. */
   function rows(text) {
     const out = [];
     for (const l of String(text ?? '').split(/[\r\n]+/).map(clean).filter(Boolean)) if (SIGN.test(l) && out.length && BARE.test(out[out.length - 1])) out[out.length - 1] += ' ₸'; else out.push(l);
-    return /^(?:kaspi|каспи)/i.test(out[0] || '') ? out.slice(1) : out;
+    if (/^(?:kaspi|каспи)/i.test(out[0] || '')) out.shift(); else if (/^(?:kaspi|каспи)\S{0,12}$/i.test(out[out.length - 1] || '')) out.pop();
+    return out;
   }
   const label = s => s.length < 40 && [R.total, R.pay, R.sum, R.fee].some(r => r.test(low(s)));
   const named = s => s.length > 2 && !sumOf(s) && !/^\d{1,2}:\d{2}$/.test(s) && !R.generic.test(low(s)) && !R.noise.test(low(s)) && !OURS.test(low(s)) && !R.button.test(low(s)) && !PAID.test(s) && !generic(s);
@@ -308,11 +309,19 @@ self.Catch = (() => {
   /**
    * Что прислала команда: текст уведомления, а с Apple Pay до iOS 27 — ещё место и сумма. Чек из «Поделиться» начинается со слова «#чек»,
    * экран Kaspi после оплаты — со слова «#экран», номера, под которым за Kaspi следила эта команда, и счёта её взглядов; ниже «#до» — экран с кнопкой.
+   * ours — пишет команда «Записать трату» (iOS 27). Её узнают по меткам, у прежней «Мои расходы» их нет: «#увед» — уведомление, «#экран» с третьим числом, её версией,
+   * «#привет N да сам 0 1 3 24» — её подключили, и она уже открыла Kaspi: читается ли его экран (да, нет, мимо — Kaspi не увидела), запустило ли это её саму (сам, ждёт)
+   * и сколько строк со словами было при каждом взгляде: у экрана с кодом их мало,
+   * «#каспи да 0» или «#каспи нет 0» — то же самое, когда команду впервые запустило само открытие Kaspi, а ответить при подключении она не успела.
    */
   function unpack(m) {
-    const s = x => String(x ?? ''), text = s(m.text), pay = s(m.merchant) || s(m.amount), paper = text.match(/^#чек\s*/), seen = text.match(/^#экран ?(\d*) ?(\d*)\s*/);
+    const s = x => String(x ?? ''), text = s(m.text), pay = s(m.merchant) || s(m.amount), paper = text.match(/^#чек\s*/), seen = text.match(/^#экран ?(\d*) ?(\d*) ?(\d*)\s*/);
+    const [, word, more, eye, auto, rows] = text.match(/^#(привет|каспи|увед) ?(\S*)(?: (да|нет|мимо) (сам|ждёт))?([ \d]*)\n?/) || [], looks = (rows || '').trim().replace(/^0( |$)/, ''), own = { app: 'команда', title: '', sub: '', body: '', ours: true };
+    if (word === 'привет') return { ...own, hello: +more || 1, sight: { да: 'yes', нет: 'no' }[eye] || '', auto: auto === 'сам', rows: looks };
+    if (word === 'каспи') return { ...own, sight: more === 'да' ? 'yes' : 'no', rows: looks };
+    if (word === 'увед') return { ...own, app: '', body: text.slice(text.indexOf('\n') + 1) };
     if (paper) return { app: 'чек', title: '', sub: '', body: text.slice(paper[0].length), paper: true };
-    if (seen) { const [body, before = ''] = text.slice(seen[0].length).split(/\n#до(?:\n|$)/); return { app: 'экран', title: '', sub: '', body: body.trim(), before: before.trim() === '-' ? '' : before.trim(), run: seen[1], looks: +seen[2], screen: true }; }
+    if (seen) { const [body, before = ''] = text.slice(seen[0].length).split(/\n#до(?:\n|$)/); return { app: 'экран', title: '', sub: '', body: body.trim(), before: before.trim() === '-' ? '' : before.trim(), run: seen[1], looks: +seen[2], screen: true, ours: !!seen[3] }; }
     return { app: pay ? 'Wallet' : '', title: s(m.merchant), sub: '', body: [text, s(m.amount)].filter(Boolean).join('\n') };
   }
 

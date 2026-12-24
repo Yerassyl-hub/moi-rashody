@@ -67,8 +67,11 @@
   }
 
   /* ---------- уведомления ---------- */
-  /** Где остановилось включение автоучёта: 0 — уведомления, 1 — команда, 2 — автоматизация, 3 — работает. */
-  const stage = () => may() !== 'granted' || !M.kv.subbed ? 0 : !M.kv.linked ? 1 : M.kv.real || M.kv.armed ? 3 : 2;
+  /**
+   * Где остановилось включение автоучёта: 0 — уведомления, 1 — команда, 2 — автоматизация, 3 — работает.
+   * На iOS 27 засчитывается только команда «Записать трату» (kv.cmd): в прежней, «Мои расходы», всё выбирали руками.
+   */
+  const stage = () => may() !== 'granted' || !M.kv.subbed ? 0 : !M.kv.linked || IPHONE.is27() && !M.kv.cmd ? 1 : M.kv.real || M.kv.armed ? 3 : 2;
   const may = () => 'Notification' in window && 'PushManager' in window ? Notification.permission : 'none';
   const hide = async tag => { try { for (const n of await reg.getNotifications(tag ? { tag } : {})) n.close(); } catch (e) { /* нечего закрывать */ } };
   async function badge() { try { const n = [...M.tx.values()].filter(t => t.s < 0 && !t.c && !t.x).length + (M.kv.need || []).length; await (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()); } catch (e) { /* числа на значке нет */ } }

@@ -4,13 +4,14 @@
  * Строки между метками подставляет tools/pack-iphone.mjs: номер версии, что нового и отпечатки всех файлов.
  */
 const V = {
- "code": 6,
- "name": "1.3",
+ "code": 7,
+ "name": "1.4",
  "what": [
-  "Пополнения и переводы вам больше не считаются тратами",
-  "Прежние такие записи сам пометил «Не трата», из подсчёта они ушли"
+  "Автоучёт на iOS 27 теперь включается за минуту: добавить команду, включить в ней два переключателя и нажать «Подключить». Выбирать приложения и вставлять адрес больше не нужно",
+  "Команда сразу проверяет, видит ли она Kaspi, платить для этого не надо",
+  "Оплата не теряется, если Kaspi уже был открыт"
  ],
- "mark": "b703911f",
+ "mark": "07778031",
  "files": {
   "index.html": "d3daa6da926fe2b2504059f22131e3c2ba6aeab5349c3089d9964050e3a991c4",
   "app.html": "81cd5c6354c73ead707a9d2916bad48a9311b989a1b856b75daf84d1bce2363c",
@@ -21,19 +22,19 @@ const V = {
   "iphone/icons.js": "022d39125756f353ae15a6b161d404cb5fb428215307738c1413acbc7a9a1ffe",
   "iphone/import.js": "7d8e7298d2116f25f738f4f45c7c478e8e704793e29093c07903328cca86362c",
   "iphone/boot.js": "6198230150a867eb30694f62b97bdb7509b548722981c743ba4d7f3b704607ce",
-  "iphone/catch.js": "a7369b9135700d5981aa96bf878b85ea50f3e9824a153f1256b12e6cf0195e84",
-  "iphone/store.js": "29e43887dea51c88413ec7e030357ce3be71e183b54c116aceded61e62b89dec",
+  "iphone/catch.js": "e69c69352ca8bf4409e9f349ff4b7240963557e94d19d40dae38f5022b38ea51",
+  "iphone/store.js": "534f5003b0dfb6fc562f27af2586f8d838927d132c2252b1206e79e74938876c",
   "iphone/relay.js": "b6753c796e2dd2fb2e7a7829bb0e71f73950ea55147be5b2aa924c7842b99e0c",
-  "iphone/phone.js": "69abe2bea71e1b180ce81ec74ddebac6e42a1a9a3d46cdee037bad98875c5a86",
-  "iphone/setup.js": "3a38e7f4a5d7bc9d1152ef60c2a0d4f0ed772033000d70b0e3698ee530bf35f7",
-  "iphone/iphone.css": "3621f331e28229954125c0c776c6da4fab7d5ae54394265e1ce817c355dccf87",
+  "iphone/phone.js": "bcf2f80355c1735ea4e24327d7819f3978d11dd5a08c614b1bd08842ac3c3a69",
+  "iphone/setup.js": "0a38844134f35e14541eb122f3a3c30c958b9092cb88102a53679ad1c4e3ffab",
+  "iphone/iphone.css": "83b7ef1654009bdfbe6a6cf7e45e42070f27c6a2b47ae3708daa273498dfa79c",
   "iphone/install.css": "ecf15088a22c63a5cf51c959cf3332c0f7a46b2b2b0382a784a6a0e2138d75d0",
   "iphone/icon-180.png": "71c73ebf8f15d7a5626c13eb30e0335f0b976fc4ce1af80b2d7d1ad82afe2351",
   "iphone/icon-192.png": "45be598d7ece258b2460d3dad5202dae561d1a51a035757aeb62b65962c8cb6f",
   "iphone/icon-512.png": "d305294e0e7af0a610d04487b108898ed09635f6a3f8f24e75f983f06b3bf2ab",
   "iphone/icon-mask.png": "da2698d034fa89650ce4cb12285e49a861be00184075b70ffe191657d24539ea",
-  "iphone/install.js": "ca157dc1343b55cb76c467501a80ea74d4f0e4fb363da13f2f4e67ef79fdb276",
-  "iphone/version.js": "526f2cd4bd9a5670433ce76d689c437c46f87daa12efaa076967e087abbfe095",
+  "iphone/install.js": "a6276622f7e2b999178543994d377985b43ffd83806687f18e6b343276340b28",
+  "iphone/version.js": "ea856877f224183b9deac967767df60dad5b35f570fa7b9f070802d4e932b470",
   "iphone/lib/pdf.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "iphone/lib/pdf.worker.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "iphone/fonts/latin.woff2": "b14f1edee95a57f8782d505232e54584c80c673acbd25a0e7c6366332977b47d",
@@ -42,7 +43,7 @@ const V = {
   "iphone/fonts/tenge.woff2": "399a761102e6de1f6f0a554fe2ff8e2d4eb6c33e47950331c00ffbad80f9f25a"
  }
 };
-importScripts('iphone/catch.js?a7369b913570', 'iphone/store.js?29e43887dea5');
+importScripts('iphone/catch.js?e69c69352ca8', 'iphone/store.js?534f5003b0df');
 const BASE = new URL('./', location.href).pathname, CACHE = `rashody-${V.code}-${V.mark || ''}`, NB = '\u00a0';
 
 /* ---------- страницы ---------- */
@@ -88,7 +89,10 @@ function words(r) {
   }
   if (r.need) return [`${r.need.w || 'Оплата'}${r.need.f ? ' · ' + r.need.f : ''}`, r.need.f ? 'Сколько это в тенге? Нажмите и запишите' : 'Сколько ушло? Нажмите и запишите', 'need'];
   if (r.what === 'probe') return ['Уведомления работают', 'Осталось добавить команду', 'setup'];
+  if (r.what === 'sight' || r.hello && r.armed) return r.sight === 'no' ? ['Kaspi закрыл свой экран от чтения', 'Нажмите, и расскажу, как записывать QR и переводы', 'setup'] : ['Автоучёт включён', `${r.sight ? 'Вижу Kaspi. ' : ''}Платите как обычно, а я спрошу, на что`, 'setup'];
+  if (r.hello) return ['Осталось включить автоматизацию', 'Команда подключена, но сама ещё не запускается. Нажмите, покажу, где', 'setup'];
   if (r.what === 'test') return ['Команда работает', r.armed ? 'Оплаты снова записываются сами' : 'Вернитесь в приложение, остался один шаг', 'setup'];
+  if (r.what === 'old') return ['Это прислала старая команда', 'Новая уже работает. Удалите «Мои расходы» в «Командах»', 'skip'];
   if (r.paper) return ['Чек не записал', r.no[0].toUpperCase() + r.no.slice(1), 'skip'];
   return ['Это не трата, ничего не записал', r.no ? r.no[0].toUpperCase() + r.no.slice(1) : 'Уже видел это уведомление', 'skip'];
 }
@@ -99,7 +103,7 @@ async function handle(e) {
     Store.apply([['log', { t: Date.now(), r: 'ошибка в приложении', s: String(x && x.stack || x) }]]).catch(() => {});
   }
   // Safari отбирает разрешение, если на push ничего не показать, поэтому уведомление есть всегда, но не о трате оно беззвучное.
-  const [title, body, tag] = words(r), quiet = ['skip', 'again', 'same', 'more'].includes(r.what);
+  const [title, body, tag] = words(r), quiet = ['skip', 'again', 'same', 'more', 'old'].includes(r.what);
   await self.registration.showNotification(title, { body, tag, silent: quiet, lang: 'ru', icon: BASE + 'iphone/icon-192.png', data: { id: r.tx ? r.tx.id : '', more: r.more } });
   for (const c of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) c.postMessage('new');
   await badge();

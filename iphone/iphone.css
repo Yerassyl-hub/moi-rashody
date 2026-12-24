@@ -36,8 +36,11 @@ a.btn{display:grid;place-items:center}
 a.lnk{display:grid;place-items:center}
 .waits::before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.6em;border-radius:50%;background:var(--mark);box-shadow:0 0 0 1px var(--ink);animation:blink 1.6s steps(1) infinite}
 .nb{white-space:nowrap}
-/* Начало команды, как его рисуют «Команды». */
-.trig{display:flex;gap:12px;margin:12px 0 4px;padding:14px 16px;border-radius:16px;background:var(--tile);line-height:1.6}
-.trig b{padding:3px 8px;border-radius:8px;background:var(--sheet);font-weight:420;white-space:nowrap}
-.trig+.note+.steps{margin-top:0}
+/* Блок «Когда» в открытой команде: жёлтым то, что нажать. */
+.when{display:block;max-width:19rem;margin:12px 0 4px;padding:4px 14px;border-radius:16px;background:var(--tile);color:var(--soft);font-size:.875rem;line-height:1.35}
+.when>*{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:3.25rem;font-style:normal}
+.when>*+*{border-top:1px solid var(--line)}
+.when b{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:99px;background:var(--mark);color:var(--on-mark)}
+.when .i{width:1.125rem;height:1.125rem}
+.when u{flex:none;width:3rem;height:1.75rem;border-radius:99px;background:radial-gradient(circle at calc(100% - .875rem),#fff .7rem,#0000 .73rem) var(--mark);box-shadow:inset 0 0 0 1px #0002}
 summary{padding:8px 0;color:var(--ink);cursor:pointer}
