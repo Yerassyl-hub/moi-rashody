@@ -325,4 +325,27 @@ eye1() { use; out e-8; take eye Eye e; put e; out e-9; }
 eye2() {   # «Подключить» with a cold bank: one question, over the bank
   local a; a=$(lines); limit 20 xcrun simctl terminate "$ID" $BANK; date +%T; go "shortcuts://run-shortcut?name=Eye&input=text&text=$ADDR" 6; shot d-0; sleep 8; shot d-1; date +%T; ask d2 3; date +%T; came "$a"; base eye; grep -A3 -B12 "'ActionUUID'" $P/new/eye.txt | grep -o "'Name': '[^']*'\|'count': [0-9]*\|ActionUUID.*" | tr '\n' ' '; }
 
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2
+allowed() { base $1; grep -A3 -B12 "'ActionUUID'" $P/new/$1.txt | grep -o "'Name': '[^']*'\|'count': [0-9]*\|ActionUUID.*" | tr '\n' ' '; echo; }
+eye3() { local a; a=0; sleep 14; shot x-0; ask x 3; date +%T; came "$a" | tail -3 | cut -c1-600; allowed eye; }
+eye4() {   # the bank is open already, and its opening starts the watcher: «#каспи да» without a question
+  local a; a=$(lines); go "shortcuts://run-shortcut?name=Eye&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK; date +%T; sleep 12; shot y-0; sleep 12; shot y-1; date +%T; came "$a" | cut -c1-600; }
+eye5() {   # a payment while it looks on
+  local a; a=$(lines); T=200 steps <<S
+app $BANK
+patience 5
+tap Оплатить
+S
+  date +%T; sleep 9; shot z-0; sleep 9; shot z-1; came "$a" | cut -c1-900; }
+eye6() {   # two more of them, one after another
+  local a i; a=$(lines); for i in 1 2; do T=200 steps <<S
+app $BANK
+patience 5
+tap Назад
+wait 14
+tap Оплатить
+wait 14
+S
+  shot w-$i; date +%T; done; came "$a" | cut -c1-900; allowed eye; }
+eye7() { home; sleep 30; shot h-0; allowed end; grep "ZOUTCOME\|ZDATE =" $P/new/end.txt | tail -4; }
+
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7
