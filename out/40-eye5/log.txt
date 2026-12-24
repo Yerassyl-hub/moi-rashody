@@ -1,4 +1,0 @@
-tap Оплатить  ->  9 «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
-15:18:53
-./live.sh: line 332: 16972 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 332: 17440 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1

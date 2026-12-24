@@ -1,9 +1,0 @@
-16:14:31 opened
-./live.sh: line 432: 53294 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 432: 53878 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 432: 54475 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 432: 54582 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 432: 54636 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-./live.sh: line 432: 55286 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-16:15:00 came after 25 s, no question
-{"t": "16:14:57", "m": "POST", "p": "/pay?to=Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#каспи да\\nBank\"}"}

@@ -1,6 +1,0 @@
-./live.sh: line 5: 25238 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
-ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'} 'Name': 'Shortcuts' 'count': 15 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'} 'Name': 'SpringBoard' 'count': 1 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'} ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} 'Name': 'Shortcuts' 'count': 11 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} 'Name': 'SpringBoard' 'count': 6 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} 'Name': 'Bank' 'count': 92 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A96'} 'Name': 'SpringBoard' 'count': 1 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A96'} 'Name': 'Bank' 'count': 36 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A96'} 
-    ZOUTCOME = 1
-    ZDATE = 819818201.36282
-    ZOUTCOME = 2
-    ZDATE = 819818309.32872
