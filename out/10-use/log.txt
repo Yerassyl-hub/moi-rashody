@@ -1,0 +1,8 @@
+
+er  wheel    224 Dec 24 14:35 .
+er  wheel    640 Dec 24 14:42 ..
+er  wheel  22653 Dec 24 14:42 ghost.shortcut
+er  wheel  21858 Dec 24 14:42 hand.shortcut
+er  wheel  23382 Dec 24 14:42 store.shortcut
+er  wheel  22635 Dec 24 14:42 trig.shortcut
+er  wheel  33720 Dec 24 14:42 whole.shortcut
