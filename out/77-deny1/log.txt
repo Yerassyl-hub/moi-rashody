@@ -1,0 +1,170 @@
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate kz.yera.bank.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "kz.yera.bank" failed. found nothing to terminate
+	found nothing to terminate
+./run.sh: line 24: 26388 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+STEPS DID NOT END
+2026-12-24 17:46:30.830 xcodebuild[95839:671671] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 17:47:26.044 xcodebuild[77042:847328] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[77679]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b4f0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ac0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+snap w2-1
+./live.sh: line 9: 40385 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap y-1
+sees «Добавить» (38.089552238805965, 741.7429519071308, 325.8208955223879, 46.326699834162696)
+snap y-0
+STEPS DID NOT END
+2026-12-24 17:46:30.830 xcodebuild[95839:671671] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 17:47:26.044 xcodebuild[77042:847328] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[77679]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b4f0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ac0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+tap Добавить | Настроить быструю команду | Set Up Shortcut | Add Shortcut  ->  9 «Добавить» (38.089552238805965, 741.7429519071308, 325.8208955223879, 46.326699834162696)
+./live.sh: line 432: 60269 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 60681 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 60872 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 60907 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 61094 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 61495 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 61903 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 62024 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 62187 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 62592 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 63075 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 63365 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 63396 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 63469 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 63950 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 64413 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 64441 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 64472 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 64850 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 65236 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 65491 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 65522 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 65553 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 66155 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 66663 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 66828 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 66955 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 67242 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 67697 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 67974 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 68005 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 68156 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 68573 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 69028 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 69059 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 69085 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 69416 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 70071 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 70100 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 70131 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 70557 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 71301 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 71508 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 71533 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 71829 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 72519 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 72548 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 72580 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 73142 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 73560 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 73592 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 73661 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 74070 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 74512 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 74640 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 74676 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 75026 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 75467 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 75894 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 76048 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 76117 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 76420 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 76831 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 77136 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 77170 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 77231 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 77619 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 78026 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 78220 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 78254 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap y-1
+snap y-9
+  run {'Z_PK': 12, 'ZOUTCOME': 0, 'ZSHORTCUT': 5, 'ZDATE': '17:33:27', 'ZSOURCE': 'x-callback-url'}
+  run {'Z_PK': 11, 'ZOUTCOME': 3, 'ZSHORTCUT': 5, 'ZDATE': '17:33:18', 'ZSOURCE': 'x-callback-url'}
+-- ZSMARTPROMPTPERMISSION
+   {'Z_PK': 4, 'ZSHORTCUT': 1, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA1'}
+   {'Z_PK': 5, 'ZSHORTCUT': 1, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA1'}
+   {'Z_PK': 6, 'ZSHORTCUT': 1, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA1'}
+   {'Z_PK': 7, 'ZSHORTCUT': 3, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA9'}
+   {'Z_PK': 8, 'ZSHORTCUT': 3, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA9'}
+   {'Z_PK': 9, 'ZSHORTCUT': 3, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA9'}
+   {'Z_PK': 10, 'ZSHORTCUT': 5, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA9'}
+   {'Z_PK': 11, 'ZSHORTCUT': 5, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA9'}
+   {'Z_PK': 12, 'ZSHORTCUT': 5, 'ZACTIONUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7AA9'}
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate kz.yera.bank.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "kz.yera.bank" failed. found nothing to terminate
+	found nothing to terminate
+./live.sh: line 585: 80608 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 80792 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 81018 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 81405 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 81806 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 81849 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 81884 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 82192 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 82587 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 82905 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 82942 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 83071 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 83538 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 83987 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 84358 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 84391 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 84423 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 84901 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 85412 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 85444 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 85477 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 85800 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 86081 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 86510 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 86547 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 86578 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 87148 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 87615 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 87791 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 87984 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 88606 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 88993 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 89025 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 89057 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 89781 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 90047 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 90076 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 90145 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 90843 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 91097 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 91129 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 91232 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 91633 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 92028 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 92237 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 92381 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 92756 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 93223 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 93599 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 93642 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 93675 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 94002 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 94422 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 94695 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 432: 94731 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+18:18:55 nothing in 240 s
+  run {'Z_PK': 12, 'ZOUTCOME': 0, 'ZSHORTCUT': 5, 'ZDATE': '17:33:27', 'ZSOURCE': 'x-callback-url'}
+  run {'Z_PK': 11, 'ZOUTCOME': 3, 'ZSHORTCUT': 5, 'ZDATE': '17:33:18', 'ZSOURCE': 'x-callback-url'}
+./live.sh: line 585: 94783 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
