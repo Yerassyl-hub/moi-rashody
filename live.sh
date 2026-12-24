@@ -582,4 +582,16 @@ kill8() {   # as kill7, with a command of its own: the start by the bank ends «
   for i in $(seq 40); do kept | grep -q "Проба" && break; sleep 1; done; echo "$(date +%T) waiting for its start"; sleep 3; go "shortcuts://run-shortcut?name=Kill&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null
   echo "$(date +%T) opened"; runs | head -3; await "$a" 420 k8q; came "$a" | cut -c1-300; allowed k8q; sleep 8; spend q 3; }
 
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 twice4
+deny1() {   # «Не разрешать» by mistake: what does the person see, and does the next «Подключить» ask again?
+  local i; limit 20 xcrun simctl terminate "$ID" $BANK; clean y-0; out y-1; take eye Deny y; put y; out y-9; go "shortcuts://run-shortcut?name=Deny&input=text&text=$ADDR" 5
+  for i in $(seq 70); do blue && break; sleep 3; done; T=100 steps <<S
+app com.apple.springboard
+patience 5
+tap Don’t Allow | Don't Allow | Не разрешать
+wait 2
+snap y-2
+wait 4
+snap y-3
+S
+  runs | head -2; kept | grep -A9 SMARTPROMPT | cut -c1-300; limit 20 xcrun simctl terminate "$ID" $BANK; sleep 2; go "shortcuts://run-shortcut?name=Deny&input=text&text=$ADDR" 5; await "$(lines)" 240 y-4; runs | head -2; }
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 twice4 deny1
