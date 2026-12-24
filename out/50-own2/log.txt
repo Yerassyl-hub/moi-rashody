@@ -1,0 +1,11 @@
+total 80
+drwxr-xr-x   3 runner  wheel     96 Dec 24 15:59 .
+drwxr-xr-x  16 runner  wheel    512 Dec 24 15:59 ..
+-rw-r--r--   1 runner  wheel  39598 Dec 24 15:59 eye.shortcut
+bplist00
+-- anyone
+Error: In order to do this, you must be signed into iCloud.
+ls: /tmp/probe/own/anyone.shortcut: No such file or directory
+-- people-who-know-me
+Error: Shortcuts are shared using iCloud. To share this shortcut, sign in to iCloud first.
+ls: /tmp/probe/own/people-who-know-me.shortcut: No such file or directory
