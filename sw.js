@@ -11,7 +11,7 @@ const V = {
   "Команда сразу проверяет, видит ли она Kaspi, платить для этого не надо",
   "Оплата не теряется, если Kaspi уже был открыт"
  ],
- "mark": "07778031",
+ "mark": "5e4b23aa",
  "files": {
   "index.html": "d3daa6da926fe2b2504059f22131e3c2ba6aeab5349c3089d9964050e3a991c4",
   "app.html": "81cd5c6354c73ead707a9d2916bad48a9311b989a1b856b75daf84d1bce2363c",
@@ -26,7 +26,7 @@ const V = {
   "iphone/store.js": "534f5003b0dfb6fc562f27af2586f8d838927d132c2252b1206e79e74938876c",
   "iphone/relay.js": "b6753c796e2dd2fb2e7a7829bb0e71f73950ea55147be5b2aa924c7842b99e0c",
   "iphone/phone.js": "bcf2f80355c1735ea4e24327d7819f3978d11dd5a08c614b1bd08842ac3c3a69",
-  "iphone/setup.js": "0a38844134f35e14541eb122f3a3c30c958b9092cb88102a53679ad1c4e3ffab",
+  "iphone/setup.js": "9ef63680d0808aa23cd2227f908ff5efdcf328c8bb881f82de356cc1eb56a0cd",
   "iphone/iphone.css": "83b7ef1654009bdfbe6a6cf7e45e42070f27c6a2b47ae3708daa273498dfa79c",
   "iphone/install.css": "ecf15088a22c63a5cf51c959cf3332c0f7a46b2b2b0382a784a6a0e2138d75d0",
   "iphone/icon-180.png": "71c73ebf8f15d7a5626c13eb30e0335f0b976fc4ce1af80b2d7d1ad82afe2351",
