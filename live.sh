@@ -257,4 +257,26 @@ see Оплатить
 front
 S
 }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand
+hub() {   # hub <file> <name>: HubSign, good enough for a command without triggers
+  local r; python3 -c "import json, sys; print(json.dumps({'shortcutName': sys.argv[2], 'shortcut': open(sys.argv[1]).read()}))" commands/$1.plist "$2" > $P/ask.json
+  for _ in 1 2 3; do r=$(curl -sS -m 60 -o "$P/file/$1.shortcut" -w '%{http_code} %{size_download}' -H 'Content-Type: application/json' --data-binary "@$P/ask.json" https://hubsign.routinehub.services/sign); [ "${r%% *}" = 200 ] && break; sleep 5; done; echo "hub $1 $r"
+}
+rounds() {   # rounds <pictures> <n>: looks at the screen and says yes to whatever is asked
+  local i; for i in $(seq $2); do T=100 steps <<S
+app com.apple.springboard
+snap $1-$i
+try $YES
+wait 1
+front
+S
+  done
+}
+con2() { local a; a=$(lines); go "shortcuts://run-shortcut?name=Both&input=text&text=$ADDR" 4; rounds c 6; came "$a"; }
+raw1() { hub raw Raw; out r-8; take raw Raw r; put r; }
+raw2() { local a; a=$(lines); go "shortcuts://run-shortcut?name=Raw" 3; rounds v 2; bank open; sleep 3; rounds w 3; home; came "$a" | cut -c1-900; }
+home() { T=50 steps <<S
+app com.apple.springboard
+home
+S
+}
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2
