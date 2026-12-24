@@ -1,0 +1,7 @@
+STEPS DID NOT END
+2026-12-24 16:02:20.537 xcodebuild[4876:21810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 16:02:20.557 xcodebuild[4876:21810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 16:02:20.669 xcodebuild[4876:21810] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+tap Добавить | Настроить быструю команду | Set Up Shortcut | Add Shortcut  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+snap e-1
+snap e-9
