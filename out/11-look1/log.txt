@@ -1,0 +1,40 @@
+STEPS DID NOT END
+2026-12-24 14:26:43.294 xcodebuild[5162:23016] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 14:27:41.937 xcodebuild[9308:33734] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[9584]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107268310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10729c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+  48 «Показать уведомление» =  218,1236
+  9 «Текст» = Осталось подключить: откройте «Мои расходы» и нажмите «Под 290,1268
+  9 «Развернуть» =  1088,1236
+  48 «Остановить эту быструю команду» =  218,1441
+  48 «Закончить при условии» =  197,1548
+  48 «Получить словарь из» =  188,1624
+  9 «Входные данные» = ￼ 123,1656
+  48 «Получить значение «» =  207,1722
+  9 «Получить» = Значение 121,1754
+  48 «» для ключа «» =  273,1754
+  9 «Ключ» = private 107,1786
+  48 «» в» =  164,1786
+  9 «Словарь» = ￼ 241,1786
+  48 «Задать для переменной» =  202,1851
+  9 «Переменная» = ? private 98,1883
+  48 «значение» =  195,1883
+  9 «Входные данные» = ￼ 158,1916
+  48 «Сопоставить с» =  158,1991
+  9 «Шаблон» = ￼ 279,1991
+  48 «в» =  175,2023
+  9 «Текст» = ￼ 234,2023
+  9 «Развернуть» =  486,1991
+  9 «Если нет входных данных» = Продолжить 98,292
+  1 «Вертикальная полоса прокрутки, 1 страница» = 0 % 368,482
+  1 «Горизонтальная полоса прокрутки, 1 страница» = 0 % 201,551
+  1 «Вертикальная полоса прокрутки, 1 страница» = 0 % 368,820
+  1 «Горизонтальная полоса прокрутки, 1 страница» = 0 % 201,865
+  1 «Вертикальная полоса прокрутки, 1 страница» = 0 % 368,482
+  1 «Горизонтальная полоса прокрутки, 1 страница» = 0 % 201,551
+  1 «Вертикальная полоса прокрутки, 2 страницы» = 0 % 368,820
+./live.sh: line 9: 65924 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+  1 «Горизонтальная полоса прокрутки, 1 страница» = 0 % 201,865
+no ОК | OK
+no ОК | OK
+try Закрыть | Отменить  ->  9 «Отменить» (20.0, 82.0, 105.0, 36.0)
+snap a-9
