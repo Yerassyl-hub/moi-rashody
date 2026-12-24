@@ -51,4 +51,38 @@ wait 1
 snap g-9
 S
   take ghost Ghost g; }
-todo fresh signs kinds trig1 ghost1
+again() { kill $server 2>/dev/null; sleep 1; python3 server.py $P/requests.txt $P/file $P/new > $P/server.txt 2>&1 & server=$!; cp share.html $P/file/; sleep 1; }
+web1() {   # may a page hand the command over without a download? The share sheet, then three MIME types
+  again; go 'http://localhost:8899/file/share.html' 6; T=600 steps <<S
+app com.apple.mobilesafari
+patience 12
+try Продолжить | Continue
+wait 1
+snap w0
+tap Give it
+wait 3
+snap w1
+ls
+S
+}
+web2() { T=600 steps <<S
+app com.apple.mobilesafari
+patience 6
+try Закрыть | отменить | Отменить
+wait 1
+tap Type one
+wait 3
+snap w2
+try отменить | Отменить | Не загружать
+wait 1
+tap Type two
+wait 3
+snap w3
+try отменить | Отменить | Не загружать
+wait 1
+tap Type three
+wait 3
+snap w4
+S
+}
+todo fresh signs kinds trig1 ghost1 web1 web2

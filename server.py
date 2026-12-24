@@ -17,7 +17,9 @@ class H(http.server.BaseHTTPRequestHandler):
         body = self.rfile.read(int(self.headers.get('Content-Length') or 0))
         if self.path.startswith('/file/'):
             f = os.path.join(folder, os.path.basename(self.path.split('?')[0]))
-            return self.give(open(f, 'rb').read(), 'application/octet-stream') if os.path.isfile(f) else self.give(b'no such file', 'text/plain', 404)
+            return self.give(open(f, 'rb').read(), 'text/html; charset=utf-8' if f.endswith('.html') else 'application/octet-stream') if os.path.isfile(f) else self.give(b'no such file', 'text/plain', 404)
+        if self.path.startswith('/type/'):                          # /type/application~x-plist/any.shortcut: the same command under another MIME type
+            return self.give(open(os.path.join(folder, 'trig.shortcut'), 'rb').read(), self.path.split('/')[2].replace('~', '/'))
         kind, words = self.headers.get('Content-Type') or '', body.decode('utf8', 'replace')
         if 'image' in kind or body[:4] in (b'\x89PNG', b'\xff\xd8\xff\xe0', b'\xff\xd8\xff\xe1') or b'ftyphei' in body[:16]:
             count += 1; words = 'picture%02d %d bytes %s' % (count, len(body), body[:12].hex())
