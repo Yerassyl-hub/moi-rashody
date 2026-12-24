@@ -417,4 +417,8 @@ big1() {   # a screen of 89 items at every look, 800 in one message: does Apple 
   swap2; bank rows80; sleep 4; hello Eye b 240; }
 big2() { look Eye e; pays m 1; }
 
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7 swap1 one4 watch4 swap2 one5 watch5 pay5 more5 big1 big2
+own1() {   # does Apple's own tool sign here, without anybody's account?
+  local m; sw_vers; for m in anyone people-who-know-me; do limit 50 shortcuts sign --mode $m --input commands/eye.plist --output "$P/file/own-$m.shortcut" 2>&1 | grep -v "^$" | head -5; ls -la "$P/file/own-$m.shortcut"; done
+  python3 unpack.py "$P/file/own-anyone.shortcut" | cut -c1-600; }
+
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7 swap1 one4 watch4 swap2 one5 watch5 pay5 more5 own1 big1 big2
