@@ -470,7 +470,7 @@ def show(t):
     c = names(t); print('--', t)
     for r in db.execute('select * from %s' % t): print('  ', {k: v for k, v in zip(c, r) if v is not None and not isinstance(v, bytes) and k not in ('Z_ENT', 'Z_OPT')})
 if len(sys.argv) > 3:
-    on = [c for c in names('ZUNIFIEDTRIGGER') if 'ENABLED' in c]; own = db.execute('select Z_PK, ZWORKFLOWID from ZSHORTCUT where ZNAME = ?', [sys.argv[3]]).fetchone(); print('switch', on, own)
+    on = [c for c in names('ZUNIFIEDTRIGGER') if 'ENABLEMENT' in c]; own = db.execute('select Z_PK, ZWORKFLOWID from ZSHORTCUT where ZNAME = ?', [sys.argv[3]]).fetchone(); print('switch', on, own)
     link = [c for c in names('ZUNIFIEDTRIGGER') if c in ('ZSHORTCUT', 'ZWORKFLOW', 'ZWORKFLOWID')]; print('link', link)
     for c in on: print(db.execute('update ZUNIFIEDTRIGGER set %s = 1 where %s in (?, ?)' % (c, link[0]), own).rowcount)
     db.commit()
@@ -515,4 +515,18 @@ wait 1
 S
   shot u-3; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 5; shot u-4; echo "$(date +%T) unlocked"; runs; spend v 1; runs; }
 
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1
+twice2() {   # both switches on, then the same file once more and «Заменить»: are they still on, are the address and the permission still there?
+  clean t-1; clean t-2; rest 2> /dev/null; kept on Eye | grep -A3 "^switch" | cut -c1-260; rest 2> /dev/null; sleep 3; go 'shortcuts://open-shortcut?name=Eye' 12; shot t-3; kept | grep -A2 TRIGGER | cut -c1-260; out t-4
+  take eye Eye t5; put t5; T=100 steps <<S
+app com.apple.shortcuts
+patience 6
+tap Заменить
+S
+  sleep 8; shot t-6; sleep 6; shot t-7; kept | cut -c1-260; }
+end1() {   # does the watcher end when another app is opened, and on the home screen, where the name of the bank stands under its icon?
+  local i; bank open > /dev/null; sleep 4; go "shortcuts://run-shortcut?name=Eye&input=text&text=$ADDR" 2; await "$(lines)" 200 z-0
+  for i in com.apple.Preferences com.apple.springboard; do
+    limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 3; go "shortcuts://run-shortcut?name=Eye&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 25
+    if [ $i = com.apple.springboard ]; then home > /dev/null; else limit 20 xcrun simctl launch "$ID" $i > /dev/null; fi; echo "$(date +%T) now $i"; for _ in 1 2 3 4 5 6 7 8; do sleep 10; echo "$(date +%T) $(runs | head -1)"; runs | head -1 | grep -q "'ZOUTCOME': 0" || break; done; shot z-$i; done; }
+
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1
