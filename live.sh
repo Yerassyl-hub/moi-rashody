@@ -136,4 +136,29 @@ S
   came "$a"
 }
 whole2() { bank open; connect k; }
-todo fresh signs kinds trig1 trig2 ghost1 whole1 whole2 web1 web2
+sign() {   # Shortcuty turns GitHub's Mac away, so here HubSign signs: everything but the triggers comes back whole
+  python3 -c "import json, sys; print(json.dumps({'shortcutName': sys.argv[2], 'shortcut': open(sys.argv[1]).read()}))" "$1" "$2" > $P/hub.json
+  curl -sSm 60 -o "$P/file/$3.shortcut" -w "signed $3 %{http_code} %{size_download}\n" -H 'Content-Type: application/json' --data-binary @$P/hub.json https://hubsign.routinehub.services/sign
+  python3 unpack.py "$P/file/$3.shortcut" | cut -c1-900
+}
+signs2() { sign commands/hand.plist Hand hand; sign commands/store.plist Store store; sign commands/whole.plist Whole whole; }
+full1() {   # the command as it goes out: its sheet and its editor
+  T=100 steps <<S
+app com.apple.shortcuts
+patience 3
+try ОК | OK
+try ОК | OK
+wait 1
+snap h-9
+S
+  take whole Whole h; T=400 steps <<S
+app com.apple.shortcuts
+patience 4
+tap $ADD | Настроить быструю команду | Set Up Shortcut
+wait 3
+snap h-1
+ls
+S
+}
+full2() { bank open; connect k; }
+todo signs2 full1 full2
