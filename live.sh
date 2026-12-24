@@ -245,4 +245,16 @@ snap s-1
 ls
 S
   base trig; grep -iE 'trigger' $P/new/trig.txt | grep -v ZDATA | head -30; }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4
+stand() {   # the stand-in did not start in this session: is it there at all?
+  xcrun simctl listapps "$ID" | plutil -convert json -o - - 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print([k for k in d if "yera" in k])'
+  ls -d /tmp/dd/Build/Products/*/Bank.app; tail -5 $P/build.txt | cut -c1-300
+  limit 170 xcrun simctl install "$ID" "$(ls -d /tmp/dd/Build/Products/*/Bank.app | head -1)"; echo "install $?"
+  bank open; sleep 3; shot n-0; xcrun simctl spawn "$ID" launchctl list | grep -i yera
+  T=150 steps <<S
+app $BANK
+patience 10
+see Оплатить
+front
+S
+}
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand
