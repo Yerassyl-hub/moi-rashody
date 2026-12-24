@@ -281,4 +281,10 @@ S
 }
 raw3() {   # the command itself opens the bank: does it go on, and does it run twice at once? The second start comes while the first is still busy
   local a; a=$(lines); go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 3; rounds x 3; go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 2; rounds y 4; came "$a" | sed 's/BackgroundShortcutRunner[^"]*/B/' | cut -c1-420; base raw; }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3
+times() { grep '"/raw' $P/requests.txt | python3 -c 'import json,sys
+for l in sys.stdin:
+    d=json.loads(l); b=json.loads(d["b"]); print(d["t"], b.get("n"), repr(b.get("text",""))[:60])' | tail -n ${1:-60}; }
+raw4() {   # the same without a walker in the way: one start, 25 s, then a second start while the first is still looking, 25 s
+  date +%T; times 40; echo; limit 20 xcrun simctl terminate "$ID" $BANK; sleep 20; date +%T
+  go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 25; shot z-1; date +%T; go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 25; shot z-2; date +%T; times 60; }
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4
