@@ -429,4 +429,36 @@ own2() {   # the same with a file as Shortcuts itself writes it: binary, .shortc
   for m in anyone people-who-know-me; do [ -s $f/$m.shortcut ] && { head -c 4 $f/$m.shortcut; echo; python3 unpack.py $f/$m.shortcut $f/$m.plist | cut -c1-300; grep -c WFWorkflowTriggers $f/$m.plist; }; done
   log show --last 3m --predicate 'process == "shortcuts" OR process CONTAINS "siriactionsd"' --style compact 2>/dev/null | grep -i "sign\|account\|icloud\|error" | cut -c1-260 | tail -25; }
 
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 big1 big2
+blue() {   # is Apple's question on the screen? Its lowest button is blue there. No walker, it slows the simulator down
+  limit 15 xcrun simctl io "$ID" screenshot --type=bmp "$P/now.bmp" > /dev/null 2>&1; python3 - "$P/now.bmp" <<'Q'
+import struct, sys
+b = open(sys.argv[1], 'rb').read(); at, = struct.unpack('<I', b[10:14]); w, h = struct.unpack('<ii', b[18:26]); n = struct.unpack('<H', b[28:30])[0] // 8
+k = w / 402; x, y = int(60 * k), int(642 * k); row = (w * n + 3) // 4 * 4; y = abs(h) - 1 - y if h > 0 else y; p = b[at + row * y + x * n:][:3]
+sys.exit(not (p[0] > 200 and p[2] < 90))
+Q
+}
+await() {   # await <lines before> <seconds> <picture>: until a message has come or Apple asks; says which and when, and says yes to the question
+  local t=$SECONDS; while [ $((SECONDS - t)) -lt $2 ]; do
+    [ "$(lines)" -gt "$1" ] && { echo "$(date +%T) came after $((SECONDS - t)) s, no question"; return; }
+    blue && { echo "$(date +%T) QUESTION after $((SECONDS - t)) s"; shot $3; ask $3-a 1; t=$SECONDS; while [ $((SECONDS - t)) -lt 30 ]; do [ "$(lines)" -gt "$1" ] && { echo "$(date +%T) came after the yes"; return; }; sleep 1; done; echo "nothing came after the yes"; return; }
+    sleep 3; done; echo "$(date +%T) nothing in $2 s"; shot $3; }
+greet() {   # greet <command> <picture>: «Подключить»
+  local a; a=$(lines); echo "$(date +%T) connect"; go "shortcuts://run-shortcut?name=$1&input=text&text=$ADDR" 2; await "$a" 420 $2; came "$a"; allowed $2; }
+notice() {   # notice <command> <picture>: the opening of the bank starts the watcher
+  local a; a=$(lines); echo "$(date +%T) opened"; go "shortcuts://run-shortcut?name=$1&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; await "$a" 150 $2; came "$a" | cut -c1-300; }
+press() { T=100 steps <<S
+app $BANK
+patience 8
+tap $1
+S
+}
+spend() {   # spend <pictures> <n>: payments one after another in one run of the watcher
+  local a i; for i in $(seq $2); do a=$(lines); press Оплатить | cut -c1-60; echo "$(date +%T) paid $i"; await "$a" 90 $1-$i; came "$a" | cut -c1-420; press Назад > /dev/null; sleep 22; done; allowed $1; }
+one6() { limit 20 xcrun simctl terminate "$ID" com.apple.shortcuts; swap2; greet Eye c; }
+watch6() { sleep 5; notice Eye f; }
+pay6() { sleep 12; spend g 4; }
+again6() { home; sleep 60; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 6; notice Eye h; sleep 12; spend i 2; }      # the next day: a new run, the bank stands where it was left
+big3() { swap2; bank rows80; sleep 4; greet Eye b; }
+big4() { sleep 5; notice Eye e; sleep 30; spend m 1; }
+
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4
