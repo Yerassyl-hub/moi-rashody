@@ -192,4 +192,15 @@ ls
 switch
 S
 }
-todo one1 one2 flip1 two1 both1 both2
+flip2() {   # the round arrow of the first trigger
+  go 'shortcuts://open-shortcut?name=Trig' 4; T=600 steps <<S
+app com.apple.shortcuts
+snap q-0
+xy 0.761 0.546
+wait 1.5
+snap q-1
+switch
+ls
+S
+}
+todo one1 one2 flip1 flip2 two1 both1 both2
