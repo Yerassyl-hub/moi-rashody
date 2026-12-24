@@ -1,0 +1,19 @@
+/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library
+/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library
+/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/Shortcuts
+grep -i RuntimeRoot.*\(siriaction\|shortcut\|workflow\)
+/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.l4x9ze/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/Applications/S
+try ОК | OK  ->  9 «ОК» (205.0, 472.0, 140.0, 48.0)
+no Отменить
+snap s-0
+./live.sh: line 375: 52149 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+Eye 6 b'bplist00' 295 actions -> 313
+permissions 3 values 3
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.apple.shortcuts.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "com.apple.shortcuts" failed. found nothing to terminate
+	found nothing to terminate
+./live.sh: line 375: 52196 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+663
