@@ -1,0 +1,7 @@
+hub two 500 22
+snap n-8
+./live.sh: line 9: 49196 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+sees «ОК» (57.0, 504.0, 288.0, 48.0)
+snap n-0
+tap Добавить | Настроить быструю команду | Set Up Shortcut | Add Shortcut  ->  9 «Добавить новую папку» (346.0, 66.0, 36.0, 36.0)
+snap n-1
