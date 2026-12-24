@@ -1,0 +1,7 @@
+kz.yera.bank: 6479
+15:18:24
+./live.sh: line 330: 13818 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 330: 14837 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+15:18:50
+./live.sh: line 330: 15883 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+{"t": "15:18:37", "m": "POST", "p": "/pay?to=Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9Ab_-9", "type": "application/json", "ua": "BackgroundShortcutRunner/5114.0.8.3 CFNetwork/3896.200.61 Da", "b": "{\"text\":\"#каспи да\\nBank\"}"}
