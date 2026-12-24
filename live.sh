@@ -290,4 +290,6 @@ raw4() {   # the same without a walker in the way: one start, 25 s, then a secon
 new1() { hub two Two; out n-8; take two Two n; put n; }      # the command that sends from one single place
 new2() {   # «Подключить», as a person does it: the only question should come over the bank
   local a; a=$(lines); limit 20 xcrun simctl terminate "$ID" $BANK; date +%T; go "shortcuts://run-shortcut?name=Two&input=text&text=$ADDR" 12; shot m-0; date +%T; rounds m 4; date +%T; came "$a"; base two; }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 new1 new2
+words1() { local r; r=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print([x["bundlePath"] for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and "iOS-27" in x["identifier"]][-1])')/Contents/Resources/RuntimeRoot
+  python3 ru.py "$r" "always allow" "allow once" "to send" "to connect" "potentially other" "previously this" "automation is off" "turn on" "confirm before" "run immediately" "add shortcut" "already" "replace" "want to open" "running your automation" "automation toggle" "when locked" "could not be opened" "couldn’t find shortcut" "enable" ; }
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 new1 new2 words1
