@@ -624,4 +624,11 @@ kill9() {   # as kill8, but its start comes only after «Подключить» 
   local a i; limit 20 xcrun simctl terminate "$ID" $BANK; clean k9-0; swap Kill commands/eye.plist; bank open > /dev/null; sleep 4; a=$(lines); echo "$(date +%T) connect"; go "shortcuts://run-shortcut?name=Kill&input=text&text=$ADDR" 2
   for i in $(seq 90); do waits Kill && break; sleep 1; done; echo "$(date +%T) it waits after $i s"; sleep 2; go "shortcuts://run-shortcut?name=Kill&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null
   echo "$(date +%T) opened"; runs | head -3; await "$a" 420 k9q; came "$a" | cut -c1-300; allowed k9q; sleep 8; spend q 3; }
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 kill9 del2 twice4 deny1
+said1() { python3 - $P/requests.txt <<'Q'
+import json, sys
+for l in open(sys.argv[1], encoding='utf-8'):
+    d = json.loads(l); b = d.get('b') or ''
+    if d['m'] == 'POST' and d['t'] > '17:12': print(d['t'], b[:90])
+Q
+}
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 kill9 del2 said1 twice4 deny1
