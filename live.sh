@@ -348,4 +348,57 @@ S
   shot w-$i; date +%T; done; came "$a" | cut -c1-900; allowed eye; }
 eye7() { home; sleep 30; shot h-0; allowed end; grep "ZOUTCOME\|ZDATE =" $P/new/end.txt | tail -4; }
 
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7
+pics() {   # pics <pictures> <n> <seconds>: pictures only, nobody else asks the simulator for its screen
+  local i; for i in $(seq $2); do sleep $3; shot $1-$i; done; }
+one3() {   # the new edition under a name of its own, «Подключить» with a cold bank
+  local a; use > /dev/null; out e-8; take eye Third e; put e; out e-9; a=$(lines); limit 20 xcrun simctl terminate "$ID" $BANK; date +%T; go "shortcuts://run-shortcut?name=Third&input=text&text=$ADDR" 2; pics c 5 9; ask d 2; date +%T; came "$a"; allowed one; }
+watch3() {   # the bank is open already: the watcher tells about it; then a payment, then two more in the same run
+  local a; a=$(lines); go "shortcuts://run-shortcut?name=Third&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK; date +%T; pics f 3 8; came "$a" | cut -c1-500; }
+pay3() { local a; a=$(lines); T=200 steps <<S
+app $BANK
+patience 5
+tap Оплатить
+S
+  date +%T; pics g 2 10; came "$a" | cut -c1-900; }
+more3() { local a i; a=$(lines); for i in 1 2; do T=60 steps <<S
+app $BANK
+patience 5
+tap Назад
+S
+  sleep 14; T=60 steps <<S
+app $BANK
+patience 5
+tap Оплатить
+S
+  sleep 14; shot k-$i; date +%T; done; came "$a" | cut -c1-900; allowed more; }
+
+rest() { limit 20 xcrun simctl terminate "$ID" com.apple.shortcuts; pkill -9 -f 'RuntimeRoot.*(siriactionsd|BackgroundShortcutRunner|WorkflowKit)'; sleep 1; }
+swap() { rest; python3 swap.py "$(find "$DATA" -name Shortcuts.sqlite | head -1)" "$1" "$2"; rest; sleep 3; }   # swap <command> <file.plist>
+swap1() { ps ax -o command | grep -i "RuntimeRoot.*\(siriaction\|shortcut\|workflow\)" | cut -c1-220; clean s-0; swap Eye commands/eye.plist; base swapped; grep -c "" $P/new/swapped.txt; }
+meet() {   # meet <command> <pictures>: «Подключить» with a cold bank
+  local a; a=$(lines); limit 20 xcrun simctl terminate "$ID" $BANK; date +%T; go "shortcuts://run-shortcut?name=$1&input=text&text=$ADDR" 2; pics $2 5 9; came "$a"; ask $2-q 2; pics $2-r 3 9; date +%T; came "$a"; allowed $2; }
+look() {   # look <command> <pictures>: the bank is open already, its opening starts the watcher
+  local a; a=$(lines); go "shortcuts://run-shortcut?name=$1&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK; date +%T; pics $2 3 8; came "$a" | cut -c1-500; }
+pays() {   # pays <pictures> <n>: so many payments one after another, nobody answers any question
+  local a i; a=$(lines); for i in $(seq $2); do T=60 steps <<S
+app $BANK
+patience 5
+tap Оплатить
+S
+  date +%T; sleep 14; shot $1-$i; [ $i = $2 ] && continue; T=60 steps <<S
+app $BANK
+patience 5
+tap Назад
+S
+  sleep 12; done; came "$a" | cut -c1-900; allowed $1; }
+one4() { meet Eye c; }
+watch4() { look Eye f; }
+pay4() { pays g 1; }
+more4() { T=60 steps <<S
+app $BANK
+patience 5
+tap Назад
+S
+  sleep 10; pays k 2; }
+
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7 swap1 one4 watch4 pay4 more4
