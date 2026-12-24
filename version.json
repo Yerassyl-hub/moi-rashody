@@ -1,23 +1,22 @@
 {
  "app": {
-  "code": 21,
-  "name": "2.1",
-  "file": "rashody-21.apk",
-  "size": 563449,
-  "sha256": "a02a082a4c49f4ee3793aebc7d585ce99b2666ec381091431789d8327f186f08"
+  "code": 22,
+  "name": "2.2",
+  "file": "rashody-22.apk",
+  "size": 566561,
+  "sha256": "6f92a66762ff18f39aed1a384a70124eeb647a09f9fbd749520f72c6cc4a9d52"
  },
  "web": {
-  "code": 21,
-  "name": "2.1",
+  "code": 22,
+  "name": "2.2",
   "min": 20,
-  "file": "web-21.zip",
-  "size": 120940,
-  "sha256": "60ab333ba02236dec4a96e26eedda32de383da92b800d5b8b102a1639ea21fd1",
-  "sig": "dBp+Mom1VY6DZs2aCx3nOC2Sp4Z1HSN4ilFKVHbWz3GspBbRO0TiSAKaC1213oIX3EMfiC2LBzXtestK3qyuDYMuR7O4ZmNDmz5tUJMZbRw9ynJaeCM7FthXp+RFlofKzhpwLCm71ylzR8NElb+/JDpcFJ4/fUWjIxNvYbo7j5QgOToRG3IzyEWzBpo6qLDDOtGWYa9p3Tyfz85OQ0VzDHA/8U9PU+NEbh5hP7ZmiXtOH2V0AnCkwDX9DuEe/W1496D/9Ouy8fWARUnXEKivbpoTjF0TT5LzfF1dDPolCFW56JWv4vtMa4hZO1ycXjetcif5Il2knH+mxXq9IzDc2g=="
+  "file": "web-22.zip",
+  "size": 122305,
+  "sha256": "5627461e6bcddd8ed78b2ff4e0f7b7cff52ba95a5c1c22db597fda088011a636",
+  "sig": "oqrwJmhNcckfhEvyCUQ0nXtqWpE3kGrCtTDEhfAUd88dUc5l6v663TStWRaUJZd3WvfgbHODwomSqloD2M3x98/kg7MA7F1PlORWmtloksGIflukUiIoqsa0BqRYxjQCIgyEUm8B5c/z+kZ/SxhtU6qj+TcfinoZDBBRukl0TJ7xHOKvrqO9Aat0aM5m0VNbUhLcrAsIJMaXrpZDNznAvXtmxmadpmSctcofMPMlvap0z0GFyYCaSmjQ9IJfPOu9nAfYahOiHNY1UZg/uQNsFX7P7xOTP2l/p47IfhYIsP+WCve3lqUm0iQNPuA3rVp+T9qXriTkAQZMaLkDIiNTZg=="
  },
  "what": [
-  "Снова ловит каждую оплату, даже если сумма повторяется",
-  "Пропущенные оплаты вернулись в список, их осталось подписать",
-  "Предупредит, если телефон сам остановит автоучёт"
+  "Пополнения и переводы вам больше не считаются тратами",
+  "Прежние такие записи сам пометил «Не трата», из подсчёта они ушли"
  ]
 }
