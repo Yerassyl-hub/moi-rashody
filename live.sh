@@ -85,4 +85,55 @@ wait 3
 snap w4
 S
 }
-todo fresh signs kinds trig1 ghost1 web1 web2
+ADD='Добавить быструю команду | Добавить команду | Добавить | Add Shortcut | Add'
+trig2() {   # adds it, and looks at what Apple keeps
+  T=400 steps <<S
+app com.apple.shortcuts
+patience 4
+tap $ADD | Настроить быструю команду | Set Up Shortcut
+wait 3
+snap t-1
+ls
+try $ADD
+wait 3
+snap t-2
+ls
+S
+  base trig; grep -iE 'trigger' $P/new/trig.txt | cut -c1-1500 | head -40
+}
+ADDR='http%3A%2F%2Flocalhost%3A8899%2Fpay%3Fto%3D'$(printf 'Ab_-9%.0s' 1 2 3 4 5 6 7 8 9 10 11 12)
+YES='Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать'
+whole1() {   # the command as it goes out: its sheet and its editor
+  sign commands/whole.plist Whole whole; T=100 steps <<S
+app com.apple.shortcuts
+patience 3
+try Закрыть | отменить | Отменить
+wait 1
+snap h-9
+S
+  take whole Whole h; T=400 steps <<S
+app com.apple.shortcuts
+patience 4
+tap $ADD | Настроить быструю команду | Set Up Shortcut
+wait 3
+snap h-1
+ls
+S
+}
+connect() {   # connect <pictures>: what «Подключить» does; every question is answered with yes, and each is in a picture
+  local a i; a=$(lines); go "shortcuts://run-shortcut?name=Whole&input=text&text=$ADDR" 5
+  for i in 1 2 3 4 5 6; do
+    T=100 steps <<S
+app com.apple.springboard
+snap $1-$i
+try $YES
+app com.apple.shortcuts
+try $YES
+wait 2
+front
+S
+  done
+  came "$a"
+}
+whole2() { bank open; connect k; }
+todo fresh signs kinds trig1 trig2 ghost1 whole1 whole2 web1 web2

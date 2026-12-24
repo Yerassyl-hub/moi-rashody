@@ -4159,7 +4159,7 @@
 					<dict>
 						<key>attachmentsByRange</key>
 						<dict>
-							<key>{11, 1}</key>
+							<key>{13, 1}</key>
 							<dict>
 								<key>OutputName</key>
 								<string>Updated Text</string>
@@ -4186,7 +4186,7 @@
 							</dict>
 						</dict>
 						<key>string</key>
-						<string>#экран ￼ ￼
+						<string>#экран ￼ ￼ 1
 ￼</string>
 					</dict>
 					<key>WFSerializationType</key>
