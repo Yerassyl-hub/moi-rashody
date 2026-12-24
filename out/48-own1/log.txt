@@ -1,0 +1,12 @@
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+Error: The file couldn’t be opened because it isn’t in the correct format.
+ls: /tmp/probe/file/own-anyone.shortcut: No such file or directory
+Error: The file couldn’t be opened because it isn’t in the correct format.
+ls: /tmp/probe/file/own-people-who-know-me.shortcut: No such file or directory
+Traceback (most recent call last):
+  File "/Users/runner/work/moi-rashody/moi-rashody/unpack.py", line 4, in <module>
+    d = open(sys.argv[1], 'rb').read(); assert d[:4] == b'AEA1', d[:60]
+        ~~~~^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/probe/file/own-anyone.shortcut'
