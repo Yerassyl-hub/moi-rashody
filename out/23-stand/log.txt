@@ -1,0 +1,10 @@
+['kz.yera.probe.xctrunner']
+/tmp/dd/Build/Products/Debug-iphonesimulator/Bank.app
+install 0
+kz.yera.bank: 22315
+./live.sh: line 248: 22234 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+22315	0	UIKitApplication:kz.yera.bank[35f9][rb-legacy]
+9584	0	UIKitApplication:kz.yera.probe.xctrunner[3c11][rb-legacy]
+./live.sh: line 248: 22641 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+sees «Оплатить» (24.0, 358.3333333333333, 354.0, 34.33333333333337)
+front ["com.apple.springboard", "kz.yera.bank"]
