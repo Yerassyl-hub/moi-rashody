@@ -1,0 +1,15 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Probe</title>
+<style>body{font:19px system-ui;margin:20px}button,a{display:block;margin:14px 0;padding:10px;font:inherit}</style>
+<p id="o"></p><button id="s">Give it</button><button id="t">Give it typed</button>
+<a href="/type/application~x-apple-shortcut/one.shortcut">Type one</a>
+<a href="/type/application~vnd.apple.shortcut/two.shortcut">Type two</a>
+<a href="/type/application~x-plist/three.shortcut">Type three</a>
+<a id="go" href="shortcuts://run-shortcut?name=Store&input=text&text=http%3A%2F%2Flocalhost%3A8899%2Fpay%3Fto%3Dabc">Run it</a>
+<script>
+const o = document.getElementById('o'), say = t => { o.textContent += ' ' + t; }; let blob;
+say('secure ' + isSecureContext + ' share ' + !!navigator.canShare);
+fetch('/file/trig.shortcut').then(r => r.blob()).then(b => { blob = b; say('can ' + navigator.canShare({ files: [file('')] })); }).catch(e => say(e));
+const file = type => new File([blob], 'Записать трату.shortcut', { type });
+const give = type => navigator.share({ files: [file(type)] }).then(() => say('shared'), e => say(e));
+document.getElementById('s').onclick = () => give(''); document.getElementById('t').onclick = () => give('application/octet-stream');
+</script></html>
