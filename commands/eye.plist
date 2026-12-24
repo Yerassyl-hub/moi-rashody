@@ -1664,7 +1664,7 @@
 				<key>WFMatchTextCaseSensitive</key>
 				<true/>
 				<key>WFMatchTextPattern</key>
-				<string>\Aсам(?=(?:.* \d{2,4}){2}(?!\d))</string>
+				<string>\A(?:сам(?:.* \d{2,4}){2}|ждёт(?:.* \d{2,4}){5})(?!\d)</string>
 				<key>text</key>
 				<dict>
 					<key>Value</key>
