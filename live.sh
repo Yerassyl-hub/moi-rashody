@@ -413,8 +413,8 @@ patience 5
 tap Назад
 S
   sleep 10; pays k 2; }
-big1() {   # a screen of 89 items at every look, 800 in one message: does Apple let so much through?
-  swap2; bank rows80; sleep 4; hello Eye b 240; }
+big1() {   # a screen of 89 items at each of five looks, 445 in one message: does Apple let so much through?
+  swap2; bank rows80; sleep 4; hello Eye b 150; }
 big2() { look Eye e; pays m 1; }
 
 own1() {   # does Apple's own tool sign here, without anybody's account?
