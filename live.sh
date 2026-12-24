@@ -404,7 +404,7 @@ S
 swap2() { limit 20 xcrun simctl terminate "$ID" $BANK; clean s-0; swap Eye commands/eye.plist; }
 hello() {   # hello <command> <pictures> <seconds>: «Подключить», and the question answered once it is there
   local a; a=$(lines); date +%T; go "shortcuts://run-shortcut?name=$1&input=text&text=$ADDR" 2; sleep $3; shot $2-0; ask $2 3; date +%T; came "$a"; sleep 5; came "$a"; allowed $2; }
-one5() { hello Eye c 100; }
+one5() { hello Eye c 105; }      # nine looks of nine lines take about a hundred seconds here
 watch5() { look Eye f; }
 pay5() { pays g 1; }
 more5() { T=60 steps <<S
