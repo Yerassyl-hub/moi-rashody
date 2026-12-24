@@ -486,4 +486,33 @@ ls
 S
 }
 
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 twice1
+runs() {   # how the last runs have ended: 0 is still running
+  python3 - "$(find "$DATA" -name Shortcuts.sqlite | head -1)" <<'Q'
+import datetime, sqlite3, sys
+db = sqlite3.connect('file:%s?mode=ro' % sys.argv[1], uri=True); c = [x[1] for x in db.execute('pragma table_info(ZSHORTCUTRUNEVENT)')]
+for r in db.execute('select * from ZSHORTCUTRUNEVENT order by ZDATE desc limit 5'):
+    d = {k: v for k, v in zip(c, r) if v is not None and not isinstance(v, bytes) and k not in ('Z_ENT', 'Z_OPT', 'ZIDENTIFIER')}
+    d['ZDATE'] = (datetime.datetime(2001, 1, 1) + datetime.timedelta(seconds=d['ZDATE'])).strftime('%T'); print('  run', d)
+Q
+}
+lock1() {   # does a run end when the bank is left, and what happens to it when the phone is locked while it looks on?
+  home; echo "$(date +%T) left the bank"; runs; sleep 45; echo "$(date +%T)"; runs; bank open > /dev/null; sleep 5
+  go "shortcuts://run-shortcut?name=Eye&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 20; echo "$(date +%T) looks on"; runs
+  T=60 steps <<S
+lock
+S
+  shot u-0; echo "$(date +%T) locked"; sleep 40; shot u-1; runs
+  T=60 steps <<S
+lock
+wait 2
+app com.apple.springboard
+swipe up
+wait 2
+S
+  shot u-2; T=60 steps <<S
+home
+wait 1
+S
+  shot u-3; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 5; shot u-4; echo "$(date +%T) unlocked"; runs; spend v 1; runs; }
+
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1
