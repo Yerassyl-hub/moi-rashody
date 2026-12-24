@@ -1,0 +1,14 @@
+./run.sh: line 24: 20940 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+no ОК | OK
+no Отменить
+snap s-0
+./live.sh: line 375: 21051 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+Eye 1 b'bplist00' 295 actions -> 313
+permissions 0 values 0
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.apple.shortcuts.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "com.apple.shortcuts" failed. found nothing to terminate
+	found nothing to terminate
+./live.sh: line 375: 21387 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
