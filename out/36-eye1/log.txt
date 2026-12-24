@@ -1,0 +1,18 @@
+
+er  wheel    320 Dec 24 15:16 .
+er  wheel    672 Dec 24 15:15 ..
+er  wheel  35406 Dec 24 15:16 eye.shortcut
+er  wheel  22653 Dec 24 15:16 ghost.shortcut
+er  wheel  21858 Dec 24 15:16 hand.shortcut
+er  wheel  22998 Dec 24 14:58 raw.shortcut
+er  wheel  23382 Dec 24 15:16 store.shortcut
+er  wheel  22635 Dec 24 15:16 trig.shortcut
+er  wheel  35442 Dec 24 15:16 two.shortcut
+er  wheel  33720 Dec 24 15:16 whole.shortcut
+snap e-8
+./live.sh: line 9:  4256 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+sees «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+snap e-0
+tap Добавить | Настроить быструю команду | Set Up Shortcut | Add Shortcut  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+snap e-1
+snap e-9
