@@ -1,0 +1,4 @@
+warning: ONLY_ACTIVE_ARCH=YES requested with multiple ARCHS and no active architecture could be computed; building for all applicable architectures (in target 'Bank' from project 'Probe')
+install 0
+kz.yera.bank: 91597
+./live.sh: line 298: 91568 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
