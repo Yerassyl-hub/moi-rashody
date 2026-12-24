@@ -203,4 +203,16 @@ switch
 ls
 S
 }
-todo one1 one2 flip1 flip2 two1 both1 both2
+lib1() {   # «Медиатека», «Автоматизация»: one switch for a command with two triggers, or two?
+  out l-0; out l-1; T=600 steps <<S
+app com.apple.shortcuts
+ls
+patience 5
+tap Автоматизация | Автоматизации
+wait 1.5
+snap l-2
+switch
+ls
+S
+}
+todo one1 one2 flip1 flip2 lib1 two1 both1 both2
