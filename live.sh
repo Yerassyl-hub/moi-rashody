@@ -537,4 +537,49 @@ kill7() {   # the start by Kaspi ends «Подключить» before it has ans
 last8() {   # the whole way with the signed file of the last edition: the import, «Подключить», the start by the bank, two payments
   use > /dev/null; take eye Last l8; put l8; out l8-9; limit 20 xcrun simctl terminate "$ID" $BANK; greet Last l8; sleep 5; notice Last l8n; sleep 8; spend l8p 2; runs | head -3; }
 
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 kill7 last8
+names() {   # every command Shortcuts knows, the deleted ones too
+  python3 - "$(find "$DATA" -name Shortcuts.sqlite | head -1)" <<'Q'
+import sqlite3, sys
+db = sqlite3.connect('file:%s?mode=ro' % sys.argv[1], uri=True); c = [x[1] for x in db.execute('pragma table_info(ZSHORTCUT)')]
+for r in db.execute('select * from ZSHORTCUT order by Z_PK'):
+    d = dict(zip(c, r)); print('  name', {k: v for k, v in d.items() if v is not None and not isinstance(v, bytes) and (k in ('Z_PK', 'ZNAME', 'ZWORKFLOWID') or any(w in k for w in ('TOMB', 'DELET', 'HIDDEN', 'NORMAL', 'SOURCE', 'CONFLICT')))})
+Q
+}
+found() {   # found <command> <picture>: does the link find a command by its name? A start adds a run
+  local n; n=$(runs | head -1); go "shortcuts://run-shortcut?name=$1&input=text&text=$ADDR" 8; shot $2; if [ "$(runs | head -1)" = "$n" ]; then echo "$(date +%T) $2: NOT started"; return 1; else echo "$(date +%T) $2: started"; runs | head -1; fi; }
+twice3() {   # the same file once more over a command that works, and «Заменить»: does the link find it, at once, later, after the app was closed, after a restart?
+  names; out u-0; take eye Last u1; put u1; T=100 steps <<S
+app com.apple.shortcuts
+patience 6
+tap Заменить
+S
+  sleep 8; shot u-2; names; found Last u-3 && return; clean u-4; sleep 25; found Last u-5 && return; clean u-6; limit 20 xcrun simctl terminate "$ID" com.apple.shortcuts; sleep 3; found Last u-7 && return; clean u-8; rest; found Last u-9; names; }
+del1() {   # the other way: the old one is deleted by hand first, then the file is added again
+  limit 20 xcrun simctl terminate "$ID" $BANK; clean d-0; limit 20 xcrun simctl terminate "$ID" com.apple.shortcuts; sleep 2; limit 20 xcrun simctl launch "$ID" com.apple.shortcuts > /dev/null; sleep 5; T=200 steps <<S
+app com.apple.shortcuts
+patience 8
+snap d-1
+long Last
+wait 1
+snap d-2
+tap Удалить
+wait 2
+snap d-3
+try Удалить быструю команду | Удалить
+wait 3
+snap d-4
+S
+  names; take eye Last d5; put d5; sleep 5; shot d-6; names; found Last d-7; }
+twice4() {   # «Оставить обе»: what is the second one called, and which of the two does the link start?
+  limit 20 xcrun simctl terminate "$ID" $BANK; clean w-0; out w-1; take eye Last w2; put w2; T=100 steps <<S
+app com.apple.shortcuts
+patience 6
+tap Оставить обе
+S
+  sleep 8; shot w-3; names; found Last w-4; }
+kill8() {   # as kill7, with a command of its own: the start by the bank ends «Подключить» before it has answered
+  local a i; limit 20 xcrun simctl terminate "$ID" $BANK; clean k8-0; out k8-1; take eye Kill k8; put k8; out k8-9; bank open > /dev/null; sleep 4; a=$(lines); echo "$(date +%T) connect"; go "shortcuts://run-shortcut?name=Kill&input=text&text=$ADDR" 2
+  for i in $(seq 40); do kept | grep -q "Проба" && break; sleep 1; done; echo "$(date +%T) waiting for its start"; sleep 3; go "shortcuts://run-shortcut?name=Kill&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null
+  echo "$(date +%T) opened"; runs | head -3; await "$a" 420 k8q; came "$a" | cut -c1-300; allowed k8q; sleep 8; spend q 3; }
+
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 twice4
