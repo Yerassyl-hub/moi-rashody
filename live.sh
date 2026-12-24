@@ -401,4 +401,20 @@ tap Назад
 S
   sleep 10; pays k 2; }
 
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7 swap1 one4 watch4 pay4 more4
+swap2() { limit 20 xcrun simctl terminate "$ID" $BANK; clean s-0; swap Eye commands/eye.plist; }
+hello() {   # hello <command> <pictures> <seconds>: «Подключить», and the question answered once it is there
+  local a; a=$(lines); date +%T; go "shortcuts://run-shortcut?name=$1&input=text&text=$ADDR" 2; sleep $3; shot $2-0; ask $2 3; date +%T; came "$a"; sleep 5; came "$a"; allowed $2; }
+one5() { hello Eye c 100; }
+watch5() { look Eye f; }
+pay5() { pays g 1; }
+more5() { T=60 steps <<S
+app $BANK
+patience 5
+tap Назад
+S
+  sleep 10; pays k 2; }
+big1() {   # a screen of 89 items at every look, 800 in one message: does Apple let so much through?
+  swap2; bank rows80; sleep 4; hello Eye b 240; }
+big2() { look Eye e; pays m 1; }
+
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2 eye3 eye4 eye5 eye6 eye7 swap1 one4 watch4 swap2 one5 watch5 pay5 more5 big1 big2
