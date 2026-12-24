@@ -229,4 +229,20 @@ switch
 ls
 S
   base trig; grep -iE 'trigger' $P/new/trig.txt | grep -v ZDATA | head -20; }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2
+flip4() {   # the switch sits at the right end of the row
+  go 'shortcuts://open-shortcut?name=Trig' 4; T=600 steps <<S
+app com.apple.shortcuts
+xy 0.761 0.546
+wait 1.2
+xy 0.876 0.654
+wait 1.5
+snap s-0
+switch
+ls
+xy 0.761 0.546
+wait 1.2
+snap s-1
+ls
+S
+  base trig; grep -iE 'trigger' $P/new/trig.txt | grep -v ZDATA | head -30; }
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4
