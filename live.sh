@@ -631,4 +631,26 @@ for l in open(sys.argv[1], encoding='utf-8'):
     if d['m'] == 'POST' and d['t'] > '17:12': print(d['t'], b[:90])
 Q
 }
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 kill9 del2 said1 twice4 deny1
+idle() {   # until the walker has nothing old left to do: steps that took too long run on, and the next ones would be mixed up with them
+  local i t n=0; for i in $(seq 60); do t=$SECONDS; T=100 steps <<< "wait 0" > /dev/null; if [ -e $P/done ] && [ $((SECONDS - t)) -le 2 ]; then n=$((n + 1)); [ $n -ge 2 ] && return; else n=0; fi; done; echo "the walker is still busy"; }
+drop() {   # drop <command> <pictures>: deletes one command by hand, by «Выбрать» and the bin
+  idle; library $2-0; idle; T=900 steps <<S
+app com.apple.shortcuts
+patience 20
+tap Выбрать
+wait 1
+tap $1
+wait 1
+snap $2-1
+tap Удалить
+wait 2
+snap $2-2
+try Удалить быструю команду | Удалить
+wait 4
+snap $2-3
+S
+  idle; names; }
+del3() {   # two of one name: one is deleted, does the link find the other? Then that one too, and the file is added once more
+  drop Last x; found Last x-4; drop Last y; take eye Last y4; idle; put y4; idle; sleep 5; shot y-5; names; found Last y-6; }
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1 twice2 end1 last8 twice3 del1 kill8 kill9 del2 said1 twice4 deny1 del3
+newer || touch $P/quit
