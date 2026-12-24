@@ -1,0 +1,32 @@
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate kz.yera.bank.
+found nothing to terminate
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	The request to terminate "kz.yera.bank" failed. found nothing to terminate
+	found nothing to terminate
+./run.sh: line 24:  4929 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+STEPS DID NOT END
+2026-12-24 17:46:30.830 xcodebuild[95839:671671] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 17:47:26.044 xcodebuild[77042:847328] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[77679]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b4f0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ac0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+tap Добавить | Настроить быструю команду | Set Up Shortcut | Add Shortcut  ->  43 «Добавить» (33.33333333333333, 540.3333333333334, 17.000000000000007, 17.0)
+STEPS DID NOT END
+2026-12-24 17:46:30.830 xcodebuild[95839:671671] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 17:47:26.044 xcodebuild[77042:847328] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[77679]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b4f0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ac0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+./live.sh: line 9: 21339 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap x6-1
+sees «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+snap w2-0
+STEPS DID NOT END
+2026-12-24 17:46:30.830 xcodebuild[95839:671671] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-12-24 17:47:26.044 xcodebuild[77042:847328] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+objc[77679]: Class UIAccessibilityLoaderWebShared is implemented in both /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b4f0310) and /private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.D2xdpD/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10ac0c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+tap Добавить | Настроить быструю команду | Set Up Shortcut | Add Shortcut  ->  9 «Добавить» (24.0, 789.6666666666666, 354.0, 50.33333333333337)
+  name {'Z_PK': 1, 'ZHIDDENFROMLIBRARYANDSYNC': 0, 'ZHIDDENFROMWIDGET': 1, 'ZTOMBSTONED': 0, 'ZNAME': 'Eye', 'ZSOURCE': 'ShortcutSourceFilePublic', 'ZWORKFLOWID': 'A4D1858E-B0EC-456A-99C8-F193341AF33F'}
+  name {'Z_PK': 2, 'ZHIDDENFROMLIBRARYANDSYNC': 0, 'ZHIDDENFROMWIDGET': 1, 'ZTOMBSTONED': 0, 'ZNAME': 'Eye', 'ZSOURCE': 'ShortcutSourceFilePublic', 'ZWORKFLOWID': '319D93B4-F33A-443A-AD3C-CB3E5F234DF3'}
+  name {'Z_PK': 3, 'ZHIDDENFROMLIBRARYANDSYNC': 0, 'ZHIDDENFROMWIDGET': 1, 'ZTOMBSTONED': 0, 'ZNAME': 'Last', 'ZSOURCE': 'ShortcutSourceFilePublic', 'ZWORKFLOWID': 'EFCD661C-C322-4BD8-948B-8DEAF094462A'}
+  name {'Z_PK': 4, 'ZHIDDENFROMLIBRARYANDSYNC': 0, 'ZHIDDENFROMWIDGET': 1, 'ZTOMBSTONED': 0, 'ZNAME': 'Last', 'ZSOURCE': 'ShortcutSourceFilePublic', 'ZWORKFLOWID': 'E1A9A589-0667-469C-8D52-55C5AF04DEA0'}
+  name {'Z_PK': 5, 'ZHIDDENFROMLIBRARYANDSYNC': 0, 'ZHIDDENFROMWIDGET': 1, 'ZTOMBSTONED': 0, 'ZNAME': 'Kill', 'ZSOURCE': 'ShortcutSourceFilePublic', 'ZWORKFLOWID': '1A54D0F0-502D-4489-A3E8-4FCF7AF52BF2'}
+./live.sh: line 540: 24936 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+18:00:01 w-4: NOT started
