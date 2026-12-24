@@ -1,0 +1,177 @@
+56 tables
+ru.lproj | Turn on cellular data or use WLAN to access the Gallery. | Для доступа к Галерее включите сотовые данные или используйте WLAN.
+ru.lproj | Can Run When Locked | Может запускаться при заблокированном экране
+ru.lproj | You already have a shortcut or a home scene named “%@”. | У Вас уже есть быстрая команда или домашний сценарий с названием «%@».
+ru.lproj | Would you like to replace your shortcut? | Хотите заменить быструю команду?
+ru.lproj | Failed to enable automation | Автоматизация не включена
+ru.lproj | Add Shortcut | Добавить
+ru.lproj | You already have a shortcut named “%@”. | У Вас уже есть быстрая команда с названием «%@».
+ru.lproj | Turn on cellular data or use Wi-Fi to access the Gallery. | Для доступа к Галерее включите сотовые данные или используйте Wi‑Fi.
+ru.lproj | Running a shortcut from Services on macOS. The output will replace the selected text, if applicable. | При запуске быстрой команды из меню «Службы» в macOS. Если выбран какой‑либо текст, он будет заменен выходными данными.
+ru.lproj | Allow Running When Locked | Запуск при заблокированном экране
+ru.lproj | Always Allow | Разрешать всегда
+ru.lproj | Replace | Заменить
+ru.lproj | Enable | Включить
+ru.lproj | Enabled | Включено
+ru.lproj | Turn on Do Not Disturb when I open the TV app | Включать режим «Не беспокоить», когда я открываю приложение Apple TV
+ru.lproj | Turn on Work Focus and start Pomodoro timer | Включить фокусирование «Работа» и запустить таймер Pomodoro
+ru.lproj | Already In Use | Уже используется
+ru.lproj | No Alert (WFAlertEnabled) | Без предупреждения
+ru.lproj | To use this action, enable Apple Intelligence in Settings > Apple Intelligence & Siri. | Чтобы использовать это действие, откройте «Настройки» > «Apple Intelligence и Siri» и включите Apple Intelligence.
+ru.lproj | If enabled, the action will return a link to the image, and not its Imgur page. (WFImgurDirectLink) | Если этот параметр включен, действие вернет ссылку на изображение, а не страницу Imgur с ним.
+ru.lproj | Add ${WFCalendarItemTitle} to ${WFCalendarDescriptor} with ${WFAlertEnabled} | Добавить напоминание ${WFCalendarItemTitle} в ${WFCalendarDescriptor}, ${WFAlertEnabled}
+ru.lproj | Add ${WFCalendarItemTitle} with ${WFAlertEnabled} | Добавить напоминание «${WFCalendarItemTitle}», ${WFAlertEnabled}
+ru.lproj | Turn On | Включить
+ru.lproj | All Occurrences (ReplaceScope) | Все вхождения
+ru.lproj | First Occurrence (ReplaceScope) | Первое вхождение
+ru.lproj | If this option is enabled, and a URL is passed in, this action will fetch the title of the corresponding web page. (GetWebPageTitle) | Если этот параметр включен, то при передаче URL‑адреса это действие вернет название соответствующей веб‑страницы.
+ru.lproj | Configure %@ to enable this automation. | Чтобы включить эту автоматизацию, настройте параметр %@.
+ru.lproj | This is a destructive and permanent action. You will be asked to confirm before events are removed. | Это разрушительное и необратимое действие. Перед удалением событий от Вас потребуется подтверждение.
+ru.lproj | If enabled, Ulysses will re-open Shortcuts after adding the text to the sheet. | Если этот параметр включен, то после добавления текста на страницу приложение Ulysses снова откроет Быстрые команды.
+ru.lproj | Add ${WFCalendarItemTitle} to ${WFCalendarDescriptor} with ${WFAlertEnabled} ${WFAlertCondition} ${WFAlertPerson} | Добавить напоминание ${WFCalendarItemTitle} в ${WFCalendarDescriptor}, ${WFAlertEnabled} — ${WFAlertCondition} пользователю ${WFAlertPerson}
+ru.lproj | If this option is enabled, this action will get all the files inside of a folder, including its subfolders. (Recursive) | Если этот параметр включен, действие получит все файлы внутри папки, включая файлы в подпапках.
+ru.lproj | Low Power Mode will turn on or off with this Focus. | При включении этого фокусирования включится или выключится режим энергосбережения.
+ru.lproj | Who do you want to send it to? (WFSendEmailActionToRecipients) | Кому Вы хотите отправить?
+ru.lproj | When enabled, this action will delete files immediately, instead of moving to the Trash or Recently Deleted folder. (WFDeleteImmediatelyDelete) | Когда этот параметр включен, действие будет немедленно удалять файлы, не перемещая их в Корзину или в папку «Недавно удаленные».
+ru.lproj | Previously this shortcut was allowed to share %1$@ with “%2$@”. | Ранее этой быстрой команде было разрешено предоставлять приложению «%2$@» доступ к %1$@.
+ru.lproj | What server do you want to connect to? (WFInput) | Укажите сервер, к которому нужно подключиться.
+ru.lproj | Alert (WFAlertEnabled) | С предупреждением
+ru.lproj | Replace With (Parameter Label) | Заменить на
+ru.lproj | ${Operation} ${FocusModes} ${Enabled} until ${AssertionType} ${Time} | ${Enabled} фокусирование ${FocusModes} до ${AssertionType}: ${Time}
+ru.lproj | Allow Once | Разрешить один раз
+ru.lproj | This might allow “%1$@” to share this content with “%2$@” and potentially other websites. | При этом быстрая команда «%1$@» может получить разрешение делиться контентом с %2$@, а также, возможно, с другими сайтами.
+ru.lproj | When enabled, Shortcuts will ask for an administrator’s password and run the script as the root user. This is similar to using sudo on the command line. (RunAsRoot) | Если включить этот параметр, Быстрые команды будут запрашивать пароль администратора для запуска shell‑скриптов от имени пользователя root. Это подобно использованию sudo в командной строке.
+ru.lproj | Loop Forever (WFMakeGIFActionLoopEnabled) | Зациклить бесконечно
+ru.lproj | Hello (WFReplaceTextFind) | Привет!
+ru.lproj | Sound Recognition is not enabled. | Распознавание звуков не включено.
+ru.lproj | Add ${WFCalendarItemTitle} with ${WFAlertEnabled} ${WFAlertCondition} from ${WFAlertLocation} | Добавить напоминание «${WFCalendarItemTitle}», ${WFAlertEnabled} — ${WFAlertCondition} (уход из места: ${WFAlertLocation})
+ru.lproj | The email address to send from. This must be an email address that is set up in the Mail app. (WFSendEmailActionFrom) | Адрес e‑mail, с которого нужно отправить письмо. Должен являться адресом учетной записи e‑mail, настроенной в приложении «Почта».
+ru.lproj | Replace With (WFReplaceTextReplace) | Заменить на
+ru.lproj | Add ${WFCalendarItemTitle} to ${WFCalendarDescriptor} with ${WFAlertEnabled} ${WFAlertCondition} at ${WFAlertLocation} | Добавить напоминание ${WFCalendarItemTitle} в ${WFCalendarDescriptor}, ${WFAlertEnabled} — ${WFAlertCondition} (прибытие в место: ${WFAlertLocation})
+ru.lproj | Replace Existing Files (WFSaveFileOverwrite) | Заменить существующие файлы
+ru.lproj | To use this action, enable Apple Intelligence in System Settings > Apple Intelligence & Siri. | Чтобы использовать это действие, откройте «Системные настройки» > «Apple Intelligence и Siri» и включите Apple Intelligence.
+ru.lproj | Make sure your device has Location Services enabled and try again; turning WLAN on may help. | Убедитесь, что на устройстве включены Службы геолокации, и повторите попытку. Возможно, проблема исчезнет, если включить WLAN.
+ru.lproj | Outline Text (WFTextOutlineEnabled) | Контурный текст
+ru.lproj | Gets a public iCloud link to the file passed into the action. The specified file must already be uploaded to iCloud. | Получить общедоступную ссылку iCloud на файл, переданный действию. Указанный файл должен быть заранее выгружен в iCloud.
+ru.lproj | When enabled, any shortcut on your device can access and update this stored value. Otherwise, the value is only accessible within this shortcut. (WFStoredContentGlobalVal | Когда этот параметр включен, все быстрые команды на устройстве имеют доступ к этому сохраненному значению и могут изменять его. В ином случае это значение доступно только для этой быстрой команды.
+ru.lproj | This might allow “%1$@” to share content with “%2$@” and potentially other websites. | При этом быстрая команда «%1$@» может получить разрешение делиться контентом с %2$@, а также, возможно, с другими сайтами.
+ru.lproj | Sends the input to another device via DeskConnect. DeskConnect makes it easy to send web pages, documents, pictures, and anything else between your devices. | Отправить входные данные на другое устройство, используя DeskConnect. С помощью DeskConnect можно легко отправлять веб-страницы, документы, изображения и другие объекты с одного устройства на другое.
+ru.lproj | State (Enabled) | Состояние
+ru.lproj | If enabled, Ulysses will re-open Shortcuts after attaching. | Если этот параметр включен, то после добавления вложения приложение Ulysses снова откроет Быстрые команды.
+ru.lproj | Replace Existing Files (WFReplaceExisting) | Заменить существующие файлы
+ru.lproj | Replace (Parameter Label) | Заменить
+ru.lproj | If enabled, Ulysses will re-open Shortcuts after creating the new sheet. | Если этот параметр включен, то после создания страницы приложение Ulysses снова откроет Быстрые команды.
+ru.lproj | When enabled, Find Text is treated as a regular expression. (WFReplaceTextRegularExpression) | Если этот параметр включен, текст, указанный в «Найти текст», обрабатывается как регулярное выражение.
+ru.lproj | When disabled, the capitalization of letters is ignored. (WFReplaceTextCaseSensitive) | Если этот параметр выключен, наличие прописных букв в словах игнорируется.
+ru.lproj | Replace Tabs with Spaces (TransformMethod) | Заменить табуляторы пробелами
+ru.lproj | You already have a folder named “%@”. Please choose another name for this folder. | У Вас уже есть папка с именем «%@». Выберите другое имя для этой папки.
+ru.lproj | Make sure your device has Location Services enabled and try again; turning Wi-Fi on may help. | Убедитесь, что на устройстве включены Службы геолокации, и повторите попытку. Возможно, проблема исчезнет, если включить Wi‑Fi.
+ru.lproj | Limit (WFOnScreenContextLimitEnabled) | Ограничить
+ru.lproj | This is a destructive and permanent action. You will be asked to confirm before reminders are removed. | Это разрушительное и необратимое действие. Перед удалением напоминаний от Вас потребуется подтверждение.
+ru.lproj | Who do you want to send it to? (WFSendMessageActionRecipients) | Кому Вы хотите отправить?
+ru.lproj | Who do you want to send money to? (WFVenmoActionRecipients) | Кому Вы хотите отправить деньги?
+ru.lproj | If enabled, Bear will re-open Shortcuts after creating the new note. | Если этот параметр включен, то после создания заметки приложение Bear снова откроет Быстрые команды.
+ru.lproj | Night Vision Is Not Enabled | Ночное видение не включено
+ru.lproj | Run Immediately | Немедленный запуск
+ru.lproj | If there is already a photo album by this name, photos will be added to the existing album instead of creating a new one. (AlbumName) | Если фотоальбом с таким названием уже есть, фото будут добавлены в существующий альбом, а новый создан не будет.
+ru.lproj | Couldn’t find shortcut | Не удалось найти быструю команду
+ru.lproj | Previously this shortcut was allowed to share %1$@. | Ранее этой быстрой команде было разрешено предоставлять доступ к %1$@.
+ru.lproj | If enabled, the input images will be grouped into an album. Otherwise, the individual links will be returned. (WFImgurAlbum) | Если этот параметр включен, входные изображение будут объединены в альбом. В противном случае для каждого изображения будет возвращена отдельная ссылка.
+ru.lproj | ${Operation} ${FocusModes} ${Enabled} until ${AssertionType} ${Event} | ${Enabled} фокусирование ${FocusModes} до ${AssertionType}: ${Event}
+ru.lproj | You already have a Home scene named “%@”. Please choose another name for this shortcut. | У Вас уже есть домашний сценарий с названием «%@». Выберите другое название для этой быстрой команды.
+ru.lproj | Replace (TransformMethod) | Заменить
+ru.lproj | Add ${WFCalendarItemTitle} with ${WFAlertEnabled} ${WFAlertCondition} at ${WFAlertLocation} | Добавить напоминание «${WFCalendarItemTitle}», ${WFAlertEnabled} — ${WFAlertCondition} (прибытие в место: ${WFAlertLocation})
+ru.lproj | ${Operation} ${FocusModes} ${Enabled} | ${Enabled} фокусирование ${FocusModes}
+ru.lproj | Sets the behavior of the %@ app when the given Focus is enabled. | Настроить работу приложения «%@» на то время, когда включено указанное фокусирование.
+ru.lproj | Add ${WFCalendarItemTitle} with ${WFAlertEnabled} ${WFAlertCondition} ${WFAlertPerson} | Добавить напоминание «${WFCalendarItemTitle}», ${WFAlertEnabled} — ${WFAlertCondition} пользователю ${WFAlertPerson}
+ru.lproj | World (WFReplaceTextReplace) | Мир
+ru.lproj | When enabled, any repeats of an event in the future are also removed. (WFCalendarIncludeFutureEvents) | Если этот параметр включен, повторы события в будущем также будут удалены.
+ru.lproj | Replace Spaces with Tabs (TransformMethod) | Заменить пробелы табуляторами
+ru.lproj | Custom X-Success URL (WFXCallbackCustomSuccessURLEnabled) | Пользовательский URL X-Success
+ru.lproj | Limit results? (WFOnScreenContextLimitEnabled) | Ограничить результаты?
+ru.lproj | Replace ${WFReplaceTextFind} with ${WFReplaceTextReplace} in ${WFInput} (Parameter Summary) | Заменить ${WFReplaceTextFind} на ${WFReplaceTextReplace} в ${WFInput}
+ru.lproj | The text to be replaced. (WFReplaceTextFind) | Текст, который требуется заменить.
+ru.lproj | ${Operation} ${FocusModes} ${Enabled} until ${AssertionType} | ${Enabled} фокусирование ${FocusModes} до ${AssertionType}
+ru.lproj | Case Sensitive (WFReplaceTextCaseSensitive) | С учетом регистра
+ru.lproj | Audio Feedback Is Enabled | Аудиоотзыв включен
+ru.lproj | If a photo passed as input is already in the specified album, the photo will be duplicated. | Если фото, полученное из входных данных, уже есть в указанном альбоме, оно будет дублировано.
+ru.lproj | affix|case|comment|decode|dedupe|deentify|delist|detab|educate|encode|entab|entify|escape|indent|join|list|outdent|pop|regex|replace|shirt|simplify|sort|split|trim|uncomm | аффикс|регистр|закомментировать|декодировать|удалить дубликаты|удалить элементы|убрать форматирование списка|убрать табуляторы|обучить|кодировать|добавить табуляторы|добавить элементы|добавить символы перехода|добавить отступ|объединить|список|удалить отступ|p
+ru.lproj | Replace Text (Action Name) | Заменить текст
+ru.lproj | Custom Callback (WFXCallbackCustomCallbackEnabled) | Пользовательский Callback
+ru.lproj | Should there be an alert? (WFAlertEnabled) | Добавить оповещение?
+ru.lproj | Night Vision Is Enabled | Ночное видение включено
+ru.lproj | If enabled, Shortcuts will use a custom success callback URL. This is useful if the app you are calling uses placeholders in the x-success URL to pass output. (WFXCallbac | Если этот параметр включен, приложение «Быстрые команды» будет использовать пользовательский URL-адрес успешного обратного вызова. Удобно, если вызываемое приложение использует заполнители в URL-адресе x-success для передачи выходных данных.
+ru.lproj | If enabled, Bear will grab the images from the page. | Есть этот параметр включен, Bear перенесет изображения с веб-страницы в заметку.
+ru.lproj | TriggerEnablementLabel | Автоматизация
+ru.lproj | Regular Expression (WFReplaceTextRegularExpression) | Регулярное выражение
+ru.lproj | Add ${WFCalendarItemTitle} with ${WFAlertEnabled} ${WFAlertCondition} ${WFAlertCustomTime} | Добавить напоминание «${WFCalendarItemTitle}», ${WFAlertEnabled} — ${WFAlertCondition} в ${WFAlertCustomTime}
+ru.lproj | The text to replace all occurrences of Find Text. (WFReplaceTextReplace) | Текст, который заменит все вхождения текста, указанного для параметра «Найти текст».
+ru.lproj | When enabled, an evernote:// URL will be generated, suitable for opening the note in the Evernote app. (WFEvernoteShareInAppLink) | Если этот параметр включен, будет создан URL формата evernote:// для открытия заметки в Evernote.
+ru.lproj | Add ${WFCalendarItemTitle} to ${WFCalendarDescriptor} with ${WFAlertEnabled} ${WFAlertCondition} from ${WFAlertLocation} | Добавить напоминание ${WFCalendarItemTitle} в ${WFCalendarDescriptor}, ${WFAlertEnabled} — ${WFAlertCondition} (убытие из места: ${WFAlertLocation})
+ru.lproj | Find Text (WFReplaceTextFind) | Найти текст
+ru.lproj | Add ${WFCalendarItemTitle} to ${WFCalendarDescriptor} with ${WFAlertEnabled} ${WFAlertCondition} ${WFAlertCustomTime} | Добавить напоминание ${WFCalendarItemTitle} в ${WFCalendarDescriptor}, ${WFAlertEnabled} — ${WFAlertCondition} в ${WFAlertCustomTime}
+ru.lproj | Replaces all occurrences of the given text with other text. | Заменить все вхождения указанного текста другим текстом.
+ru.lproj | Turn this on if you want to open a callback URL that is not x-callback-url compliant and uses keys other than “x-success”, “x-error”, and “x-cancel”. (WFXCallbackCustomCa | Включите этот параметр, если хотите открыть URL обратного вызова, который не соответствует шаблону x-callback-url и задействует отличные от x-success, x-error и x-cancel ключи.
+ru.lproj | Fireplace | Камин
+ru.lproj | Turn On & Off | Включить и выключить
+ru.lproj | Turn On (Focus Mode) | Включить: %@
+ru.lproj | Turn On (System Setting) | Включить: %@
+ru.lproj | Turn On (System Setting, Subtitle) | Включить
+ru.lproj | Turn On %1$@ Until %2$@ Ends | %1$@ — включить до завершения события «%2$@»
+ru.lproj | Turn On (Alarm) | Включить: %@
+ru.lproj | Turn On (Focus Mode), with Focus appended | Включить фокусирование «%@»
+ru.lproj | Turn On %1$@ Focus Until %2$@ Ends | Включить фокусирование «%1$@», пока не завершится событие «%2$@»
+ru.lproj | Add Shortcut to Home Screen | Добавить быструю команду на экран «Домой»
+ru.lproj | The cellular plan you selected is not currently active. You can use the ‘Toggle Cellular Plan’ action to enable it before running this action. | Выбранный сотовый тариф в данный момент не активен. Чтобы включить его, перед запуском этого действия можно запустить действие «Включить или выключить сотовый тариф».
+ru.lproj | Enables or disables a cellular plan on this iPhone. | Включить или выключить сотовый тариф на этом iPhone.
+ru.lproj | Is Data Roaming Enabled | Роуминг данных включен
+ru.lproj | Transcription is not available on this device. Make sure that Siri or Dictation are enabled. | Расшифровка недоступна на этом устройстве. Убедитесь, что Siri или функция «Диктовка» включены.
+ru.lproj | When enabled, the battery charge limit will be reset to its previous value on the following day. | Если включить этот параметр, на следующий день лимит зарядки аккумулятора будет сброшен до предыдущего значения.
+ru.lproj | The extension for ‘%@’ is not enabled. To run this action, enable the extension in Settings > Apple Intelligence & Siri > Extensions. | Расширение для приложения «%@» не включено. Чтобы запустить выбранное действие, включите это расширение в разделе «Настройки» > «Apple Intelligence и Siri» > «Расширения».
+ru.lproj | The URL could not be opened. | Не удалось открыть URL-адрес.
+ru.lproj | Open App failed because the app could not be opened. | Произошел сбой действия «Открыть приложение», так как данное приложение не может быть открыто.
+ru.lproj | Cannot enable On Demand for multiple VPNs | Невозможно включить подключение по запросу для нескольких VPN.
+ru.lproj | Allow “%1$@” to send %2$@ in a message? | Разрешить быстрой команде «%1$@» отправить %2$@ в сообщении?
+ru.lproj | The amount you specified, %@, is above the maximum amount you are allowed to send. | Указанная Вами сумма (%@) больше максимально допустимой для отправки.
+ru.lproj | File already exists | Файл уже существует
+ru.lproj | You can use this action to fetch the current battery percentage, whether your device is plugged into a charger or is charging, or get the current battery charge limit if  | С помощью этого действия можно узнать, до какого уровня заряжен аккумулятор устройства, подключено ли к зарядному устройству и заряжается ли оно, а также узнать текущий лимит зарядки аккумулятора, если он задан.
+ru.lproj | File already exists. | Файл уже существует.
+ru.lproj | Calendar could not be opened. | Не удалось открыть календарь.
+ru.lproj | Allow “%1$@” to connect to the server(s) “%2$@” in Finder? | Разрешить быстрой команде «%1$@» подключиться к серверам (%2$@) в Finder?
+ru.lproj | Enable Dictation | Включить диктовку
+ru.lproj | You cannot enable On Demand for multiple VPNs at once. Make sure this action is using only one VPN as input. | Невозможно задать подключение по запросу для нескольких VPN одновременно. Убедитесь, что это действие применяется только к одному VPN.
+ru.lproj | The person you are trying to send money to doesn’t have an account set up with %@. | У пользователя, которому Вы отправляете деньги, нет учетной записи в %@.
+ru.lproj | Allow “%1$@” to send %2$@ in an email? | Разрешить быстрой команде «%1$@» отправить %2$@ в электронном письме?
+ru.lproj | It took too long to connect to the specified device. | Подключение к указанному устройству заняло слишком много времени.
+ru.lproj | Allow “%1$@” to send data to %2$@? | Разрешить быстрой команде «%1$@» отправить данные сервису «%2$@»?
+ru.lproj | When enabled, the input will only be copied locally, and will not be shared to other devices via Handoff. (WFLocalOnly) | Если этот параметр включен, входные данные будут скопированы только на текущем устройстве и не будут оправлены на другие устройства через Handoff.
+ru.lproj | A shared link already exists. | Общая ссылка уже существует.
+ru.lproj | When enabled, all of the items in the list will start out selected when Choose from List is presented. (WFChooseFromListActionSelectAll) | Если этот параметр включен, все объекты списка будут выбраны в начале выполнения действия «Выбрать из списка».
+ru.lproj | Speech recognition is not currently available. You may need to connect to the Internet. | Распознавание речи в данный момент недоступно. Возможно, отсутствует подключение к интернету.
+ru.lproj | Folder already exists | Папка уже существует
+ru.lproj | Allow “%1$@” to send %2$@ to “%3$@”? | Разрешить быстрой команде «%1$@» отправить этот контент (%2$@) на %3$@?
+ru.lproj | Allow “%1$@” to send %2$@ with AirDrop? | Разрешить быстрой команде «%1$@» отправить %2$@ через AirDrop?
+ru.lproj | Allow “%1$@” to send a %2$@ message? | Разрешить быстрой команде «%1$@» отправить сообщение %2$@?
+ru.lproj | No calendar event was provided. Please provide a calendar event to enable Do Not Disturb for that duration. | Событие календаря не указано. Укажите событие календаря, на время которого требуется включить режим «Не беспокоить».
+ru.lproj | Allow “%1$@” to send %2$@ in a %3$@ message? | Разрешить быстрой команде «%1$@» отправить %2$@ в сообщении %3$@?
+ru.lproj | When enabled, multiple items may be chosen from the list. (WFChooseFromListActionSelectMultiple) | Если этот параметр включен, из списка можно выбрать несколько объектов.
+ru.lproj | This action uses a model provided by the ‘%@’ extension. To run this action, enable Personal Siri in Settings > Apple Intelligence & Siri, then enable the extension for t | Для этого действия используется модель, предоставленная расширением «%@». Чтобы выполнить это действие, включите персонализацию Siri: выберите «Настройки» > «Apple Intelligence и Siri», а затем включите расширение для этого приложения.
+ru.lproj | Health access to %@ is off. You can turn on health data categories in the Health app. | У приложения «Здоровье» нет доступа к данным следующего типа: %@. Категории медданных можно включить в приложении «Здоровье».
+ru.lproj | When enabled, the event takes place over an entire day and time is ignored. (WFCalendarItemAllDay) | Если этот параметр включен, событие займет весь день без указания конкретного времени начала и окончания.
+ru.lproj | Allow “%1$@” to send %2$@ to GIPHY? | Разрешить быстрой команде «%1$@» отправить %2$@ в GIPHY?
+ru.lproj | The amount you specified, %@, is below the minimum amount you are allowed to send. | Указанная Вами сумма (%@) меньше минимально допустимой для отправки.
+ru.lproj | Your account does not have enough money to send the payment. | Для отправки платежа недостаточно средств на счету.
+ru.lproj | Is On Demand Enabled (Content Property Name) | Подключение по запросу включено
+ru.lproj | Allow “%1$@” to connect to “%2$@”? | Разрешить быстрой команде «%1$@» подключиться к %2$@?
+ru.lproj | Make sure that “Allow JavaScript from Apple Events” is enabled in the Develop menu in Safari. The Develop menu can be enabled in the Advanced section of Safari’s Preferen | Убедитесь, что в меню «Разработка» в Safari включен параметр «Разрешить событиям Apple Events выполнять JavaScript». Отображение меню «Разработка» можно включить в разделе «Дополнения» в Настройках Safari.
+ru.lproj | Allow “%1$@” to send an email? | Разрешить быстрой команде «%1$@» отправить электронное письмо?
+ru.lproj | In order to use this action, enable Dictation in Keyboard Settings. | Чтобы использовать это действие, включите Диктовку в настройках клавиатуры.
+ru.lproj | Could not get a link to this file because it must already be uploaded to iCloud. | Не удалось получить ссылку на этот файл, так как он, скорее всего, уже выгружен в iCloud.
+ru.lproj | Allow “%1$@” to send a message? | Разрешить быстрой команде «%1$@» отправить сообщение?
+ru.lproj | Cannot send messages. iMessage may not be enabled. | Не удается отправить сообщения. Возможно, служба iMessage выключена.
+ru.lproj | Generating a new key will replace the existing key used by Shortcuts on this device, which may cause servers to reject connections until you share the new public key with | При создании нового ключа будет заменен текущий ключ, используемый Быстрыми командами на этом устройстве. В результате этого сервера могут отказывать Вашему устройству в подключении, пока Вы не отправите им новый открытый ключ.
+
+Вы действительно хотите заменит
+ru.lproj | This form will be sent in a way that is not secure. Are you sure you want to send it? | Эта веб-форма будет отправлена небезопасным способом. Вы действительно хотите ее отправить?
+ru.lproj | Replace SSH Key | Заменить ключ SSH
+ru.lproj | The camera is already in use. | Камера уже используется.
