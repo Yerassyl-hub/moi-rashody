@@ -181,4 +181,15 @@ S
 two1() { out g-8; take ghost Ghost g; put g; }
 both1() { out b-8; take whole Both b; put b; }
 both2() { bank open; connect k; }
-todo one1 one2 two1 both1 both2
+flip1() {   # is the grey line «Автоматизация выключена» itself a button?
+  T=600 steps <<S
+app com.apple.shortcuts
+patience 6
+tap Автоматизация выключена
+wait 1.5
+snap p-0
+ls
+switch
+S
+}
+todo one1 one2 flip1 two1 both1 both2
