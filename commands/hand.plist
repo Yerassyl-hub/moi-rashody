@@ -57,6 +57,8 @@
 	<string>900</string>
 	<key>WFWorkflowOutputContentItemClasses</key>
 	<array/>
+	<key>WFWorkflowTriggers</key>
+	<array/>
 	<key>WFWorkflowTypes</key>
 	<array>
 		<string>ActionExtension</string>
