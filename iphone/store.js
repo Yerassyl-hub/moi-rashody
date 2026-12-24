@@ -90,7 +90,8 @@ self.Store = (() => {
    * Сообщение от команды: записывает трату один раз, сколько бы раз и какими путями оно ни пришло.
    * what: new — записана; same — та же оплата уже пришла другой дорогой; more — похоже на прежнюю, но если это ещё одна, её запишет нажатие;
    * sum — нужна сумма; again — это сообщение уже было;
-   * test — команду запустили руками; probe — проверка из приложения; skip — не трата.
+   * test — команду запустили руками; probe — проверка из приложения; skip — не трата, а если это пришли деньги, то got — сколько и от кого,
+   * и если слов об этом не было, more — трата, которую запишет нажатие.
    */
   const receive = msg => work('readwrite', async s => {
     const at = msg.time ? msg.time * 1000 : Date.now(), seen = await kv(s, 'seen', []), was = seen.find(x => x[0] === msg.id);
@@ -105,7 +106,11 @@ self.Store = (() => {
     if (!raw.paper) await s.put('kv', { k: 'real', v: at });                  // чек приходит из «Поделиться» и об автоматизации ничего не говорит
 
     const p = raw.screen ? Catch.screen(raw.body, raw.before, at) : raw.paper ? Catch.receipt(raw.body, at) : Catch.parse(raw), t = p.t || at;
-    if (p.no) { await remember(''); await log(s, at, p.no, p.hide ? '…' : Catch.mask(text, p.a)); return { what: 'skip', no: p.no, paper: raw.paper }; }
+    if (p.no) {
+      await remember(''); await log(s, at, p.no, p.hide ? '…' : Catch.mask(text, p.a));
+      const m = p.maybe, more = m && m.a ? { ...BLANK, id: 'n' + at.toString(36) + msg.id, t: at, d: day(at), a: m.a, k: m.k, w: m.w, src: m.src, u: at } : null;
+      return { what: 'skip', no: p.no, paper: raw.paper, got: p.got && !raw.paper ? { a: p.a, w: p.w, back: /верну/.test(p.no) } : null, more };
+    }
     const before = raw.screen && !(p.id && await s.get('tx', 'r' + p.id)) && await shown(s, p, raw, at);
     if (before && before.what === 'two') { await remember(before.id); await log(s, at, 'та же оплата', Catch.mask(text, p.a)); const tx = await s.get('tx', before.id); return { what: 'again', tx, cat: tx && named(tx.c), need: tx ? null : { w: p.w } }; }
     if (!p.a) {

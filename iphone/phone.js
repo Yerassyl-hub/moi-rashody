@@ -31,6 +31,21 @@
     wal.forEach(mem);                                                       // правки, сделанные, пока база читалась
   });
 
+  /**
+   * До версии 1.3 пришедшие деньги иногда записывались как трата. Слова каждого уведомления остались в журнале, поэтому такие записи находим и один раз
+   * помечаем «Не трата». Если о том, кто кому платил, слов не было, а человек уже отметил категорию, верим ему.
+   */
+  function takeBack() {
+    if (M.kv.tookBack) return;
+    const wrong = [];
+    for (const e of M.log) {
+      if (e.r !== 'записано' || /^\[/.test(e.s)) continue;
+      const p = Catch.parse(Catch.unpack({ text: e.s })), t = p.got && [...M.tx.values()].find(t => t.t === e.t && t.a === p.a && !t.x && ['kaspi', 'note', 'wallet'].includes(t.src));
+      if (t && (!p.maybe || !t.c)) wrong.push(['tx', { id: t.id, x: 1, c: '', u: Date.now() }]);
+    }
+    write(...wrong, ['kv', 'tookBack', 1]).then(badge);
+  }
+
   /* ---------- что спросить ---------- */
   const auto = t => ['wallet', 'kaspi', 'note', 'check', 'screen'].includes(t.src), asked = () => M.kv.asked || [];
   const came = t => t.src === 'check' ? Math.max(t.t, t.u || 0) : t.t;       // чек бывает и вчерашний, а спросить о нём надо сейчас
@@ -96,13 +111,13 @@
     if (reg.waiting) fresh(reg.waiting);
     reg.addEventListener('updatefound', () => { const w = reg.installing; w && w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) fresh(w); }); });
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    badge();
+    badge(); hide('skip');
     await check();
   }
   document.addEventListener('visibilitychange', async () => {
     if (document.hidden) { const g = box(GO); if (g && !g.left) { g.left = Date.now(); box(GO, g); } return; }
     await refresh(); tell('resume'); IPHONE.tick();
-    if (reg) reg.update().catch(() => {});
+    if (reg) { hide('skip'); reg.update().catch(() => {}); }
   });
   dark.addEventListener('change', () => tell('resume'));
 
@@ -149,5 +164,5 @@
     ready() { start().catch(e => oops(e && e.stack || e)); },
   };
   window.Android = new Proxy(api, { get: (o, k) => o[k] || (() => {}) });
-  window.Phone = { V, allow, may, stage, get kv() { return M.kv; }, get log() { return M.log; }, set: (k, v) => write(['kv', k, v]), wake: async () => { await refresh(); }, start: refresh };
+  window.Phone = { V, allow, may, stage, get kv() { return M.kv; }, get log() { return M.log; }, set: (k, v) => write(['kv', k, v]), wake: async () => { await refresh(); }, start: async () => { await refresh(); takeBack(); } };
 })();

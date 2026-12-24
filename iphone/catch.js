@@ -6,7 +6,7 @@
 self.Catch = (() => {
   const re = (s, f = 'iu') => new RegExp(s, f);
   const NUM = "(\\d{1,3}(?:[ ,.'’]\\d{3})+(?!\\d)(?:[.,]\\d{1,2}(?!\\d))?|\\d+(?:[.,]\\d{1,2}(?!\\d))?)";
-  const NOT = "(?<![\\d.,:*•№#'’+-])";                                      // хвост карты, время и телефон — не сумма
+  const NOT = "(?<![\\d.,:*•№#'’]|[\\p{L}\\d][+−–-])";                       // хвост карты, время и телефон — не сумма
   const TENGE = '(?:₸|〒|тг(?!\\p{L})\\.?|тнг(?!\\p{L})|тенге|теңге|kzt(?!\\p{L})|[tт](?![\\p{L}\\d]))';
   const AFTER = re(NOT + NUM + ' ?' + TENGE, 'giu'), BEFORE = re('(?:₸|〒|kzt|тенге) ?' + NUM + '(?!\\d)', 'giu');
   const OTHER = '(?:[$€£¥₽₺₴₾]|us\\$|usd|eur|rub|rur|gbp|try|aed|cny|uzs|kgs|thb|gel|руб(?:\\.|ля|лей|ль)?)(?!\\p{L})';
@@ -16,21 +16,22 @@ self.Catch = (() => {
   const SECRET = re('код подтвержд|никому не|ваш код|код для|одноразов|растау коды|ешкімге|verification|one-time');
   const FAILED = re('отклон|недостаточно|не прош|не выполн|не удалось|не принят|отказ|қате|бас тарт|қабылданбады|declined|insufficient|failed');
   const REFUND = re('возврат|возвращ|отмен[ае]|қайтар|refund|reversal');
-  const INCOME = re('пополнен|поступ|зачисл|получен|вам перев|вам отправ|перевод[\\d ₸.,:]*от |толықт|түсті|received');
-  const BONUS = re('к[эе]шб[эе]к|cashback|бонус');
   const SPEND = re('покупк|оплат|оплач|списан|платеж|сатып ал|төле|purchase|payment|paid|spent|алақан|alaqan');
   const TRANSFER = re('перевод|перевели|аударым|transfer');
   const CASH = re('снят|банкомат|наличн|қолма-қол|atm(?!\\p{L})');
   const PALM = re('алақан|алакан|alaqan|ладон');
   const AD = re('акци[яи]|скидк|скидо|одобрен|рассрочк|кредит|розыгрыш|выигра|успей|только сегодня|подарк|промокод|бесплатн|жеңілдік|несие');
-  const BILL = re('к оплате|нужно оплатить|оплатите|не оплачен|счет на оплату|выстав|просит|запрос');          // счёт ещё не оплачен
   const DIRECT = re('(?:покупка|оплата|оплачено|списание|списано|плат[её]ж|перевод|снятие(?: наличных)?|сатып алу|төлем)(?: на сумму)?[: ]+' + NUM + ' ?' + TENGE);
   const FROM = re('(?:^| )(?:от|до|за|по|всего|только|свыше|более|на)$');
-  const BALANCE = re('(?:доступн|остаток|остал|баланс(?!а)|қалды|қалдық|дост\\.|available|balance).*$');
+  const BALANCE = re('(?:доступн|остаток|остал|баланс(?!а)|қалды|қалдық|қолжетімді|дост\\.|available|balance).*$');
+  const LEFT = re('(?:доступн|остаток|остал|баланс(?!а)|қалды|қалдық|қолжетімді|дост\\.|available|balance)\\S*(?: [^\\s\\d]+){0,4}[: ]*' + NUM + ' ?' + TENGE);
   const LEAD = re('^(?:kaspi\\.kz|kaspi gold|kaspi pay|kaspi|wallet|кошел[её]к|apple pay)[\\s:.,·—–-]*');
+  const SAID = re('(?<!\\p{L})(?:сообщение|комментарий|хабарлама): .*$');        // что написал сам отправитель
+  const PLUS = /(?:^|[\s(,.:;·|])[+＋] ?$/, GIFT = re('бонус|к[эе]шб[эе]к|cashback');
+  const NAME = /(?<![\p{L}«"'’-])\p{Lu}[\p{L}…'’-]+(?: \p{Lu}[\p{L}…'’-]+){0,2} \p{Lu}\.(?!\p{L})/u, FIRM = re('(?<!\\p{L})(?:ип|тоо|ао|жк|жшс|ip|too|llp)(?!\\p{L})');
   const VERB = re('(?<!\\p{L})(?:покупка|оплата|оплачено|списание|списано|плат[её]ж|перевод|снятие(?: наличных)?|сатып алу|төлем|вы оплатили|вы заплатили|оплатили|успешно|на сумму|purchase|payment|kaspi(?= (?:алақан|alaqan))|төленді|арқылы|по|через|алақаном|алақан|алакан|alaqan|ладонью|ладони)(?!\\p{L})[\\s:.]*', 'giu');
   const START = re('^(?:' + VERB.source + ')+');
-  const GENERIC = re('^(?:kaspi(?:\\.kz| gold| bank| pay| red| алақан| alaqan)?|wallet|кошел[её]к|apple ?pay|уведомление|notification|покупка|оплата|оплачено|списание|плат[её]ж|перевод|операция|успешно|карта|kz|gold|visa|mastercard|debit|credit|transaction|транзакция)?$');
+  const GENERIC = re('^(?:kaspi(?:\\.kz| gold| bank| pay| red| алақан| alaqan)?|wallet|кошел[её]к|apple ?pay|уведомление|notification|покупка|оплата|оплачено|списание|плат[её]ж|перевод|операция|успешно|карта|карту другого банка|kz|gold|visa|mastercard|debit|credit|transaction|транзакция)?$');
   const PLACE = '(?:в|у|на|от|для|at|to)';
   const WALLET = re('wallet|кошел|passbook|apple ?pay|transaction|транзакц');
 
@@ -41,9 +42,12 @@ self.Catch = (() => {
     const f = s.match(/[.,](\d{1,2})$/), w = (f ? s.slice(0, f.index) : s).replace(/[.,]/g, '');
     return w.length > 10 ? 0 : +w * 100 + (f ? +f[1].padEnd(2, '0') : 0);
   }
-  /** Первая сумма в тенге: где стоит и сколько. */
-  function amount(s) {
-    for (const r of [AFTER, BEFORE]) for (const m of s.matchAll(r)) { const a = value(m[1]); if (a) return { a, from: m.index, to: m.index + m[0].length }; }
+  /** Первая сумма в тенге: где стоит и сколько. С плюсом бывают бонусы, а в уведомлении — и сами деньги, тогда they: true. */
+  function amount(s, signed) {
+    for (const r of [AFTER, BEFORE]) for (const m of s.matchAll(r)) {
+      const a = value(m[1]), from = m.index, to = from + m[0].length, plus = PLUS.test(s.slice(0, from));
+      if (a && (!plus || signed && !GIFT.test(s.slice(Math.max(0, from - 25), to + 15)))) return { a, from, to, plus };
+    }
     return null;
   }
   const foreign = s => { for (const r of FOREIGN) { const m = s.match(r); if (m && value(m[1])) return m[0].trim(); } return ''; };
@@ -58,9 +62,47 @@ self.Catch = (() => {
   const place = s => tidy(s.replace(/\s+/g, ' ').trim().replace(re('^' + PLACE + '(?:\\s+|$)'), '').replace(re('(?:^|\\s)' + PLACE + '$'), ''));
   const generic = s => GENERIC.test(s.replace(/[*•·.\d]{2,}|\d+/g, ' ').replace(/[\s,.:;·—–-]+$/, '').replace(/\s+/g, ' ').trim());
 
+  /* ---------- кому пошли деньги ---------- */
+  /** Слова те же, что у Android (Push.java, раздел push в rules.json): совпадение сверяет catch.test.cjs. */
+  const WORDS = {
+    own: 'между своими сч|(?:на|пополнение) (?:kaspi )?депозит|өз шоттар',
+    sure: [
+      ['out', '(?<!\\p{L})(?:вы (?:успешно )?(?:перевели|отправили|оплатили|заплатили|купили|сняли|потратили|приобрели)(?!\\p{L})|исходящ|списан|(?:аудар|жібер|төле)(?:дыңыз|діңіз)|сатып алдыңыз)'],
+      ['in', '(?<!\\p{L})(?:(?:вам(?: \\S+){0,3}? (?:перев|отправ|присл|пришл|пришел|поступ|зачисл|начисл|верн|внес|полож)|вы получили)(?!\\S*(?: \\S+){0,4}? (?:бонус|к[эе]шб|cashback|\\d+ ?б(?!\\p{L})))|(?:перевел|отправил|прислал|пополнил|вернул|скинул|закинул|зачислил|перечислил)(?:а|\\(а\\))?(?!\\p{L})|входящ|отправитель|от кого|от клиента|плательщик|сізге|аударым алдыңыз|(?:payment|transfer|money)(?: \\S+)? (?:received|from)|sent you)'],
+      ['in', '(?<!ваш |ваша |ваши )(?<!\\p{L})(?:перевод|оплата|платеж|деньги|средства|сумма)(?: (?!бонус|к[эе]шб)[^\\s.!;]+){0,4}? (?:поступил|получен|зачислен|пришл|пришел|на ваш\\p{L}? (?:счет|карт|kaspi|gold))'],
+      ['in', '(?:₸|〒|тг|тенге|теңге|kzt|перевод|пополнение|оплата|платеж)[^\\p{L}\\d]{0,6}(?<!\\p{L})от(?!\\p{L})[: ]+(?![\\d: ]|имени)'],
+      ['out', '(?<!\\p{L})ваш\\p{L}* (?:перевод|платеж|оплат|покупк|заказ)|аударымыңыз|төлеміңіз|получатель|кому:'],
+      ['out', 'перевод(?: \\S+){0,5}? (?:на (?:карт|номер|счет|телефон)|клиенту|в (?:\\S+ )?(?:банк|bank)|в (?:halyk|халык|бцк|bcc|jusan|жусан|alatau|алатау|forte|форте|freedom|фридом|bereke|береке|сбер|eurasian|евразийск|отбасы)|за границу|отправлен|выполнен|исполнен|совершен)'],
+    ],
+    in: 'пополн|поступ(?:ил|лен|ае|аю)|зачисл|получен|получил|внесен|внесли|внесение|пришл|пришел|начислен|возврат|возвращ|к[эе]шб[эе]к|cashback|бонус(?:ы|ов)|зарплат|стипенд|пенси|пособи|вознагражден|выплат(?!\\S* (?:по )?(?:кредит|рассрочк|займ))|жалақы|толықтыр|түсті|түсім|келді|кіріс|received|incoming|credited|deposited|refund|top(?:ped)?[ -]?up',
+    out: 'покупк|оплат|оплач|платеж(?!и)|потрач|снят|сниман|сатып ал|төле|алақан|алакан|alaqan|purchase|payment|paid|spent|withdraw',
+    service: '(?<!\\p{L})(?:onay|онай|beeline|билайн|activ|актив|kcell|tele2|теле2|altel|алтел|izi|steam|olx|kolesa|krisha|транспортн\\p{L}*|мобильной связи|баланса телефона)(?!\\p{L})',
+    transfer: 'перевод|перевели|аударым|transfer',
+    bill: 'к оплате|нужно оплатить|оплатите|не оплачен|счет на оплату|выстав|просит|запрос|төлеуге шот',
+    remind: 'напомина|не забудьте|завтра|предстоящ|пополните|внесите|срок (?:оплаты|платежа)|дата платежа|ежемесячн\\S* платеж|просроч|задолженн|еске салу|ескерту|ұмытпаңыз',
+    done: 'списан|(?<!не )оплачен|принят|исполнен|проведен|прошел|успешно|сәтті',
+  };
+  const W = { ...Object.fromEntries(Object.keys(WORDS).filter(k => k !== 'sure').map(k => [k, re(WORDS[k])])), sure: WORDS.sure.map(([to, r]) => [to === 'in' ? 1 : -1, re(r)]) };
+  /**
+   * to: 1 — пришли человеку, −1 — ушли от него, 0 — между его счетами. Решает то слово, которое стоит раньше: дальше бывают остаток, совет и реклама.
+   * О переводах своим клиентам Kaspi отправителю уведомлений не присылает (guide.kaspi.kz, q12517), поэтому «Перевод 5 000 ₸ Айдос Б.» без других слов — это пришло,
+   * но sure: false, и человек может поправить.
+   */
+  function came(text, plus) {
+    const s = text.replace(/ё/g, 'е').replace(/Ё/g, 'Е'), at = r => { const i = s.search(r); return i < 0 ? Infinity : i; };
+    if (W.own.test(s)) return { to: 0, sure: true };
+    const said = W.sure.find(([, r]) => r.test(s)), i = at(W.in), o = at(W.out);
+    if (said) return { to: said[0], sure: true };
+    if (i < o) return { to: /^пополн/i.test(s.slice(i)) && W.service.test(s) ? -1 : 1, sure: true };
+    if (o < Infinity) return { to: -1, sure: true };
+    if (plus) return { to: 1, sure: true };
+    return { to: W.transfer.test(s) || NAME.test(s) && !FIRM.test(s) ? 1 : -1, sure: false };
+  }
+
   /**
    * m: { app, title, sub, body } — что прислала команда на айфоне. Не всё бывает заполнено.
    * Ответ: { a, w, k, src } — трата; a = 0 и f — сумма не в тенге или не названа, её спросит приложение; { no: почему } — не трата.
+   * Если деньги пришли человеку, есть и got: true, а когда слов об этом не было — ещё maybe: трата, которую он запишет сам, если мы ошиблись.
    */
   function parse(m) {
     const app = clean(m.app), lines = [m.title, m.sub, ...String(m.body ?? '').split(/[\r\n]+/)].map(clean).filter(Boolean);
@@ -68,33 +110,39 @@ self.Catch = (() => {
     if (!all) return { no: 'пусто' };
     if (SECRET.test(all)) return { no: 'код', hide: true };
     if (FAILED.test(all)) return { no: 'оплата не прошла' };
-    const cut = lines.map(s => s.replace(LEAD, '').replace(BALANCE, '').trim());
-    let at = -1, sum = null;
-    for (let i = 0; i < cut.length && !sum; i++) if ((sum = amount(cut[i]))) at = i;
+    const whole = lines.map(s => s.replace(LEAD, '').replace(SAID, ''));
+    let cut = whole.map(s => s.replace(BALANCE, '').trim()), at = -1, sum = null;
+    const find = () => { for (let i = 0; i < cut.length && !sum; i++) if ((sum = amount(cut[i], true))) at = i; return sum; };
+    if (!find() && lines.some(s => BALANCE.test(s))) { const l = whole.map(s => s.replace(LEFT, ' ').trim()); if (l.some(s => amount(s, true))) { cut = l; find(); } }      // остаток стоит раньше самой оплаты
     // «Кошелёк» передаёт место и сумму по отдельности, сумма бывает и просто числом.
     const last = cut[cut.length - 1], bare = !sum && cut.length > 1 && BARE.test(last) ? value(last.match(BARE)[1]) : 0;
     if (bare) { sum = { a: bare, from: 0, to: last.length }; at = cut.length - 1; }
     const says = SPEND.test(all) || TRANSFER.test(all) || CASH.test(all);
     const wallet = WALLET.test(app) || (!/kaspi/i.test(app) && !says && !/kaspi/i.test(all) && cut.length > 1 && cut.length < 5);
 
-    let line = '', w = '';
+    const f = sum ? '' : foreign(cut.join(' ')), line = sum ? cut[at] : '', before = sum ? line.slice(0, sum.from).trim() : '';
+    if (!sum && !(f && (says || wallet)) && !(wallet && lines.length && WALLET.test(app))) return { no: 'суммы нет' };
+    let w = '';
     if (sum) {
-      line = cut[at];
-      const before = line.slice(0, sum.from).trim();
-      if (REFUND.test(all) || ((INCOME.test(all) || BONUS.test(all)) && !SPEND.test(all))) return { no: 'деньги пришли', a: sum.a };
-      if (!wallet) {
-        if (BILL.test(all) && !DIRECT.test(line)) return { no: 'счёт ещё не оплачен', a: sum.a };
-        if (AD.test(all) && !DIRECT.test(line)) return { no: 'похоже на рекламу', a: sum.a };
-        if (!says && (FROM.test(before) || /[!?%]/.test(all) || all.length > 140)) return { no: 'похоже на рекламу', a: sum.a };
-      }
       w = place(line.slice(sum.to).replace(/^[\s,.:;·—–-]+/, '').replace(START, ''));
       if (generic(w)) w = place(before.replace(VERB, ' '));
     }
-    const f = sum ? '' : foreign(all);
-    if (!sum && !(f && (says || wallet)) && !(wallet && lines.length && WALLET.test(app))) return { no: 'суммы нет' };
     if (generic(w)) w = cut.map((s, i) => i === at ? '' : place(s.replace(VERB, ' ').replace(f || '\0', ''))).find(s => s && !generic(s)) || '';
     const k = PALM.test(all) ? 'palm' : CASH.test(all) ? 'cash' : TRANSFER.test(all) && !wallet ? 'transfer' : wallet ? 'apple' : 'card';
-    return { a: sum ? sum.a : 0, w, k, src: wallet ? 'wallet' : /kaspi/i.test(app + ' ' + all) || says ? 'kaspi' : 'note', f };
+    const p = { a: sum ? sum.a : 0, w, k, src: wallet ? 'wallet' : /kaspi/i.test(app + ' ' + all) || says ? 'kaspi' : 'note', f };
+
+    if (REFUND.test(all)) return { no: 'деньги вернулись', a: p.a, got: true, w: '' };
+    if (WALLET.test(app)) return p;                                         // автоматизация Wallet бывает только об оплате
+    if (sum && W.bill.test(all) && !DIRECT.test(line)) return { no: 'счёт ещё не оплачен', a: p.a };
+    if (sum && !wallet) {
+      if (W.remind.test(all) && !W.done.test(all)) return { no: 'напоминание об оплате', a: p.a };
+      if (AD.test(all) && !DIRECT.test(line)) return { no: 'похоже на рекламу', a: p.a };
+    }
+    const say = cut.filter(Boolean).join('\n'), c = came(say, sum && sum.plus), from = (say.match(NAME) || [''])[0];
+    if (!c.to) return { no: 'перевод между своими счетами', a: p.a };
+    if (c.to > 0 && c.sure) return { no: 'деньги пришли', a: p.a, got: true, w: from };
+    if (sum && !wallet && !says && (FROM.test(before) || /[!?%]/.test(all) || all.length > 140)) return { no: 'похоже на рекламу', a: p.a };
+    return c.to > 0 ? { no: 'похоже, деньги пришли', a: p.a, got: true, w: from || p.w, maybe: { ...p, k: 'transfer' } } : p;
   }
 
   /** Для журнала: слова остаются, а остаток на карте, номера и фамилии нет. */
@@ -268,5 +316,5 @@ self.Catch = (() => {
     return { app: pay ? 'Wallet' : '', title: s(m.merchant), sub: '', body: [text, s(m.amount)].filter(Boolean).join('\n') };
   }
 
-  return { RULES, parse, receipt, screen, mask, who, unpack, clean, amount };
+  return { RULES, WORDS, parse, receipt, screen, mask, who, unpack, clean, amount };
 })();

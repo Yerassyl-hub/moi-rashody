@@ -4,14 +4,13 @@
  * Строки между метками подставляет tools/pack-iphone.mjs: номер версии, что нового и отпечатки всех файлов.
  */
 const V = {
- "code": 5,
- "name": "1.2",
+ "code": 6,
+ "name": "1.3",
  "what": [
-  "На iOS 27 команда читает экран Kaspi после оплаты по QR, перевода и платежа, если Kaspi не закрыл его от чтения",
-  "Исправил остановку команды на проверке и на квитанции",
-  "Нужна новая команда: Настройки → Автоучёт → Шаги ещё раз, старую удалите"
+  "Пополнения и переводы вам больше не считаются тратами",
+  "Прежние такие записи сам пометил «Не трата», из подсчёта они ушли"
  ],
- "mark": "5d637e3e",
+ "mark": "b703911f",
  "files": {
   "index.html": "d3daa6da926fe2b2504059f22131e3c2ba6aeab5349c3089d9964050e3a991c4",
   "app.html": "81cd5c6354c73ead707a9d2916bad48a9311b989a1b856b75daf84d1bce2363c",
@@ -22,10 +21,10 @@ const V = {
   "iphone/icons.js": "022d39125756f353ae15a6b161d404cb5fb428215307738c1413acbc7a9a1ffe",
   "iphone/import.js": "7d8e7298d2116f25f738f4f45c7c478e8e704793e29093c07903328cca86362c",
   "iphone/boot.js": "6198230150a867eb30694f62b97bdb7509b548722981c743ba4d7f3b704607ce",
-  "iphone/catch.js": "e9ae047195e92c0c2e1a463a0170b65f1668028de625fab6f9b469cffeb41c64",
-  "iphone/store.js": "f9c656acaf654cedc588e8486b209a1e07ac8805ed501542e57b6c0ee344c95d",
+  "iphone/catch.js": "a7369b9135700d5981aa96bf878b85ea50f3e9824a153f1256b12e6cf0195e84",
+  "iphone/store.js": "29e43887dea51c88413ec7e030357ce3be71e183b54c116aceded61e62b89dec",
   "iphone/relay.js": "b6753c796e2dd2fb2e7a7829bb0e71f73950ea55147be5b2aa924c7842b99e0c",
-  "iphone/phone.js": "9121080278636100fbcd1df20034cdb42c9cecf759b2d1b4a747b1af963d706b",
+  "iphone/phone.js": "69abe2bea71e1b180ce81ec74ddebac6e42a1a9a3d46cdee037bad98875c5a86",
   "iphone/setup.js": "3a38e7f4a5d7bc9d1152ef60c2a0d4f0ed772033000d70b0e3698ee530bf35f7",
   "iphone/iphone.css": "3621f331e28229954125c0c776c6da4fab7d5ae54394265e1ce817c355dccf87",
   "iphone/install.css": "ecf15088a22c63a5cf51c959cf3332c0f7a46b2b2b0382a784a6a0e2138d75d0",
@@ -34,7 +33,7 @@ const V = {
   "iphone/icon-512.png": "d305294e0e7af0a610d04487b108898ed09635f6a3f8f24e75f983f06b3bf2ab",
   "iphone/icon-mask.png": "da2698d034fa89650ce4cb12285e49a861be00184075b70ffe191657d24539ea",
   "iphone/install.js": "ca157dc1343b55cb76c467501a80ea74d4f0e4fb363da13f2f4e67ef79fdb276",
-  "iphone/version.js": "44798196dc943f48156e50105df78b149dd1a8d6e419bf041f6f748c169da71d",
+  "iphone/version.js": "526f2cd4bd9a5670433ce76d689c437c46f87daa12efaa076967e087abbfe095",
   "iphone/lib/pdf.js": "5b5799e6f8c680663207ac5b42ee14eed2a406fa7af48f50c154f0c0b1566946",
   "iphone/lib/pdf.worker.js": "feabdf309770ed24bba31a5467836cdc8cf639c705af27d52b585b041bb8527b",
   "iphone/fonts/latin.woff2": "b14f1edee95a57f8782d505232e54584c80c673acbd25a0e7c6366332977b47d",
@@ -43,7 +42,7 @@ const V = {
   "iphone/fonts/tenge.woff2": "399a761102e6de1f6f0a554fe2ff8e2d4eb6c33e47950331c00ffbad80f9f25a"
  }
 };
-importScripts('iphone/catch.js?e9ae047195e9', 'iphone/store.js?f9c656acaf65');
+importScripts('iphone/catch.js?a7369b913570', 'iphone/store.js?29e43887dea5');
 const BASE = new URL('./', location.href).pathname, CACHE = `rashody-${V.code}-${V.mark || ''}`, NB = '\u00a0';
 
 /* ---------- страницы ---------- */
@@ -81,6 +80,7 @@ const KIND = { qr: 'Kaspi QR', payment: 'платёж', transfer: 'перево�
 /** Заголовок, текст и метка: два уведомления с одной меткой не копятся, второе встаёт на место первого. */
 function words(r) {
   const t = r.tx;
+  if (r.got) return [`${r.got.back ? 'Вернулось' : 'Пришло'}${r.got.a ? ' ' + money(r.got.a) : ''}${r.got.w ? ' · ' + r.got.w : ''}`, ...r.more ? ['В траты не записал. Если это заплатили вы, нажмите', r.more.id] : ['Это не трата, записывать не стал', 'skip']];
   if (r.more) return [`${money(r.more.a)} · ${r.more.w || KIND[r.more.k] || 'оплата'}`, 'Уже записано. Заплатили ещё раз? Нажмите, и запишу ещё одну', (r.tx ? r.tx.id : '') + '+'];
   if (t) {
     const head = `${money(t.a)} · ${t.w || KIND[t.k] || 'оплата'}`;
