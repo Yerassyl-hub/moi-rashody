@@ -461,4 +461,58 @@ again6() { home; sleep 60; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null;
 big3() { swap2; bank rows80; sleep 4; greet Eye b; }
 big4() { sleep 5; notice Eye e; sleep 30; spend m 1; }
 
-todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4
+kept() {   # what Shortcuts holds of each command: its switches, permissions and stored values. kept [on <command>] turns its triggers on first
+  python3 - "$(find "$DATA" -name Shortcuts.sqlite | head -1)" "$@" <<'Q'
+import sqlite3, sys
+db = sqlite3.connect(sys.argv[1], timeout=20)
+names = lambda t: [c[1] for c in db.execute('pragma table_info(%s)' % t)]
+def show(t):
+    c = names(t); print('--', t)
+    for r in db.execute('select * from %s' % t): print('  ', {k: v for k, v in zip(c, r) if v is not None and not isinstance(v, bytes) and k not in ('Z_ENT', 'Z_OPT')})
+if len(sys.argv) > 3:
+    on = [c for c in names('ZUNIFIEDTRIGGER') if 'ENABLED' in c]; own = db.execute('select Z_PK, ZWORKFLOWID from ZSHORTCUT where ZNAME = ?', [sys.argv[3]]).fetchone(); print('switch', on, own)
+    link = [c for c in names('ZUNIFIEDTRIGGER') if c in ('ZSHORTCUT', 'ZWORKFLOW', 'ZWORKFLOWID')]; print('link', link)
+    for c in on: print(db.execute('update ZUNIFIEDTRIGGER set %s = 1 where %s in (?, ?)' % (c, link[0]), own).rowcount)
+    db.commit()
+for r in db.execute('select Z_PK, ZNAME, ZWORKFLOWID from ZSHORTCUT'): print('command', r)
+show('ZUNIFIEDTRIGGER'); show('ZSTOREDVALUE'); show('ZSMARTPROMPTPERMISSION')
+Q
+}
+twice1() {   # the same command once more under the same name: does Apple offer to replace it, and what is left of the switches, the permission and the address?
+  kept | cut -c1-420; rest; kept on Eye | cut -c1-420; rest; sleep 3; take eye Eye t; put t; sleep 4; shot t-2; T=100 steps <<S
+app com.apple.shortcuts
+patience 6
+ls
+S
+}
+
+runs() {   # how the last runs have ended: 0 is still running
+  python3 - "$(find "$DATA" -name Shortcuts.sqlite | head -1)" <<'Q'
+import datetime, sqlite3, sys
+db = sqlite3.connect('file:%s?mode=ro' % sys.argv[1], uri=True); c = [x[1] for x in db.execute('pragma table_info(ZSHORTCUTRUNEVENT)')]
+for r in db.execute('select * from ZSHORTCUTRUNEVENT order by ZDATE desc limit 5'):
+    d = {k: v for k, v in zip(c, r) if v is not None and not isinstance(v, bytes) and k not in ('Z_ENT', 'Z_OPT', 'ZIDENTIFIER')}
+    d['ZDATE'] = (datetime.datetime(2001, 1, 1) + datetime.timedelta(seconds=d['ZDATE'])).strftime('%T'); print('  run', d)
+Q
+}
+lock1() {   # does a run end when the bank is left, and what happens to it when the phone is locked while it looks on?
+  home; echo "$(date +%T) left the bank"; runs; sleep 45; echo "$(date +%T)"; runs; bank open > /dev/null; sleep 5
+  go "shortcuts://run-shortcut?name=Eye&input=text&text=Kaspi" 1; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 20; echo "$(date +%T) looks on"; runs
+  T=60 steps <<S
+lock
+S
+  shot u-0; echo "$(date +%T) locked"; sleep 40; shot u-1; runs
+  T=60 steps <<S
+lock
+wait 2
+app com.apple.springboard
+swipe up
+wait 2
+S
+  shot u-2; T=60 steps <<S
+home
+wait 1
+S
+  shot u-3; limit 20 xcrun simctl launch "$ID" $BANK > /dev/null; sleep 5; shot u-4; echo "$(date +%T) unlocked"; runs; spend v 1; runs; }
+
+todo own1 own2 fresh eyes1 swap2 one5 watch5 pay5 more5 one6 watch6 pay6 again6 big3 big4 lock1 twice1
