@@ -319,4 +319,10 @@ S
 many1() {   # many items on one screen: a limit, a second question?
   local a; a=$(lines); go "shortcuts://run-shortcut?name=Raw" 2; limit 20 xcrun simctl launch "$ID" $BANK; date +%T; ask i 9; date +%T; sums "$a"; base many; }
 
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1
+many2() {   # the same without a walker in the way
+  local a i; a=$(lines); shot j-0; for i in 1 2 3; do sleep 9; shot j-$i; done; sums "$a"; ask k 2; for i in 4 5 6; do sleep 8; shot j-$i; done; sums "$a"; base many; grep -o "'count': [0-9]*" $P/new/many.txt | tr '\n' ' '; }
+eye1() { use; out e-8; take eye Eye e; put e; out e-9; }
+eye2() {   # «Подключить» with a cold bank: one question, over the bank
+  local a; a=$(lines); limit 20 xcrun simctl terminate "$ID" $BANK; date +%T; go "shortcuts://run-shortcut?name=Eye&input=text&text=$ADDR" 6; shot d-0; sleep 8; shot d-1; date +%T; ask d2 3; date +%T; came "$a"; base eye; grep -A3 -B12 "'ActionUUID'" $P/new/eye.txt | grep -o "'Name': '[^']*'\|'count': [0-9]*\|ActionUUID.*" | tr '\n' ' '; }
+
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3 raw4 texts1 new1 new2 words1 build1 many1 many2 eye1 eye2
