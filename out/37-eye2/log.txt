@@ -1,0 +1,13 @@
+15:16:34
+./live.sh: line 325:  5626 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+./live.sh: line 325:  6459 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+15:16:53
+./live.sh: line 325:  6998 Terminated: 15          ( sleep "$s"; kill -9 $p ) > /dev/null 2>&1
+snap d2-1
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+snap d2-2
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+snap d2-3
+no Always Allow | Разрешить всегда | Разрешать всегда | Всегда разрешать | Allow | Разрешить | Разрешать
+15:17:04
+ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'} 'Name': 'Shortcuts' 'count': 15 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'} 'Name': 'SpringBoard' 'count': 1 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A21'} ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} 'Name': 'Shortcuts' 'count': 11 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} 'Name': 'SpringBoard' 'count': 6 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} 'Name': 'Bank' 'count': 92 ActionUUID': 'B2E3F0A4-6C0B-4B53-9E0D-2C1D3C6A7A06'} 
