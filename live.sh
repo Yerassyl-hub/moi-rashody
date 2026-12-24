@@ -279,4 +279,6 @@ app com.apple.springboard
 home
 S
 }
-todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2
+raw3() {   # the command itself opens the bank: does it go on, and does it run twice at once? The second start comes while the first is still busy
+  local a; a=$(lines); go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 3; rounds x 3; go "shortcuts://run-shortcut?name=Raw&input=text&text=open" 2; rounds y 4; came "$a" | sed 's/BackgroundShortcutRunner[^"]*/B/' | cut -c1-420; base raw; }
+todo one1 one2 flip1 flip2 lib1 two1 flip3 both1 both2 flip4 stand con2 raw1 raw2 raw3
